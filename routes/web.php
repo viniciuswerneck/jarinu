@@ -1,5 +1,6 @@
 <?php
 
+use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
@@ -17,8 +18,8 @@ Route::middleware('auth')->group(function () {
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
 });
 
-Route::get('/admin', function () {
-    return response('Admin');
-})->middleware(['auth', 'admin'])->name('admin.dashboard');
+Route::get('/admin', DashboardController::class)
+    ->middleware(['auth', 'admin'])
+    ->name('admin.dashboard');
 
 require __DIR__.'/auth.php';
