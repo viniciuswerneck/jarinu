@@ -23,7 +23,7 @@
 
             <div class="hidden items-center gap-3 md:flex">
                 @auth
-                    <span class="hidden text-sm font-medium text-slate-600 lg:inline">{{ Auth::user()->name }}</span>
+                    <span class="max-w-32 truncate text-sm font-medium text-slate-600">{{ Auth::user()->name }}</span>
                     @if (Route::has('dashboard'))
                         <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'text-brand-800 bg-brand-50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }} rounded-md px-3 py-2 text-sm font-semibold transition-colors">Meu painel</a>
                     @endif
