@@ -6,8 +6,11 @@ use Database\Seeders\AdminUserSeeder;
 use Illuminate\Support\Facades\Hash;
 
 it('identifies super admin users', function () {
-    $admin = User::factory()->create(['role' => UserRole::SUPER_ADMIN]);
-    $user = User::factory()->create(['role' => UserRole::USER]);
+    $admin = User::factory()->create();
+    $admin->forceFill(['role' => UserRole::SUPER_ADMIN])->save();
+
+    $user = User::factory()->create();
+    $user->forceFill(['role' => UserRole::USER])->save();
 
     expect($admin->isAdmin())->toBeTrue();
     expect($user->isAdmin())->toBeFalse();
