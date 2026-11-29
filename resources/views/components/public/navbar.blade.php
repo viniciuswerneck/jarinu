@@ -23,9 +23,12 @@
 
             <div class="hidden items-center gap-3 md:flex">
                 @auth
-                    <span class="text-sm font-medium text-slate-600">{{ Auth::user()->name }}</span>
+                    <span class="hidden text-sm font-medium text-slate-600 lg:inline">{{ Auth::user()->name }}</span>
+                    @if (Route::has('dashboard'))
+                        <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'text-brand-800 bg-brand-50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }} rounded-md px-3 py-2 text-sm font-semibold transition-colors">Meu painel</a>
+                    @endif
                     @if (Route::has('admin.dashboard') && Auth::user()->isAdmin())
-                        <a href="{{ route('admin.dashboard') }}" class="rounded-md px-3 py-2 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900">Administração</a>
+                        <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.*') ? 'text-brand-800 bg-brand-50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }} rounded-md px-3 py-2 text-sm font-semibold transition-colors">Administração</a>
                     @endif
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
@@ -67,8 +70,11 @@
                     <p class="text-sm font-semibold text-slate-900">{{ Auth::user()->name }}</p>
                     <p class="text-sm text-slate-500">{{ Auth::user()->email }}</p>
                 </div>
+                @if (Route::has('dashboard'))
+                    <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'bg-brand-50 text-brand-800' : 'text-slate-700 hover:bg-slate-50' }} block rounded-md px-3 py-2 text-base font-semibold">Meu painel</a>
+                @endif
                 @if (Route::has('admin.dashboard') && Auth::user()->isAdmin())
-                    <a href="{{ route('admin.dashboard') }}" class="block rounded-md px-3 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50">Administração</a>
+                    <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.*') ? 'bg-brand-50 text-brand-800' : 'text-slate-700 hover:bg-slate-50' }} block rounded-md px-3 py-2 text-base font-semibold">Administração</a>
                 @endif
                 <form method="POST" action="{{ route('logout') }}">
                     @csrf
