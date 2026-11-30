@@ -82,7 +82,7 @@ O portal apenas **divulga** informações e anúncios. Ele não vende produtos, 
 - Os perfis iniciais do guia são criados a partir de **dados públicos** (Prefeitura de Jarinu e OpenStreetMap) e aparecem como *não reivindicados*. Essas informações podem estar desatualizadas.
 - O responsável por uma empresa pode **reivindicar o perfil** enviando uma comprovação. A equipe do Tem em Jarinu analisa o pedido e pode aprová-lo ou recusá-lo. Enviar comprovação falsa ou reivindicar empresa de terceiros leva à recusa e pode levar à suspensão da conta.
 - Após a aprovação, o responsável pode editar os dados do perfil e publicar novidades, promoções e avisos, e passa a responder pela veracidade dessas informações.
-- Se você é dono de um negócio listado e quer **corrigir ou remover** o perfil, reivindique-o ou fale com a equipe do Tem em Jarinu.
+- Se você é dono de um negócio listado e quer **corrigir ou remover** o perfil, reivindique-o ou [fale com a equipe do Tem em Jarinu](/contato).
 
 ## 4. Classificados
 
@@ -170,7 +170,7 @@ Os dados servem para operar o portal, moderar conteúdo e permitir que interessa
 
 ## Seus direitos (LGPD)
 
-Você pode editar ou excluir sua conta a qualquer momento em **Meu perfil**. Para outras solicitações, fale com a equipe do Tem em Jarinu.
+Você pode editar ou excluir sua conta a qualquer momento em **Meu perfil**. Para outras solicitações, [fale com a equipe do Tem em Jarinu](/contato).
 MD;
     }
 }

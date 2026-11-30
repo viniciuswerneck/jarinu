@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\BusinessCorrectionController as AdminBusinessCorr
 use App\Http\Controllers\Admin\BusinessReviewController as AdminBusinessReviewController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ClassifiedController as AdminClassifiedController;
+use App\Http\Controllers\Admin\ContactMessageController as AdminContactMessageController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
@@ -14,6 +15,7 @@ use App\Http\Controllers\BusinessController;
 use App\Http\Controllers\BusinessCorrectionController;
 use App\Http\Controllers\BusinessReviewController;
 use App\Http\Controllers\ClassifiedController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\Dashboard\BusinessPostController;
 use App\Http\Controllers\Dashboard\BusinessProfileController;
 use App\Http\Controllers\Dashboard\ClassifiedController as DashboardClassifiedController;
@@ -55,6 +57,11 @@ Route::get('/historia/{slug}', [PageController::class, 'history'])->name('histor
 Route::get('/turismo', [PageController::class, 'tourismIndex'])->name('tourism.index');
 Route::get('/turismo/{slug}', [PageController::class, 'tourism'])->name('tourism.show');
 Route::get('/pagina/{slug}', [PageController::class, 'show'])->name('pages.show');
+
+Route::get('/contato', [ContactController::class, 'create'])->name('contact.create');
+Route::post('/contato', [ContactController::class, 'store'])
+    ->middleware('throttle:contact-messages')
+    ->name('contact.store');
 
 Route::get('/agenda', [EventController::class, 'index'])->name('events.index');
 Route::get('/agenda/{event:slug}/calendario.ics', [EventController::class, 'ics'])->name('events.ics');
@@ -116,6 +123,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::patch('reviews/{review}/reject', [AdminBusinessReviewController::class, 'reject'])->name('reviews.reject');
     Route::get('corrections', [AdminBusinessCorrectionController::class, 'index'])->name('corrections.index');
     Route::patch('corrections/{correction}/resolve', [AdminBusinessCorrectionController::class, 'resolve'])->name('corrections.resolve');
+    Route::get('contatos', [AdminContactMessageController::class, 'index'])->name('contacts.index');
+    Route::patch('contatos/{message}/respondida', [AdminContactMessageController::class, 'answer'])->name('contacts.answer');
     Route::get('claims', [AdminBusinessClaimController::class, 'index'])->name('claims.index');
     Route::patch('claims/{claim}/approve', [AdminBusinessClaimController::class, 'approve'])->name('claims.approve');
     Route::patch('claims/{claim}/reject', [AdminBusinessClaimController::class, 'reject'])->name('claims.reject');
