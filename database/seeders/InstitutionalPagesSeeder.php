@@ -45,7 +45,7 @@ O **Tem em Jarinu** reúne em um só lugar o guia de comércios e serviços, a a
 
 ## Como funciona
 
-- **Guia:** os perfis iniciais vêm de dados públicos da Prefeitura de Jarinu e do OpenStreetMap. Cada empresa pode reivindicar o próprio perfil para mantê-lo atualizado e publicar novidades.
+- **Guia:** os perfis iniciais vêm de dados públicos encontrados na internet. Cada empresa pode reivindicar o próprio perfil para mantê-lo atualizado e publicar novidades.
 - **Classificados:** qualquer pessoa cadastrada pode anunciar gratuitamente. Todo anúncio passa por análise antes de ser publicado.
 - **Agenda:** os eventos são conferidos e publicados pela equipe do Tem em Jarinu.
 - **História:** textos sobre a cidade, com as fontes indicadas.
@@ -79,7 +79,7 @@ O portal apenas **divulga** informações e anúncios. Ele não vende produtos, 
 
 ## 3. Guia de comércios e perfis de empresas
 
-- Os perfis iniciais do guia são criados a partir de **dados públicos** (Prefeitura de Jarinu e OpenStreetMap) e aparecem como *não reivindicados*. Essas informações podem estar desatualizadas.
+- Os perfis iniciais do guia são criados a partir de **dados públicos encontrados na internet** e aparecem como *não reivindicados*. Essas informações podem estar desatualizadas.
 - O responsável por uma empresa pode **reivindicar o perfil** enviando uma comprovação. A equipe do Tem em Jarinu analisa o pedido e pode aprová-lo ou recusá-lo. Enviar comprovação falsa ou reivindicar empresa de terceiros leva à recusa e pode levar à suspensão da conta.
 - Após a aprovação, o responsável pode editar os dados do perfil e publicar novidades, promoções e avisos, e passa a responder pela veracidade dessas informações.
 - Se você é dono de um negócio listado e quer **corrigir ou remover** o perfil, reivindique-o ou [fale com a equipe do Tem em Jarinu](/contato).
@@ -184,9 +184,9 @@ O Tem em Jarinu é uma iniciativa independente, sem vínculo com a Prefeitura de
 
 ## Dados de comércios vindos de fontes públicas
 
-Parte dos perfis do guia foi criada automaticamente a partir de **dados públicos**: a base aberta do **Overture Maps** (que reúne informações públicas de estabelecimentos) e a página de Turismo da Prefeitura de Jarinu. São dados como nome, endereço, telefone, site e redes sociais do estabelecimento, que podem incluir o nome de profissionais autônomos.
+Parte dos perfis do guia foi criada automaticamente a partir de **dados públicos encontrados na internet**, como bases abertas de estabelecimentos e sites públicos. São dados como nome, endereço, telefone, site e redes sociais do estabelecimento, que podem incluir o nome de profissionais autônomos.
 
-Usamos esses dados com base no **legítimo interesse** de oferecer um guia útil da cidade, sempre indicando a fonte no perfil. Se o perfil é seu, você pode **reivindicá-lo** para corrigir as informações, ou pedir a **remoção** pelo [formulário de contato](/contato) ou pelo botão "Estes dados estão corretos?" da página do comércio.
+Usamos esses dados com base no **legítimo interesse** de oferecer um guia útil da cidade, sempre avisando no perfil que os dados vieram de fontes públicas. Se o perfil é seu, você pode **reivindicá-lo** para corrigir as informações, ou pedir a **remoção** pelo [formulário de contato](/contato) ou pelo botão "Estes dados estão corretos?" da página do comércio.
 
 ## Para que usamos
 

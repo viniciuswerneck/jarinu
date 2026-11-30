@@ -4,11 +4,11 @@ use App\Enums\BusinessStatus;
 use App\Models\Business;
 use Database\Seeders\InstitutionalPagesSeeder;
 
-it('credits the real data sources in the footer', function () {
+it('does not name data providers in the footer', function () {
     $this->get(route('home'))
-        ->assertSee('Overture Maps Foundation')
-        ->assertSee('Prefeitura de Jarinu')
-        ->assertDontSee('Dados do guia em parte');
+        ->assertDontSee('Overture Maps Foundation')
+        ->assertDontSee('Dados públicos do guia')
+        ->assertDontSee('jarinu.sp.gov.br/turismo', false);
 });
 
 it('shows friendly portuguese error pages', function () {
@@ -56,7 +56,7 @@ it('ships a complete privacy policy', function () {
     $html = $this->get(route('pages.show', 'privacidade'))->assertOk()->getContent();
 
     expect($html)->not->toContain('Modelo para revisão');
-    foreach (['endereço IP', 'avaliações', 'Overture Maps', 'remoção', 'Google Analytics', 'LGPD', 'Hostinger', '/contato'] as $text) {
+    foreach (['endereço IP', 'avaliações', 'dados públicos encontrados na internet', 'remoção', 'Google Analytics', 'LGPD', 'Hostinger', '/contato'] as $text) {
         expect($html)->toContain($text);
     }
 });

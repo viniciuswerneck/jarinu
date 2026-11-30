@@ -71,9 +71,6 @@
                         · <button type="button" onclick="window.dispatchEvent(new CustomEvent('open-cookie-consent'))" class="underline underline-offset-2 hover:text-white">Preferências de cookies</button>
                     @endif
                 </p>
-                <p>
-                    Dados públicos do guia: <a href="https://overturemaps.org" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">Overture Maps Foundation</a> (CDLA-Permissive-2.0) e <a href="https://www.jarinu.sp.gov.br/turismo" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">Prefeitura de Jarinu</a>.
-                </p>
             </div>
         </div>
     </div>

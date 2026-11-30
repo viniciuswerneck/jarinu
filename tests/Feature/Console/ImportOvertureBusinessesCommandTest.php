@@ -158,12 +158,13 @@ it('fails with a clear error when the file is missing or invalid', function () {
         ->assertExitCode(1);
 });
 
-it('credits overture on imported business pages', function () {
+it('shows the generic public data notice on imported business pages', function () {
     $business = Business::factory()->create(['source' => OverturePlaceImporter::SOURCE, 'is_claimed' => false]);
 
     $this->get(route('guide.show', $business))
         ->assertOk()
-        ->assertSee('Overture Maps');
+        ->assertSee('Perfil criado automaticamente a partir de dados públicos da internet')
+        ->assertDontSee('Overture Maps');
 });
 
 it('formats brazilian phone numbers', function (?string $raw, ?string $expected) {

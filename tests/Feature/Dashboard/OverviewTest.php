@@ -17,7 +17,7 @@ it('shows the account overview inside the portal layout', function () {
         ->assertSee(route('dashboard.classifieds.index'), false)
         ->assertSee(route('dashboard.businesses.index'), false)
         ->assertSee(route('profile.edit'), false)
-        ->assertSee('Overture Maps Foundation')
+        ->assertSee('Desenvolvido por')
         ->assertDontSee("You're logged in!");
 });
 

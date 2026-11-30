@@ -18,7 +18,7 @@ it('shows the automatic data notice on unclaimed profiles only', function () {
     $this->get(route('guide.show', $this->business))
         ->assertOk()
         ->assertSee('Perfil criado automaticamente a partir de dados públicos da internet')
-        ->assertSee('Overture Maps');
+        ->assertDontSee('Overture Maps');
 
     $this->business->update(['is_claimed' => true]);
 

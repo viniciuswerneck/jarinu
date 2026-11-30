@@ -2,7 +2,7 @@
     @php
         [$sourceName, $sourceUrl] = match ($business->source) {
             \Database\Seeders\PrefeituraContentSeeder::SOURCE => [null, null],
-            \App\Services\Overture\OverturePlaceImporter::SOURCE => ['Overture Maps', 'https://overturemaps.org'],
+            \App\Services\Overture\OverturePlaceImporter::SOURCE => [null, null],
             default => ['colaboradores do OpenStreetMap', 'https://www.openstreetmap.org/copyright'],
         };
     @endphp
