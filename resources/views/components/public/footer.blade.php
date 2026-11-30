@@ -55,7 +55,10 @@
             </div>
 
             <div class="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-brand-100/70 sm:flex-row sm:items-center sm:justify-between">
-                <p>&copy; {{ date('Y') }} Portal de Jarinu. Feito com carinho para a comunidade.</p>
+                <p>
+                    &copy; {{ date('Y') }} Portal de Jarinu. Desenvolvido por
+                    <a href="https://lab.werneck.dev.br/" target="_blank" rel="noopener" class="font-semibold text-sun-300 underline-offset-2 hover:text-sun-200 hover:underline">WerneckLab</a>.
+                </p>
                 <p>
                     Dados do guia em parte &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">colaboradores do OpenStreetMap</a> (ODbL).
                 </p>
