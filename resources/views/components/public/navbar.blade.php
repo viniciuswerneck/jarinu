@@ -48,6 +48,7 @@
                 <a href="{{ route('history.index') }}" class="press {{ request()->routeIs('history.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">História</a>
                 <a href="{{ route('tourism.index') }}" class="press {{ request()->routeIs('tourism.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Turismo</a>
                 <a href="{{ route('pages.show', 'servicos') }}" class="press {{ request()->is('pagina/servicos') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Serviços</a>
+                <a href="{{ route('contact.create') }}" class="press {{ request()->routeIs('contact.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Contato</a>
             </div>
         </div>
     </div>
@@ -61,6 +62,7 @@
             <a href="{{ route('history.index') }}" class="block rounded-md px-3 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50">História</a>
             <a href="{{ route('tourism.index') }}" class="block rounded-md px-3 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50">Turismo</a>
             <a href="{{ route('pages.show', 'servicos') }}" class="block rounded-md px-3 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50">Serviços da Prefeitura</a>
+            <a href="{{ route('contact.create') }}" class="block rounded-md px-3 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50">Contato</a>
         </div>
         <div class="border-t border-slate-200 px-4 py-4 sm:px-6">
             @auth

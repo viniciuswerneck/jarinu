@@ -94,3 +94,10 @@ it('prefills name and email for signed in users and links the account', function
 
     expect(ContactMessage::query()->sole()->user_id)->toBe($user->id);
 });
+
+it('shows Contato in the main menu on desktop and mobile', function () {
+    $html = $this->get(route('home'))->getContent();
+
+    expect(substr_count($html, 'href="'.route('contact.create').'"'))->toBeGreaterThanOrEqual(3); // desktop, mobile e rodapé
+    expect($html)->toContain('>Contato</a>');
+});
