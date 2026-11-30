@@ -8,7 +8,7 @@ it('does not load analytics when no id is configured', function () {
 
     $this->get(route('home'))
         ->assertOk()
-        ->assertDontSee('googletagmanager.com', false)
+        ->assertDontSee('gtag/js', false)
         ->assertDontSee('data-cookie-consent', false);
 });
 
@@ -28,7 +28,7 @@ it('ignores an invalid analytics id', function () {
     config(['services.google_analytics.id' => '"><script>alert(1)</script>']);
 
     $this->get(route('home'))
-        ->assertDontSee('googletagmanager.com', false)
+        ->assertDontSee('gtag/js', false)
         ->assertDontSee('<script>alert(1)</script>', false);
 });
 
