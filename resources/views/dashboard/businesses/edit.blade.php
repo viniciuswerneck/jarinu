@@ -4,7 +4,10 @@
             <h2 class="font-semibold text-xl text-gray-800 leading-tight">
                 Editar empresa: {{ $business->name }}
             </h2>
-            <a href="{{ route('dashboard.businesses.index') }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-800">Voltar</a>
+            <div class="flex items-center gap-3">
+                <a href="{{ route('dashboard.businesses.posts.index', $business) }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-800">Postagens</a>
+                <a href="{{ route('dashboard.businesses.index') }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-800">Voltar</a>
+            </div>
         </div>
     </x-slot>
 

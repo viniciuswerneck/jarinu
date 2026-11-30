@@ -74,6 +74,11 @@ class Business extends Model
             ->withTimestamps();
     }
 
+    public function posts(): HasMany
+    {
+        return $this->hasMany(BusinessPost::class);
+    }
+
     public function isClaimed(): bool
     {
         return $this->is_claimed;

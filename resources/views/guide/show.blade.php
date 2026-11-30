@@ -71,6 +71,26 @@
                         </dl>
                     </div>
                 @endif
+
+                @if ($business->posts->isNotEmpty())
+                    <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
+                        <h2 class="text-lg font-semibold text-slate-900">Publicações</h2>
+                        <div class="mt-6 space-y-6">
+                            @foreach ($business->posts as $post)
+                                <article class="{{ ! $loop->last ? 'border-b border-slate-100 pb-6' : '' }}">
+                                    <div class="flex flex-wrap items-center gap-2 text-xs">
+                                        <span class="inline-flex items-center rounded-full bg-brand-50 px-2.5 py-1 font-medium text-brand-700 ring-1 ring-inset ring-brand-100">{{ $post->type->label() }}</span>
+                                        @if ($post->published_at)
+                                            <time datetime="{{ $post->published_at->toISOString() }}" class="text-slate-500">{{ $post->published_at->format('d/m/Y') }}</time>
+                                        @endif
+                                    </div>
+                                    <h3 class="mt-3 text-base font-semibold text-slate-900">{{ $post->title }}</h3>
+                                    <p class="mt-2 whitespace-pre-line text-sm leading-7 text-slate-600">{{ $post->body }}</p>
+                                </article>
+                            @endforeach
+                        </div>
+                    </div>
+                @endif
             </div>
 
             <aside class="space-y-6">

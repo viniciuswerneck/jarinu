@@ -41,7 +41,10 @@
                                                 @endif
                                             </td>
                                             <td class="px-4 py-4 text-right text-sm">
-                                                <a href="{{ route('dashboard.businesses.edit', $business) }}" class="font-semibold text-indigo-600 hover:text-indigo-800">Editar perfil</a>
+                                                <div class="flex items-center justify-end gap-3">
+                                                    <a href="{{ route('dashboard.businesses.posts.index', $business) }}" class="font-semibold text-indigo-600 hover:text-indigo-800">Postagens</a>
+                                                    <a href="{{ route('dashboard.businesses.edit', $business) }}" class="font-semibold text-indigo-600 hover:text-indigo-800">Editar perfil</a>
+                                                </div>
                                             </td>
                                         </tr>
                                     @endforeach

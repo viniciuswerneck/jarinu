@@ -5,6 +5,7 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\BusinessClaimController;
 use App\Http\Controllers\BusinessController;
+use App\Http\Controllers\Dashboard\BusinessPostController;
 use App\Http\Controllers\Dashboard\BusinessProfileController;
 use App\Http\Controllers\GuideController;
 use App\Http\Controllers\ProfileController;
@@ -39,6 +40,13 @@ Route::middleware('auth')->group(function () {
     Route::get('/dashboard/businesses', [BusinessProfileController::class, 'index'])->name('dashboard.businesses.index');
     Route::get('/dashboard/businesses/{business:slug}/edit', [BusinessProfileController::class, 'edit'])->name('dashboard.businesses.edit');
     Route::put('/dashboard/businesses/{business:slug}', [BusinessProfileController::class, 'update'])->name('dashboard.businesses.update');
+
+    Route::get('/dashboard/businesses/{business:slug}/posts', [BusinessPostController::class, 'index'])->name('dashboard.businesses.posts.index');
+    Route::get('/dashboard/businesses/{business:slug}/posts/create', [BusinessPostController::class, 'create'])->name('dashboard.businesses.posts.create');
+    Route::post('/dashboard/businesses/{business:slug}/posts', [BusinessPostController::class, 'store'])->name('dashboard.businesses.posts.store');
+    Route::get('/dashboard/businesses/{business:slug}/posts/{post}/edit', [BusinessPostController::class, 'edit'])->name('dashboard.businesses.posts.edit');
+    Route::put('/dashboard/businesses/{business:slug}/posts/{post}', [BusinessPostController::class, 'update'])->name('dashboard.businesses.posts.update');
+    Route::delete('/dashboard/businesses/{business:slug}/posts/{post}', [BusinessPostController::class, 'destroy'])->name('dashboard.businesses.posts.destroy');
 });
 
 Route::get('/admin', DashboardController::class)

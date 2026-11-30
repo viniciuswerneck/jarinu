@@ -12,7 +12,10 @@ class BusinessController extends Controller
     {
         abort_unless($business->status === BusinessStatus::PUBLISHED, 404);
 
-        $business->load('category');
+        $business->load([
+            'category',
+            'posts' => fn ($query) => $query->published()->latest('published_at')->latest(),
+        ]);
 
         return view('guide.show', [
             'business' => $business,
