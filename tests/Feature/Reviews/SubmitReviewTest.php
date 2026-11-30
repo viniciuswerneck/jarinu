@@ -21,7 +21,7 @@ it('stores a pending review and notifies admins', function () {
     $this->actingAs($user)
         ->post(route('guide.reviews.store', $this->business), ['rating' => 5, 'comment' => 'Muito bom atendimento'])
         ->assertRedirect()
-        ->assertSessionHas('status', 'Obrigado! Sua avaliação foi enviada e aparece depois de aprovada.');
+        ->assertSessionHas('review_status', 'Obrigado! Sua avaliação foi enviada e aparece depois de aprovada.');
 
     $this->assertDatabaseHas('business_reviews', [
         'business_id' => $this->business->id,

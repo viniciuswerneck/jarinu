@@ -51,6 +51,11 @@
     </section>
 
     <section class="pb-16">
+        @if (! $business->is_claimed && ($business->source || $business->osm_id))
+            <div class="relative z-10 mx-auto max-w-7xl px-4 pb-6 sm:px-6 lg:-mt-6 lg:px-8">
+                @include('guide.partials.source-notice')
+            </div>
+        @endif
         <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
             <div class="min-w-0 space-y-6 lg:col-span-2">
                 @if (session('status'))
@@ -104,6 +109,8 @@
                         </div>
                     </div>
                 @endif
+
+                @include('guide.partials.reviews')
             </div>
 
             <aside class="relative z-10 order-first min-w-0 space-y-6 lg:order-none lg:-mt-6">
@@ -147,17 +154,7 @@
                     @endunless
                 </div>
 
-                @if (! $business->is_claimed && ($business->source || $business->osm_id))
-                    <p class="px-2 text-xs leading-5 text-slate-500">
-                        @if ($business->source === \Database\Seeders\PrefeituraContentSeeder::SOURCE)
-                            Dados públicos divulgados pela <a href="{{ $business->source_url ?? 'https://www.jarinu.sp.gov.br/turismo' }}" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-slate-700">Prefeitura de Jarinu (Turismo)</a>. Podem estar desatualizados.
-                        @elseif ($business->source === \App\Services\Overture\OverturePlaceImporter::SOURCE)
-                            Dados públicos do <a href="https://overturemaps.org" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-slate-700">Overture Maps</a>. Podem estar desatualizados.
-                        @else
-                            Dados de &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-slate-700">colaboradores do OpenStreetMap</a>. Podem estar desatualizados.
-                        @endif
-                    </p>
-                @endif
+                @include('guide.partials.data-check')
 
                 @unless ($business->is_claimed)
                     <div class="rounded-3xl bg-sun-50 p-6 ring-1 ring-sun-200">

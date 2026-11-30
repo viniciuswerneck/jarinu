@@ -40,6 +40,6 @@ class BusinessReviewController extends Controller
         AdminNotifier::notify(new NewBusinessReview($review));
 
         return redirect()->to(route('guide.show', $business).'#avaliacoes')
-            ->with('status', 'Obrigado! Sua avaliação foi enviada e aparece depois de aprovada.');
+            ->with('review_status', 'Obrigado! Sua avaliação foi enviada e aparece depois de aprovada.');
     }
 }
