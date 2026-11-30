@@ -20,7 +20,7 @@
                 <h2 id="resumo-title" class="text-base font-semibold text-slate-900">Resumo do portal</h2>
                 <p class="text-sm text-slate-500">Dados em tempo real</p>
             </div>
-            <dl class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
+            <dl class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
                 @foreach ($stats as $stat)
                     <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                         <dt class="text-sm font-medium text-slate-500">{{ $stat['label'] }}</dt>
