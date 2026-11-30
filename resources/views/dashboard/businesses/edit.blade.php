@@ -1,12 +1,12 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex items-center justify-between gap-4">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">
+            <h2 class="font-semibold text-xl text-slate-800 leading-tight">
                 Editar empresa: {{ $business->name }}
             </h2>
             <div class="flex items-center gap-3">
-                <a href="{{ route('dashboard.businesses.posts.index', $business) }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-800">Postagens</a>
-                <a href="{{ route('dashboard.businesses.index') }}" class="text-sm font-medium text-indigo-600 hover:text-indigo-800">Voltar</a>
+                <a href="{{ route('dashboard.businesses.posts.index', $business) }}" class="text-sm font-medium text-brand-700 hover:text-brand-800">Postagens</a>
+                <a href="{{ route('dashboard.businesses.index') }}" class="text-sm font-medium text-brand-700 hover:text-brand-800">Voltar</a>
             </div>
         </div>
     </x-slot>
@@ -19,7 +19,7 @@
                 </div>
             @endif
 
-            <div class="bg-white overflow-hidden shadow-sm sm:rounded-lg">
+            <div class="bg-white overflow-hidden border border-slate-200 shadow-sm sm:rounded-2xl">
                 <form method="POST" action="{{ route('dashboard.businesses.update', $business) }}" class="p-6 space-y-6">
                     @csrf
                     @method('PUT')
@@ -32,7 +32,7 @@
 
                     <div>
                         <x-input-label for="category_id" value="Categoria" />
-                        <select id="category_id" name="category_id" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">
+                        <select id="category_id" name="category_id" class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500">
                             <option value="">Selecione uma categoria</option>
                             @foreach ($categories as $category)
                                 <option value="{{ $category->id }}" @selected(old('category_id', $business->category_id) == $category->id)>
@@ -45,7 +45,7 @@
 
                     <div>
                         <x-input-label for="description" value="Descrição" />
-                        <textarea id="description" name="description" rows="4" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">{{ old('description', $business->description) }}</textarea>
+                        <textarea id="description" name="description" rows="4" class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500">{{ old('description', $business->description) }}</textarea>
                         <x-input-error :messages="$errors->get('description')" class="mt-2" />
                     </div>
 
@@ -114,7 +114,7 @@
 
                     <div>
                         <x-input-label for="opening_hours" value="Horário de funcionamento" />
-                        <textarea id="opening_hours" name="opening_hours" rows="3" class="mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-indigo-500 focus:ring-indigo-500">{{ old('opening_hours', $business->opening_hours) }}</textarea>
+                        <textarea id="opening_hours" name="opening_hours" rows="3" class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500">{{ old('opening_hours', $business->opening_hours) }}</textarea>
                         <x-input-error :messages="$errors->get('opening_hours')" class="mt-2" />
                     </div>
 

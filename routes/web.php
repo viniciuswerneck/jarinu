@@ -13,6 +13,7 @@ use App\Http\Controllers\ClassifiedController;
 use App\Http\Controllers\Dashboard\BusinessPostController;
 use App\Http\Controllers\Dashboard\BusinessProfileController;
 use App\Http\Controllers\Dashboard\ClassifiedController as DashboardClassifiedController;
+use App\Http\Controllers\Dashboard\OverviewController;
 use App\Http\Controllers\EventController;
 use App\Http\Controllers\GuideController;
 use App\Http\Controllers\HomeController;
@@ -57,9 +58,7 @@ Route::middleware('auth')->prefix('dashboard/classifieds')->name('dashboard.clas
     Route::delete('/{classified:slug}', [DashboardClassifiedController::class, 'destroy'])->name('destroy');
 });
 
-Route::get('/dashboard', function () {
-    return view('dashboard');
-})->middleware(['auth', 'verified'])->name('dashboard');
+Route::get('/dashboard', OverviewController::class)->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');

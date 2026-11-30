@@ -1,7 +1,7 @@
 <x-app-layout>
     <x-slot name="header">
         <div class="flex items-center justify-between gap-4">
-            <h2 class="font-semibold text-xl text-gray-800 leading-tight">Meus anúncios</h2>
+            <h2 class="font-semibold text-xl text-slate-800 leading-tight">Meus anúncios</h2>
             <a href="{{ route('dashboard.classifieds.create') }}" class="inline-flex items-center rounded-md bg-brand-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-800">Novo anúncio</a>
         </div>
     </x-slot>
@@ -17,7 +17,7 @@
 
             @forelse ($classifieds as $classified)
                 <article class="flex flex-col gap-4 overflow-hidden bg-white p-4 shadow-sm sm:flex-row sm:rounded-lg">
-                    <div class="h-28 w-full shrink-0 overflow-hidden rounded-md bg-gray-100 sm:w-36">
+                    <div class="h-28 w-full shrink-0 overflow-hidden rounded-md bg-slate-100 sm:w-36">
                         @if ($classified->coverImage)
                             <img src="{{ $classified->coverImage->url() }}" alt="" class="h-full w-full object-cover">
                         @endif
@@ -29,15 +29,15 @@
                             @else
                                 <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset {{ $classified->status->badgeClasses() }}">{{ $classified->status->label() }}</span>
                             @endif
-                            <span class="text-xs text-gray-500">{{ $classified->category?->name }}</span>
+                            <span class="text-xs text-slate-500">{{ $classified->category?->name }}</span>
                         </div>
-                        <h3 class="mt-2 truncate text-base font-semibold text-gray-900">{{ $classified->title }}</h3>
-                        <p class="text-sm font-semibold text-gray-700">{{ $classified->formattedPrice() }}</p>
+                        <h3 class="mt-2 truncate text-base font-semibold text-slate-900">{{ $classified->title }}</h3>
+                        <p class="text-sm font-semibold text-slate-700">{{ $classified->formattedPrice() }}</p>
 
                         @if ($classified->status === \App\Enums\ClassifiedStatus::REJECTED && $classified->review_notes)
                             <p class="mt-2 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700"><strong>Motivo da recusa:</strong> {{ $classified->review_notes }}</p>
                         @elseif ($classified->status === \App\Enums\ClassifiedStatus::PUBLISHED && $classified->expires_at)
-                            <p class="mt-1 text-xs text-gray-500">{{ $classified->isExpired() ? 'Expirou em' : 'Expira em' }} {{ $classified->expires_at->format('d/m/Y') }}</p>
+                            <p class="mt-1 text-xs text-slate-500">{{ $classified->isExpired() ? 'Expirou em' : 'Expira em' }} {{ $classified->expires_at->format('d/m/Y') }}</p>
                         @endif
 
                         <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
@@ -56,7 +56,7 @@
                                 <form method="POST" action="{{ route('dashboard.classifieds.close', $classified) }}" onsubmit="return confirm('Encerrar este anúncio? Ele sairá dos classificados.')">
                                     @csrf
                                     @method('PATCH')
-                                    <button type="submit" class="font-semibold text-gray-600 hover:text-gray-800">Marcar como vendido</button>
+                                    <button type="submit" class="font-semibold text-slate-600 hover:text-slate-800">Marcar como vendido</button>
                                 </form>
                             @endif
                             <form method="POST" action="{{ route('dashboard.classifieds.destroy', $classified) }}" onsubmit="return confirm('Excluir este anúncio definitivamente?')">
@@ -68,8 +68,8 @@
                     </div>
                 </article>
             @empty
-                <div class="bg-white p-10 text-center shadow-sm sm:rounded-lg">
-                    <p class="text-sm text-gray-600">Você ainda não publicou nenhum anúncio.</p>
+                <div class="bg-white p-10 text-center border border-slate-200 shadow-sm sm:rounded-2xl">
+                    <p class="text-sm text-slate-600">Você ainda não publicou nenhum anúncio.</p>
                     <a href="{{ route('dashboard.classifieds.create') }}" class="mt-4 inline-flex items-center rounded-md bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800">Criar meu primeiro anúncio</a>
                 </div>
             @endforelse

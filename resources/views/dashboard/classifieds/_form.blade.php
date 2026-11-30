@@ -1,5 +1,5 @@
 @php
-    $input = 'mt-1 block w-full rounded-md border-gray-300 shadow-sm focus:border-brand-500 focus:ring-brand-500';
+    $input = 'mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500';
     $current = $classified ?? null;
     $price = old('price', $current?->price !== null ? number_format((float) $current->price, 2, ',', '.') : '');
 @endphp
@@ -53,17 +53,17 @@
         <x-input-error :messages="$errors->get('phone')" class="mt-2" />
     </div>
 </div>
-<p class="-mt-3 text-xs text-gray-500">Informe pelo menos um contato. Ele ficará visível no anúncio.</p>
+<p class="-mt-3 text-xs text-slate-500">Informe pelo menos um contato. Ele ficará visível no anúncio.</p>
 
 @if ($current && $current->images->isNotEmpty())
     <fieldset>
-        <legend class="block text-sm font-medium text-gray-700">Fotos atuais</legend>
+        <legend class="block text-sm font-medium text-slate-700">Fotos atuais</legend>
         <div class="mt-2 grid grid-cols-3 gap-3 sm:grid-cols-5">
             @foreach ($current->images as $image)
                 <label class="block cursor-pointer">
                     <img src="{{ $image->url() }}" alt="" class="aspect-square w-full rounded-md object-cover">
-                    <span class="mt-1 flex items-center gap-1.5 text-xs text-gray-600">
-                        <input type="checkbox" name="remove_images[]" value="{{ $image->id }}" class="rounded border-gray-300 text-red-600 focus:ring-red-500">
+                    <span class="mt-1 flex items-center gap-1.5 text-xs text-slate-600">
+                        <input type="checkbox" name="remove_images[]" value="{{ $image->id }}" class="rounded border-slate-300 text-red-600 focus:ring-red-500">
                         Remover
                     </span>
                 </label>
@@ -74,7 +74,7 @@
 
 <div>
     <x-input-label for="images" value="Adicionar fotos (até {{ \App\Models\Classified::MAX_IMAGES }} no total · JPG, PNG ou WEBP · até 4 MB cada)" />
-    <input id="images" name="images[]" type="file" multiple accept="image/jpeg,image/png,image/webp" class="mt-1 block w-full text-sm text-gray-700 file:mr-4 file:rounded-md file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand-800 hover:file:bg-brand-100">
+    <input id="images" name="images[]" type="file" multiple accept="image/jpeg,image/png,image/webp" class="mt-1 block w-full text-sm text-slate-700 file:mr-4 file:rounded-md file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand-800 hover:file:bg-brand-100">
     <x-input-error :messages="$errors->get('images')" class="mt-2" />
     @foreach ($errors->get('images.*') as $messages)
         <x-input-error :messages="$messages" class="mt-2" />
@@ -88,5 +88,5 @@
 
 <div class="flex items-center gap-4">
     <x-primary-button>{{ $submitLabel }}</x-primary-button>
-    <a href="{{ route('dashboard.classifieds.index') }}" class="text-sm font-medium text-gray-600 hover:text-gray-900">Cancelar</a>
+    <a href="{{ route('dashboard.classifieds.index') }}" class="text-sm font-medium text-slate-600 hover:text-slate-900">Cancelar</a>
 </div>
