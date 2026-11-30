@@ -12,6 +12,7 @@ use Illuminate\Support\Facades\Hash;
 use Illuminate\Validation\Rules;
 use Illuminate\Validation\ValidationException;
 use Illuminate\View\View;
+use Throwable;
 
 class RegisteredUserController extends Controller
 {
@@ -42,10 +43,18 @@ class RegisteredUserController extends Controller
             'password' => Hash::make($request->password),
         ]);
 
-        event(new Registered($user));
-
         Auth::login($user);
 
-        return redirect(route('dashboard', absolute: false));
+        // O link de verificação sai na hora (listener síncrono do Registered).
+        // Se o SMTP falhar, a conta continua criada e a tela oferece reenviar.
+        try {
+            event(new Registered($user));
+            $status = 'verification-link-sent';
+        } catch (Throwable $exception) {
+            report($exception);
+            $status = 'verification-send-failed';
+        }
+
+        return redirect()->route('verification.notice')->with('status', $status);
     }
 }

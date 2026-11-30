@@ -32,7 +32,7 @@ Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 Route::get('/feed.xml', RssFeedController::class)->name('feed');
 
 Route::get('/guia', [GuideController::class, 'index'])->name('guide.index');
-Route::middleware('auth')->group(function () {
+Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/guia/cadastrar-empresa', [BusinessClaimController::class, 'createRegistration'])->name('businesses.register.create');
     Route::post('/guia/cadastrar-empresa', [BusinessClaimController::class, 'storeRegistration'])
         ->middleware('throttle:business-submissions')
@@ -63,7 +63,7 @@ Route::get('/agenda/{event:slug}', [EventController::class, 'show'])->name('even
 Route::get('/classificados', [ClassifiedController::class, 'index'])->name('classifieds.index');
 Route::get('/classificados/{classified:slug}', [ClassifiedController::class, 'show'])->name('classifieds.show');
 
-Route::middleware('auth')->prefix('dashboard/classifieds')->name('dashboard.classifieds.')->group(function () {
+Route::middleware(['auth', 'verified'])->prefix('dashboard/classifieds')->name('dashboard.classifieds.')->group(function () {
     Route::get('/', [DashboardClassifiedController::class, 'index'])->name('index');
     Route::get('/create', [DashboardClassifiedController::class, 'create'])->name('create');
     Route::post('/', [DashboardClassifiedController::class, 'store'])->middleware('throttle:classified-submissions')->name('store');
@@ -78,11 +78,14 @@ Route::middleware('auth')->prefix('dashboard/classifieds')->name('dashboard.clas
 
 Route::get('/dashboard', OverviewController::class)->middleware(['auth', 'verified'])->name('dashboard');
 
+// Perfil fica livre de verificação: quem digitou o e-mail errado precisa conseguir corrigi-lo.
 Route::middleware('auth')->group(function () {
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
+});
 
+Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/dashboard/businesses', [BusinessProfileController::class, 'index'])->name('dashboard.businesses.index');
     Route::get('/dashboard/businesses/{business:slug}/edit', [BusinessProfileController::class, 'edit'])->name('dashboard.businesses.edit');
     Route::put('/dashboard/businesses/{business:slug}', [BusinessProfileController::class, 'update'])->name('dashboard.businesses.update');

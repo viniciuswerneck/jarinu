@@ -45,6 +45,9 @@
         @guest
             <p class="text-sm text-slate-600">Já foi a {{ $business->name }}? Conte como foi.</p>
             <a href="{{ route('login') }}" class="press mt-3 inline-flex items-center justify-center rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-800">Entrar para avaliar</a>
+        @elseif (! auth()->user()->hasVerifiedEmail())
+            <p class="text-sm text-slate-600">Confirme seu e-mail para avaliar. Enviamos um link para <strong class="font-semibold text-slate-800">{{ auth()->user()->email }}</strong>.</p>
+            <a href="{{ route('verification.notice') }}" class="press mt-3 inline-flex items-center justify-center rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm hover:bg-brand-800">Confirmar e-mail</a>
         @else
             @if ($myReview?->status === \App\Enums\BusinessReviewStatus::PENDING)
                 <p class="mb-4 rounded-2xl bg-amber-50 px-4 py-3 text-sm text-amber-800 ring-1 ring-amber-200">Sua avaliação está em análise. Se enviar de novo, ela substitui a anterior.</p>
