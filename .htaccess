@@ -6,7 +6,7 @@
 
 Options -Indexes
 
-<FilesMatch "^\.|\.(env|log|sql|sqlite|json|lock|md|xml|yml|yaml|neon|dist|sh)$|^(artisan|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml)$">
+<FilesMatch "^\.|\.(env|log|sql|gz|zip|sqlite|json|lock|md|xml|yml|yaml|neon|dist|sh)$|^(artisan|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml)$">
     Require all denied
 </FilesMatch>
 
