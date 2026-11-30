@@ -16,6 +16,11 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         Meu painel
                     </x-nav-link>
+                    @if (Auth::user()->businesses()->exists())
+                        <x-nav-link :href="route('dashboard.businesses.index')" :active="request()->routeIs('dashboard.businesses.*')">
+                            Minhas empresas
+                        </x-nav-link>
+                    @endif
                     @if (Auth::user()->isAdmin() && Route::has('admin.dashboard'))
                         <x-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.*')">
                             Administração
@@ -82,6 +87,11 @@
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 Meu painel
             </x-responsive-nav-link>
+            @if (Auth::user()->businesses()->exists())
+                <x-responsive-nav-link :href="route('dashboard.businesses.index')" :active="request()->routeIs('dashboard.businesses.*')">
+                    Minhas empresas
+                </x-responsive-nav-link>
+            @endif
             @if (Auth::user()->isAdmin() && Route::has('admin.dashboard'))
                 <x-responsive-nav-link :href="route('admin.dashboard')" :active="request()->routeIs('admin.*')">
                     Administração
