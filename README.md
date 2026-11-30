@@ -126,6 +126,24 @@ npm run build
 
 # Limpar caches
 php artisan optimize:clear
+
+# Importar comércios/serviços do OpenStreetMap (guia)
+php artisan osm:import-businesses
+php artisan osm:import-businesses --lat=-23.1013 --lon=-46.7286 --radius=5000
+```
+
+## Importação OSM do guia
+
+O guia pode ser populado com dados iniciais do OpenStreetMap via Overpass API. O comando é idempotente: reimportações atualizam registros existentes pela chave `osm_type + osm_id`, sem duplicar.
+
+Configurações padrão em `config/osm.php` (ou variáveis de ambiente):
+
+```env
+OSM_OVERPASS_ENDPOINT=https://overpass-api.de/api/interpreter
+OSM_OVERPASS_TIMEOUT=30
+OSM_JARINU_LAT=-23.1013
+OSM_JARINU_LON=-46.7286
+OSM_JARINU_RADIUS=5000
 ```
 
 ## Estrutura inicial
