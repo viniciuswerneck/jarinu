@@ -40,6 +40,7 @@ class Business extends Model
         'longitude',
         'osm_type',
         'osm_id',
+        'overture_id',
         'source',
         'source_url',
         'status',

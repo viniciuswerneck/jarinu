@@ -151,6 +151,9 @@ php artisan optimize:clear
 # Importar comércios/serviços do OpenStreetMap (guia)
 php artisan osm:import-businesses
 php artisan osm:import-businesses --lat=-23.1013 --lon=-46.7286 --radius=5000
+
+# Importar comércios/serviços do Overture Maps (guia)
+php artisan overture:import-businesses
 ```
 
 ## Importação OSM do guia
@@ -166,6 +169,29 @@ OSM_JARINU_LAT=-23.1013
 OSM_JARINU_LON=-46.7286
 OSM_JARINU_RADIUS=5000
 ```
+
+## Importação Overture Maps do guia
+
+O [Overture Maps](https://overturemaps.org) reúne dados abertos de lugares (Meta, Microsoft, Foursquare e outros) e cobre bem mais comércios de Jarinu que o OpenStreetMap. Os lugares de Jarinu ficam versionados em `database/data/overture/jarinu-places.json`, e o comando importa a partir dele:
+
+```bash
+php artisan overture:import-businesses
+```
+
+- Lugares que não são comércio ou serviço (igrejas, órgãos públicos, praças, escolas públicas...) ficam de fora.
+- Quem já está no guia com o mesmo nome (sem diferenciar acento e maiúsculas) não é duplicado.
+- Lugares com confiança alta (≥ 0,5) são publicados; os demais entram como **rascunho** para o admin revisar.
+- É idempotente: reimportar não duplica nem sobrescreve perfis já importados, editados ou reivindicados.
+- O perfil mostra a fonte ("Dados públicos do Overture Maps") até ser reivindicado.
+
+Para atualizar os dados, instale o [DuckDB](https://duckdb.org), troque a versão do release em `database/data/overture/export-jarinu.sql` e rode:
+
+```bash
+duckdb -c ".read database/data/overture/export-jarinu.sql"
+php artisan overture:import-businesses
+```
+
+Licença dos dados: CDLA-Permissive-2.0 na maior parte (algumas fontes em Apache-2.0 ou CC0), o que permite guardar e exibir os dados.
 
 ## Fluxo de empresas no guia
 

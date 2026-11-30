@@ -151,6 +151,8 @@
                     <p class="px-2 text-xs leading-5 text-slate-500">
                         @if ($business->source === \Database\Seeders\PrefeituraContentSeeder::SOURCE)
                             Dados públicos divulgados pela <a href="{{ $business->source_url ?? 'https://www.jarinu.sp.gov.br/turismo' }}" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-slate-700">Prefeitura de Jarinu (Turismo)</a>. Podem estar desatualizados.
+                        @elseif ($business->source === \App\Services\Overture\OverturePlaceImporter::SOURCE)
+                            Dados públicos do <a href="https://overturemaps.org" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-slate-700">Overture Maps</a>. Podem estar desatualizados.
                         @else
                             Dados de &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-slate-700">colaboradores do OpenStreetMap</a>. Podem estar desatualizados.
                         @endif
