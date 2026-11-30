@@ -1,4 +1,4 @@
-@if (preg_match('/^G-[A-Z0-9]{4,20}$/', (string) config('services.google_analytics.id')))
+@if (\App\Models\Setting::analyticsId())
     <div
         data-cookie-consent
         x-data="{

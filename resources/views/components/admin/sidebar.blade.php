@@ -16,7 +16,7 @@
         ['label' => 'Turismo', 'route' => 'admin.pages.index', 'params' => ['secao' => 'tourism'], 'active' => request()->routeIs('admin.pages.*') && $isTourismPage, 'icon' => 'tourism'],
         ['label' => 'Páginas', 'route' => 'admin.pages.index', 'active' => request()->routeIs('admin.pages.*') && ! $isTourismPage, 'icon' => 'history'],
         ['label' => 'Usuários', 'route' => 'admin.users.index', 'active' => request()->routeIs('admin.users.*'), 'icon' => 'users'],
-        ['label' => 'Configurações', 'active' => false, 'icon' => 'settings', 'soon' => true],
+        ['label' => 'Configurações', 'route' => 'admin.settings.edit', 'active' => request()->routeIs('admin.settings.*'), 'icon' => 'settings'],
     ];
 
     $icon = function (string $name): string {

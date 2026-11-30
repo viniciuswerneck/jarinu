@@ -10,6 +10,7 @@ use App\Http\Controllers\Admin\ContactMessageController as AdminContactMessageCo
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
+use App\Http\Controllers\Admin\SettingController as AdminSettingController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
 use App\Http\Controllers\BusinessClaimController;
 use App\Http\Controllers\BusinessController;
@@ -124,6 +125,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::patch('reviews/{review}/reject', [AdminBusinessReviewController::class, 'reject'])->name('reviews.reject');
     Route::get('corrections', [AdminBusinessCorrectionController::class, 'index'])->name('corrections.index');
     Route::patch('corrections/{correction}/resolve', [AdminBusinessCorrectionController::class, 'resolve'])->name('corrections.resolve');
+    Route::get('configuracoes', [AdminSettingController::class, 'edit'])->name('settings.edit');
+    Route::put('configuracoes', [AdminSettingController::class, 'update'])->name('settings.update');
     Route::resource('usuarios', AdminUserController::class)->except('show')->parameters(['usuarios' => 'user'])->names('users');
     Route::get('contatos', [AdminContactMessageController::class, 'index'])->name('contacts.index');
     Route::patch('contatos/{message}/respondida', [AdminContactMessageController::class, 'answer'])->name('contacts.answer');

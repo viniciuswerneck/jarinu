@@ -1,7 +1,4 @@
-@php
-    $gaId = (string) config('services.google_analytics.id');
-    $gaId = preg_match('/^G-[A-Z0-9]{4,20}$/', $gaId) ? $gaId : null;
-@endphp
+@php($gaId = \App\Models\Setting::analyticsId())
 
 @if ($gaId)
     {{-- Consent Mode v2: nada de cookies de medição até a pessoa aceitar (LGPD). --}}
