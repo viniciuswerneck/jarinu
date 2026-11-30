@@ -6,6 +6,7 @@
             </a>
 
             <div class="hidden items-center gap-2 md:flex">
+                <x-public.install-app variant="nav" class="relative" />
                 @auth
                     <span class="max-w-32 truncate text-sm font-medium text-slate-600">{{ Auth::user()->name }}</span>
                     @if (Route::has('dashboard'))

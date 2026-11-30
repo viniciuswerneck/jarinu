@@ -1,6 +1,7 @@
 @if (\App\Models\Setting::analyticsId())
     <div
         data-cookie-consent
+        id="aviso-cookies"
         x-data="{
             open: false,
             init() {

@@ -55,6 +55,7 @@
 
             <x-public.footer />
             <x-public.cookie-consent />
+            <x-public.install-banner />
         </div>
     </body>
 </html>
