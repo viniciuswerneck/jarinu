@@ -61,3 +61,16 @@ it('shows portal totals in the footer', function () {
     \App\Models\Business::factory()->count(2)->create();
     $this->actingAs(dashboardAdmin())->get('/admin')->assertSee('Portal em números')->assertSee('Empresas publicadas');
 });
+
+it('shows pending counts in the sidebar on any admin page', function () {
+    \App\Models\BusinessCorrection::factory()->count(2)->create(['status' => \App\Enums\BusinessCorrectionStatus::PENDING]);
+
+    $this->actingAs(dashboardAdmin())->get(route('admin.categories.index'))
+        ->assertSee('title="Correções (2 pendentes)"', false)
+        ->assertSee('aria-label="2 pendentes"', false)
+        ->assertSee('data-pending-dot', false);
+});
+
+it('shows no badge when nothing is pending', function () {
+    $this->actingAs(dashboardAdmin())->get('/admin')->assertDontSee('pendentes"', false)->assertDontSee('data-pending-dot', false);
+});

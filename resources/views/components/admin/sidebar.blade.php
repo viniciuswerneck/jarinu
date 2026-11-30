@@ -18,6 +18,13 @@
         ['label' => 'Usuários', 'route' => 'admin.users.index', 'active' => request()->routeIs('admin.users.*'), 'icon' => 'users'],
         ['label' => 'Configurações', 'route' => 'admin.settings.edit', 'active' => request()->routeIs('admin.settings.*'), 'icon' => 'settings'],
     ];
+
+    // Pendências do público: selo com o número (menu aberto) ou um ponto no ícone (menu recolhido).
+    $pending = app(\App\Support\AdminPendingQueue::class)->counts();
+    $pendingKeys = ['admin.claims.index' => 'claims', 'admin.reviews.index' => 'reviews', 'admin.corrections.index' => 'corrections', 'admin.contacts.index' => 'contacts', 'admin.classifieds.index' => 'classifieds'];
+    foreach ($navigation as $index => $item) {
+        $navigation[$index]['badge'] = $pending[$pendingKeys[$item['route'] ?? ''] ?? ''] ?? 0;
+    }
 @endphp
 
 <aside
@@ -40,14 +47,30 @@
                 @foreach ($navigation as $item)
                     <li>
                         @if ($item['active'] ?? false)
-                            <a href="{{ route($item['route'], $item['params'] ?? []) }}" title="{{ $item['label'] }}" :class="collapsed ? 'lg:justify-center lg:px-0' : ''" class="flex items-center gap-3 rounded-lg bg-brand-800/30 px-3 py-2.5 text-sm font-semibold text-white ring-1 ring-inset ring-brand-700/40">
-                                <x-admin.icon :name="$item['icon']" class="h-5 w-5 shrink-0 text-brand-300" />
-                                <span :class="collapsed ? 'lg:sr-only' : ''">{{ $item['label'] }}</span>
+                            <a href="{{ route($item['route'], $item['params'] ?? []) }}" title="{{ $item['label'] }}{{ $item['badge'] > 0 ? " ({$item['badge']} pendentes)" : '' }}" :class="collapsed ? 'lg:justify-center lg:px-0' : ''" class="flex items-center gap-3 rounded-lg bg-brand-800/30 px-3 py-2.5 text-sm font-semibold text-white ring-1 ring-inset ring-brand-700/40">
+                                <span class="relative shrink-0">
+                                    <x-admin.icon :name="$item['icon']" class="h-5 w-5 shrink-0 text-brand-300" />
+                                    @if ($item['badge'] > 0)
+                                        <span data-pending-dot class="absolute -right-1 -top-1 hidden h-2.5 w-2.5 rounded-full bg-amber-400 ring-2 ring-slate-950" :class="collapsed ? 'lg:block' : ''" aria-hidden="true"></span>
+                                    @endif
+                                </span>
+                                <span class="flex-1" :class="collapsed ? 'lg:sr-only' : ''">{{ $item['label'] }}</span>
+                                @if ($item['badge'] > 0)
+                                    <span aria-label="{{ $item['badge'] }} pendentes" class="ml-auto rounded-full bg-amber-400 px-2 py-0.5 text-xs font-semibold tabular-nums text-slate-950" :class="collapsed ? 'lg:hidden' : ''">{{ $item['badge'] }}</span>
+                                @endif
                             </a>
                         @elseif (isset($item['route']))
-                            <a href="{{ route($item['route'], $item['params'] ?? []) }}" title="{{ $item['label'] }}" :class="collapsed ? 'lg:justify-center lg:px-0' : ''" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-400 transition hover:bg-slate-900 hover:text-white">
-                                <x-admin.icon :name="$item['icon']" class="h-5 w-5 shrink-0 text-slate-500" />
-                                <span :class="collapsed ? 'lg:sr-only' : ''">{{ $item['label'] }}</span>
+                            <a href="{{ route($item['route'], $item['params'] ?? []) }}" title="{{ $item['label'] }}{{ $item['badge'] > 0 ? " ({$item['badge']} pendentes)" : '' }}" :class="collapsed ? 'lg:justify-center lg:px-0' : ''" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-400 transition hover:bg-slate-900 hover:text-white">
+                                <span class="relative shrink-0">
+                                    <x-admin.icon :name="$item['icon']" class="h-5 w-5 shrink-0 text-slate-500" />
+                                    @if ($item['badge'] > 0)
+                                        <span data-pending-dot class="absolute -right-1 -top-1 hidden h-2.5 w-2.5 rounded-full bg-amber-400 ring-2 ring-slate-950" :class="collapsed ? 'lg:block' : ''" aria-hidden="true"></span>
+                                    @endif
+                                </span>
+                                <span class="flex-1" :class="collapsed ? 'lg:sr-only' : ''">{{ $item['label'] }}</span>
+                                @if ($item['badge'] > 0)
+                                    <span aria-label="{{ $item['badge'] }} pendentes" class="ml-auto rounded-full bg-amber-400 px-2 py-0.5 text-xs font-semibold tabular-nums text-slate-950" :class="collapsed ? 'lg:hidden' : ''">{{ $item['badge'] }}</span>
+                                @endif
                             </a>
                         @else
                             <span class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-400" aria-disabled="true">
