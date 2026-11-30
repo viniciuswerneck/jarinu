@@ -2,35 +2,29 @@
 
 namespace App\Http\Controllers\Admin;
 
-use App\Enums\BusinessClaimStatus;
-use App\Enums\BusinessCorrectionStatus;
-use App\Enums\BusinessReviewStatus;
 use App\Enums\BusinessStatus;
 use App\Enums\ClassifiedStatus;
-use App\Enums\ContactMessageStatus;
 use App\Http\Controllers\Controller;
 use App\Models\Business;
-use App\Models\BusinessClaim;
-use App\Models\BusinessCorrection;
-use App\Models\BusinessReview;
 use App\Models\Classified;
-use App\Models\ContactMessage;
+use App\Models\Event;
 use App\Models\User;
+use App\Support\AdminPendingQueue;
 use Illuminate\View\View;
 
 class DashboardController extends Controller
 {
-    public function __invoke(): View
+    public function __invoke(AdminPendingQueue $queue): View
     {
         return view('admin.dashboard', [
-            'stats' => [
-                ['label' => 'Usuários', 'value' => User::query()->count(), 'description' => 'Contas registradas no portal'],
-                ['label' => 'Empresas', 'value' => Business::query()->where('status', BusinessStatus::PUBLISHED)->count(), 'description' => 'Perfis publicados no guia'],
-                ['label' => 'Reivindicações pendentes', 'value' => BusinessClaim::query()->where('status', BusinessClaimStatus::PENDING)->count(), 'description' => 'Aguardando análise'],
-                ['label' => 'Avaliações em análise', 'value' => BusinessReview::query()->where('status', BusinessReviewStatus::PENDING)->count(), 'description' => 'Aguardando moderação'],
-                ['label' => 'Correções abertas', 'value' => BusinessCorrection::query()->where('status', BusinessCorrectionStatus::PENDING)->count(), 'description' => 'Dados reportados como errados'],
-                ['label' => 'Contatos novos', 'value' => ContactMessage::query()->where('status', ContactMessageStatus::NEW)->count(), 'description' => 'Mensagens a responder'],
-                ['label' => 'Classificados em análise', 'value' => Classified::query()->where('status', ClassifiedStatus::PENDING)->count(), 'description' => 'Aguardando moderação'],
+            'counts' => $queue->counts(),
+            'total' => $queue->total(),
+            'items' => $queue->items(10),
+            'totals' => [
+                ['label' => 'Empresas publicadas', 'value' => Business::query()->where('status', BusinessStatus::PUBLISHED)->count(), 'url' => route('admin.businesses.index')],
+                ['label' => 'Usuários', 'value' => User::query()->count(), 'url' => route('admin.users.index')],
+                ['label' => 'Classificados ativos', 'value' => Classified::query()->where('status', ClassifiedStatus::PUBLISHED)->count(), 'url' => route('admin.classifieds.index', ['status' => ClassifiedStatus::PUBLISHED->value])],
+                ['label' => 'Eventos futuros', 'value' => Event::query()->where('starts_at', '>=', now())->count(), 'url' => route('admin.events.index')],
             ],
         ]);
     }

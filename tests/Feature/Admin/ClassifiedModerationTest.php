@@ -103,5 +103,6 @@ it('shows pending classifieds count on the admin dashboard', function () {
     Classified::factory()->count(3)->create();
 
     $this->actingAs(moderator())->get(route('admin.dashboard'))
-        ->assertSeeInOrder(['Classificados em análise', '3', 'Aguardando moderação']);
+        ->assertSee('Esperando você (3)')
+        ->assertSeeInOrder(['Classificados', '3']);
 });

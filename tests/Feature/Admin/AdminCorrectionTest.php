@@ -54,8 +54,9 @@ it('shows pending reviews and open corrections on the dashboard and menu', funct
 
     $this->actingAs(correctionModerator())->get('/admin')
         ->assertOk()
-        ->assertSee('Avaliações em análise')
-        ->assertSee('Correções abertas')
+        ->assertSee('Esperando você (5)')
+        ->assertSeeInOrder(['Avaliações', '3'])
+        ->assertSeeInOrder(['Correções', '2'])
         ->assertSee(route('admin.reviews.index'), false)
         ->assertSee(route('admin.corrections.index'), false);
 });

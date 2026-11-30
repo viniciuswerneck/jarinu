@@ -155,6 +155,7 @@ it('shows real counts on the admin dashboard', function () {
 
     $this->actingAs(businessAdmin())->get(route('admin.dashboard'))
         ->assertOk()
-        ->assertSeeInOrder(['Empresas', '3', 'Perfis publicados no guia'])
-        ->assertSeeInOrder(['Reivindicações pendentes', '2', 'Aguardando análise']);
+        // 3 publicadas + as 2 empresas criadas pelas reivindicações (a factory publica)
+        ->assertSeeInOrder(['Empresas publicadas', '5'])
+        ->assertSeeInOrder(['Reivindicações', '2']);
 });

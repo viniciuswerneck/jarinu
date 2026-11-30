@@ -58,7 +58,8 @@ it('shows new messages on the dashboard and in the menu', function () {
     ContactMessage::factory()->count(2)->create();
 
     $this->actingAs(contactModerator())->get('/admin')
-        ->assertSee('Contatos novos')
+        ->assertSee('Esperando você (2)')
+        ->assertSeeInOrder(['Contatos', '2'])
         ->assertSee(route('admin.contacts.index'), false);
 });
 

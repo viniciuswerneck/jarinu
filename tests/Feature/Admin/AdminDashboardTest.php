@@ -27,3 +27,37 @@ it('lets the admin collapse the sidebar to icons on desktop', function () {
         ->and($html)->toContain('title="Usuários"')
         ->and($html)->toContain(":class=\"collapsed ? 'lg:sr-only' : ''\"");
 });
+
+function dashboardAdmin(): User
+{
+    return User::factory()->create(['role' => UserRole::SUPER_ADMIN]);
+}
+
+it('shows the pending queue with links to each item', function () {
+    $review = \App\Models\BusinessReview::factory()->create(['status' => \App\Enums\BusinessReviewStatus::PENDING, 'rating' => 4]);
+
+    $this->actingAs(dashboardAdmin())->get('/admin')
+        ->assertSee('Esperando você (1)')
+        ->assertSee('Avaliação 4★')
+        ->assertSee(route('admin.reviews.index').'#review-'.$review->id, false)
+        ->assertDontSee('Áreas de gestão');
+});
+
+it('says everything is up to date when nothing is pending', function () {
+    $this->actingAs(dashboardAdmin())->get('/admin')->assertSee('Tudo em dia ✓')->assertSee('Nenhuma pendência do público.');
+});
+
+it('tells how many more are pending beyond the first ten', function () {
+    \App\Models\ContactMessage::factory()->count(13)->create(['status' => \App\Enums\ContactMessageStatus::NEW]);
+    $this->actingAs(dashboardAdmin())->get('/admin')->assertSee('e mais 3 pendências');
+});
+
+it('escapes user text in the queue', function () {
+    \App\Models\ContactMessage::factory()->create(['status' => \App\Enums\ContactMessageStatus::NEW, 'name' => '<script>x</script>']);
+    $this->actingAs(dashboardAdmin())->get('/admin')->assertDontSee('<script>x</script>', false)->assertSee('&lt;script&gt;', false);
+});
+
+it('shows portal totals in the footer', function () {
+    \App\Models\Business::factory()->count(2)->create();
+    $this->actingAs(dashboardAdmin())->get('/admin')->assertSee('Portal em números')->assertSee('Empresas publicadas');
+});
