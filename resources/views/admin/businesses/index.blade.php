@@ -63,15 +63,33 @@
             </div>
         </form>
 
-        <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
-            <div class="border-b border-slate-200 px-6 py-5">
+        @if (session('error'))
+            <div class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{{ session('error') }}</div>
+        @endif
+        @if ($errors->has('ids') || $errors->has('action'))
+            <div class="rounded-xl border border-red-200 bg-red-50 px-4 py-3 text-sm text-red-800">{{ $errors->first('ids') ?: $errors->first('action') }}</div>
+        @endif
+
+        <form id="bulk-form" method="POST" action="{{ route('admin.businesses.bulk') }}">@csrf</form>
+
+        <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm" x-data="{ selected: [], all: {{ $businesses->pluck('id')->toJson() }} }">
+            <div class="flex flex-col gap-3 border-b border-slate-200 px-6 py-5 sm:flex-row sm:items-center sm:justify-between">
                 <h2 class="text-base font-semibold text-slate-900">{{ $businesses->total() }} {{ $businesses->total() === 1 ? 'empresa' : 'empresas' }}</h2>
+                <div class="flex flex-wrap items-center gap-2">
+                    <span class="text-sm text-slate-500" x-text="selected.length ? selected.length + ' selecionada(s)' : 'Selecione para agir em lote'"></span>
+                    <button type="submit" form="bulk-form" name="action" value="publish" :disabled="! selected.length" class="rounded-md bg-green-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-green-700 disabled:cursor-not-allowed disabled:opacity-40">Publicar selecionadas</button>
+                    <button type="submit" form="bulk-form" name="action" value="delete" :disabled="! selected.length" onclick="return confirm('Apagar as empresas selecionadas? As reivindicadas são mantidas. Não dá para desfazer.')" class="rounded-md bg-white px-3 py-1.5 text-xs font-semibold text-red-600 ring-1 ring-inset ring-red-200 hover:bg-red-50 disabled:cursor-not-allowed disabled:opacity-40">Apagar selecionadas</button>
+                </div>
             </div>
 
             <div class="overflow-x-auto">
                 <table class="min-w-full divide-y divide-slate-200">
                     <thead class="bg-slate-50">
                         <tr>
+                            <th scope="col" class="w-10 py-3 pl-6">
+                                <label class="sr-only" for="select-all">Selecionar todas desta página</label>
+                                <input id="select-all" type="checkbox" class="h-4 w-4 rounded border-slate-300 text-brand-700 focus:ring-brand-500" :checked="all.length && selected.length === all.length" @change="selected = $event.target.checked ? [...all] : []">
+                            </th>
                             <th scope="col" class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Nome</th>
                             <th scope="col" class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Categoria</th>
                             <th scope="col" class="px-6 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Status</th>
@@ -83,6 +101,10 @@
                     <tbody class="divide-y divide-slate-100 bg-white">
                         @forelse ($businesses as $business)
                             <tr>
+                                <td class="w-10 py-4 pl-6">
+                                    <label class="sr-only" for="select-{{ $business->id }}">Selecionar {{ $business->name }}</label>
+                                    <input id="select-{{ $business->id }}" type="checkbox" name="ids[]" value="{{ $business->id }}" form="bulk-form" x-model.number="selected" class="h-4 w-4 rounded border-slate-300 text-brand-700 focus:ring-brand-500">
+                                </td>
                                 <td class="px-6 py-4 text-sm">
                                     <p class="font-medium text-slate-900">{{ $business->name }}</p>
                                     @if ($business->neighborhood)
@@ -100,19 +122,31 @@
                                         Não reivindicada
                                     @endif
                                 </td>
-                                <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-600">{{ $business->osm_id ? 'OpenStreetMap' : 'Cadastro' }}</td>
+                                <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-600">{{ match (true) { $business->source === 'overture' => 'Overture Maps', $business->source === 'prefeitura' => 'Prefeitura', (bool) $business->osm_id => 'OpenStreetMap', default => 'Cadastro' } }}</td>
                                 <td class="whitespace-nowrap px-6 py-4 text-right text-sm">
                                     <div class="flex items-center justify-end gap-3">
-                                        @if ($business->status === \App\Enums\BusinessStatus::PUBLISHED)
-                                            <a href="{{ route('guide.show', $business) }}" class="font-semibold text-slate-600 hover:text-slate-900">Ver</a>
+                                        <a href="{{ route('guide.show', $business) }}" target="_blank" class="font-semibold text-slate-600 hover:text-slate-900">Ver</a>
+                                        @if ($business->status !== \App\Enums\BusinessStatus::PUBLISHED)
+                                            <form method="POST" action="{{ route('admin.businesses.publish', $business) }}">
+                                                @csrf
+                                                @method('PATCH')
+                                                <button type="submit" class="font-semibold text-green-700 hover:text-green-800">Publicar</button>
+                                            </form>
                                         @endif
                                         <a href="{{ route('admin.businesses.edit', $business) }}" class="font-semibold text-brand-700 hover:text-brand-800">Editar</a>
+                                        @unless ($business->is_claimed)
+                                            <form method="POST" action="{{ route('admin.businesses.destroy', $business) }}" onsubmit="return confirm('Apagar esta empresa? Não dá para desfazer.')">
+                                                @csrf
+                                                @method('DELETE')
+                                                <button type="submit" class="font-semibold text-red-600 hover:text-red-700">Apagar</button>
+                                            </form>
+                                        @endunless
                                     </div>
                                 </td>
                             </tr>
                         @empty
                             <tr>
-                                <td colspan="6" class="px-6 py-12 text-center text-sm text-slate-500">
+                                <td colspan="7" class="px-6 py-12 text-center text-sm text-slate-500">
                                     Nenhuma empresa encontrada.
                                 </td>
                             </tr>

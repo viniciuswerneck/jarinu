@@ -78,4 +78,55 @@ class BusinessController extends Controller
             ->orderBy('name')
             ->get();
     }
+
+    public function publish(Business $business): RedirectResponse
+    {
+        $business->update(['status' => BusinessStatus::PUBLISHED]);
+
+        return back()->with('status', "{$business->name} publicada no guia.");
+    }
+
+    public function destroy(Business $business): RedirectResponse
+    {
+        if ($business->is_claimed) {
+            return back()->with('error', "{$business->name} é reivindicada e tem responsável: para tirá-la do ar, mude o status na edição.");
+        }
+
+        $business->delete();
+
+        return back()->with('status', "{$business->name} apagada.");
+    }
+
+    public function bulk(Request $request): RedirectResponse
+    {
+        $validated = $request->validate([
+            'action' => ['required', Rule::in(['publish', 'delete'])],
+            'ids' => ['required', 'array', 'min:1', 'max:200'],
+            'ids.*' => ['integer'],
+        ], [
+            'ids.required' => 'Selecione pelo menos uma empresa.',
+        ]);
+
+        $query = Business::query()->whereIn('id', $validated['ids']);
+
+        if ($validated['action'] === 'publish') {
+            $count = $query->update(['status' => BusinessStatus::PUBLISHED]);
+
+            return back()->with('status', $count === 1 ? '1 empresa publicada.' : "{$count} empresas publicadas.");
+        }
+
+        $kept = (clone $query)->where('is_claimed', true)->count();
+        $deleted = 0;
+        foreach ($query->where('is_claimed', false)->get() as $business) {
+            $business->delete();
+            $deleted++;
+        }
+
+        $message = $deleted === 1 ? '1 empresa apagada.' : "{$deleted} empresas apagadas.";
+        if ($kept > 0) {
+            $message .= $kept === 1 ? ' 1 reivindicada foi mantida.' : " {$kept} reivindicadas foram mantidas.";
+        }
+
+        return back()->with('status', $message);
+    }
 }

@@ -11,7 +11,7 @@ class BusinessController extends Controller
 {
     public function show(Request $request, Business $business): View
     {
-        abort_unless($business->status === BusinessStatus::PUBLISHED, 404);
+        abort_unless($business->status === BusinessStatus::PUBLISHED || $request->user()?->isAdmin(), 404);
 
         $business->load([
             'category',

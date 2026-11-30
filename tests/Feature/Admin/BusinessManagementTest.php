@@ -37,6 +37,7 @@ it('allows super admin to unpublish a business', function () {
     ])->assertRedirect();
 
     expect($business->fresh()->status)->toBe(BusinessStatus::DRAFT);
+    auth()->logout();
     $this->get(route('guide.show', $business))->assertNotFound();
 });
 
