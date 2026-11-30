@@ -92,7 +92,7 @@ Para ver o portal "cheio" no ambiente local:
 php artisan db:seed --class=DemoSeeder
 ```
 
-Cria 28 empresas fictícias publicadas em vários bairros e categorias, 7 delas já reivindicadas e com postagens, além de reivindicações e cadastros pendentes para testar a moderação no admin. Também cria 14 classificados com fotos ilustrativas (10 publicados, 2 em análise, 1 recusado e 1 encerrado) e 10 eventos na agenda (8 próximos, 2 já realizados). Os usuários de exemplo usam e-mails `@exemplo.com` (`ana@`, `carlos@`, `mariana@`, `juliana@`, `roberto@`, `pedro@`, `fernanda@`, `lucas@`) com a senha `password`. Pode rodar mais de uma vez sem duplicar; o seeder se recusa a rodar em produção.
+Cria 28 empresas fictícias publicadas em vários bairros e categorias, 7 delas já reivindicadas e com postagens, além de reivindicações e cadastros pendentes para testar a moderação no admin. Também cria 14 classificados com fotos ilustrativas (10 publicados, 2 em análise, 1 recusado e 1 encerrado) 10 eventos na agenda (8 próximos, 2 já realizados), 3 páginas de História marcadas como texto de exemplo e modelos de "Sobre", "Termos de uso" e "Política de privacidade" para revisão. Os usuários de exemplo usam e-mails `@exemplo.com` (`ana@`, `carlos@`, `mariana@`, `juliana@`, `roberto@`, `pedro@`, `fernanda@`, `lucas@`) com a senha `password`. Pode rodar mais de uma vez sem duplicar; o seeder se recusa a rodar em produção.
 
 ### 4. Iniciar a aplicação
 
@@ -179,6 +179,12 @@ OSM_JARINU_RADIUS=5000
 - Eventos são cadastrados só pelo admin em **Administração → Agenda** (`/admin/events`): título, início/término, local, categoria, entrada, organizador/contato, link e imagem de capa. Podem ficar como rascunho e ser marcados como destaque.
 - O público vê `/agenda` com os próximos eventos agrupados por mês (eventos em andamento continuam aparecendo até o término) e a aba de eventos anteriores. Cada evento tem link "Ver no mapa" (OpenStreetMap) e "Adicionar ao calendário" (arquivo `.ics`).
 - Os tipos de evento ficam em **Administração → Categorias → Agenda**.
+
+## Páginas (História e institucionais)
+
+- Gerenciadas em **Administração → Páginas** (`/admin/pages`), em duas seções: **História** (`/historia` e `/historia/{slug}`) e **Institucional** (`/pagina/{slug}`, listadas automaticamente no rodapé quando publicadas).
+- O conteúdo é escrito em Markdown. HTML digitado é removido e links `javascript:` são bloqueados, então o texto pode ser editado sem risco de XSS.
+- Cada página tem resumo, ordem, imagem de capa opcional e pode ficar como rascunho.
 
 ## Estrutura inicial
 

@@ -196,7 +196,7 @@
                         <p class="mt-3 text-sm leading-6 text-brand-100/80">
                             Em breve você encontrará páginas sobre a origem de Jarinu, marcos históricos, pontos culturais e registros que contam a trajetória da cidade.
                         </p>
-                        <a href="#historia" class="mt-6 inline-flex items-center text-sm font-semibold text-white transition hover:text-brand-100">
+                        <a href="{{ route('history.index') }}" class="mt-6 inline-flex items-center text-sm font-semibold text-white transition hover:text-brand-100">
                             Acompanhar novidades
                             <svg class="ml-2 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
                         </a>

@@ -9,6 +9,7 @@ use App\Models\BusinessPost;
 use App\Models\Classified;
 use App\Models\ClassifiedImage;
 use App\Models\Event;
+use App\Models\Page;
 use Database\Seeders\DemoSeeder;
 use Illuminate\Support\Facades\Storage;
 
@@ -33,6 +34,9 @@ it('seeds demo data idempotently', function () {
     expect(Event::query()->published()->upcoming()->count())->toBe(8);
     expect(Event::query()->past()->count())->toBe(2);
     expect(Event::query()->whereNull('category_id')->count())->toBe(0);
+
+    expect(Page::query()->published()->where('section', Page::SECTION_HISTORY)->count())->toBe(3);
+    expect(Page::query()->published()->where('section', Page::SECTION_INSTITUTIONAL)->count())->toBe(3);
 });
 
 it('refuses to run in production', function () {

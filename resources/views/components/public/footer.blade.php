@@ -21,7 +21,7 @@
                         <li><a href="{{ route('guide.index') }}" class="transition hover:text-brand-800">Guia</a></li>
                         <li><a href="{{ route('events.index') }}" class="transition hover:text-brand-800">Agenda</a></li>
                         <li><a href="{{ route('classifieds.index') }}" class="transition hover:text-brand-800">Classificados</a></li>
-                        <li><a href="#historia" class="transition hover:text-brand-800">História</a></li>
+                        <li><a href="{{ route('history.index') }}" class="transition hover:text-brand-800">História</a></li>
                     </ul>
                 </div>
                 <div>
@@ -40,14 +40,17 @@
                         @endauth
                     </ul>
                 </div>
-                <div>
-                    <h3 class="text-sm font-semibold text-slate-900">Jarinu</h3>
-                    <ul class="mt-4 space-y-3 text-sm text-slate-600">
-                        <li><span class="text-slate-500">Comércio e serviços</span></li>
-                        <li><span class="text-slate-500">Eventos da cidade</span></li>
-                        <li><span class="text-slate-500">Informação confiável</span></li>
-                    </ul>
-                </div>
+                @php($institutionalPages = \App\Models\Page::query()->published()->section(\App\Models\Page::SECTION_INSTITUTIONAL)->get(['id', 'section', 'title', 'slug']))
+                @if ($institutionalPages->isNotEmpty())
+                    <div>
+                        <h3 class="text-sm font-semibold text-slate-900">Portal</h3>
+                        <ul class="mt-4 space-y-3 text-sm text-slate-600">
+                            @foreach ($institutionalPages as $institutionalPage)
+                                <li><a href="{{ $institutionalPage->url() }}" class="transition hover:text-brand-800">{{ $institutionalPage->title }}</a></li>
+                            @endforeach
+                        </ul>
+                    </div>
+                @endif
             </div>
         </div>
 

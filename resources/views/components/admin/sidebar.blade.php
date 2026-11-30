@@ -6,7 +6,7 @@
         ['label' => 'Reivindicações', 'route' => 'admin.claims.index', 'active' => request()->routeIs('admin.claims.*'), 'icon' => 'business'],
         ['label' => 'Classificados', 'route' => 'admin.classifieds.index', 'active' => request()->routeIs('admin.classifieds.*'), 'icon' => 'classifieds'],
         ['label' => 'Agenda', 'route' => 'admin.events.index', 'active' => request()->routeIs('admin.events.*'), 'icon' => 'calendar'],
-        ['label' => 'História', 'active' => false, 'icon' => 'history', 'soon' => true],
+        ['label' => 'Páginas', 'route' => 'admin.pages.index', 'active' => request()->routeIs('admin.pages.*'), 'icon' => 'history'],
         ['label' => 'Usuários', 'active' => false, 'icon' => 'users', 'soon' => true],
         ['label' => 'Configurações', 'active' => false, 'icon' => 'settings', 'soon' => true],
     ];

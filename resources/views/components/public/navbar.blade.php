@@ -17,7 +17,7 @@
                     <a href="{{ route('guide.index') }}" class="{{ request()->routeIs('guide.*') ? 'text-brand-800 bg-brand-50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }} rounded-md px-3 py-2 text-sm font-semibold transition-colors">Guia</a>
                     <a href="{{ route('events.index') }}" class="{{ request()->routeIs('events.*') ? 'text-brand-800 bg-brand-50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }} rounded-md px-3 py-2 text-sm font-semibold transition-colors">Agenda</a>
                     <a href="{{ route('classifieds.index') }}" class="{{ request()->routeIs('classifieds.*') ? 'text-brand-800 bg-brand-50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }} rounded-md px-3 py-2 text-sm font-semibold transition-colors">Classificados</a>
-                    <a href="#historia" class="rounded-md px-3 py-2 text-sm font-semibold text-slate-600 transition-colors hover:bg-slate-50 hover:text-slate-900">História</a>
+                    <a href="{{ route('history.index') }}" class="{{ request()->routeIs('history.*') ? 'text-brand-800 bg-brand-50' : 'text-slate-600 hover:text-slate-900 hover:bg-slate-50' }} rounded-md px-3 py-2 text-sm font-semibold transition-colors">História</a>
                 </div>
             </div>
 
@@ -62,7 +62,7 @@
             <a href="{{ route('guide.index') }}" class="{{ request()->routeIs('guide.*') ? 'bg-brand-50 text-brand-800' : 'text-slate-700 hover:bg-slate-50' }} block rounded-md px-3 py-2 text-base font-semibold">Guia</a>
             <a href="{{ route('events.index') }}" class="block rounded-md px-3 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50">Agenda</a>
             <a href="{{ route('classifieds.index') }}" class="block rounded-md px-3 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50">Classificados</a>
-            <a href="#historia" class="block rounded-md px-3 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50">História</a>
+            <a href="{{ route('history.index') }}" class="block rounded-md px-3 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50">História</a>
         </div>
         <div class="border-t border-slate-200 px-4 py-4 sm:px-6">
             @auth
