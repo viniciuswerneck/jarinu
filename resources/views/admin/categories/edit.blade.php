@@ -3,10 +3,10 @@
 
     <div class="space-y-8">
         <div>
-            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-700">Guia</p>
+            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-700">{{ \App\Models\Category::TYPES[$type] }}</p>
             <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-950">Editar categoria</h1>
             <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
-                Atualize as informações da categoria do guia.
+                Atualize as informações da categoria.
             </p>
         </div>
 

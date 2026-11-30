@@ -7,69 +7,89 @@ use App\Http\Requests\Admin\StoreCategoryRequest;
 use App\Http\Requests\Admin\UpdateCategoryRequest;
 use App\Models\Category;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\View\View;
 
 class CategoryController extends Controller
 {
-    public function index(): View
+    public function index(Request $request): View
     {
+        $type = $this->requestedType($request);
+
         $categories = Category::query()
-            ->where('type', 'guide')
+            ->where('type', $type)
             ->orderBy('name')
-            ->paginate(20);
+            ->paginate(20)
+            ->withQueryString();
 
         return view('admin.categories.index', [
             'categories' => $categories,
+            'type' => $type,
         ]);
     }
 
-    public function create(): View
+    public function create(Request $request): View
     {
-        return view('admin.categories.create');
+        return view('admin.categories.create', [
+            'type' => $this->requestedType($request),
+        ]);
     }
 
     public function store(StoreCategoryRequest $request): RedirectResponse
     {
-        Category::query()->create($request->validated());
+        $category = Category::query()->create($request->validated());
 
-        return redirect()
-            ->route('admin.categories.index')
-            ->with('status', 'Categoria criada com sucesso.');
+        return $this->redirectToIndex($category->type, 'Categoria criada com sucesso.');
     }
 
     public function edit(Category $category): View
     {
-        $this->ensureGuideCategory($category);
+        $this->ensureManagedType($category);
 
         return view('admin.categories.edit', [
             'category' => $category,
+            'type' => $category->type,
         ]);
     }
 
     public function update(UpdateCategoryRequest $request, Category $category): RedirectResponse
     {
-        $this->ensureGuideCategory($category);
+        $this->ensureManagedType($category);
 
         $category->update($request->validated());
 
-        return redirect()
-            ->route('admin.categories.index')
-            ->with('status', 'Categoria atualizada com sucesso.');
+        return $this->redirectToIndex($category->type, 'Categoria atualizada com sucesso.');
     }
 
     public function destroy(Category $category): RedirectResponse
     {
-        $this->ensureGuideCategory($category);
+        $this->ensureManagedType($category);
 
         $category->delete();
 
-        return redirect()
-            ->route('admin.categories.index')
-            ->with('status', 'Categoria removida com sucesso.');
+        return $this->redirectToIndex($category->type, 'Categoria removida com sucesso.');
     }
 
-    private function ensureGuideCategory(Category $category): void
+    private function requestedType(Request $request): string
     {
-        abort_unless($category->type === 'guide', 404);
+        $type = (string) $request->query('tipo', 'guide');
+
+        abort_unless(array_key_exists($type, Category::TYPES), 404);
+
+        return $type;
+    }
+
+    private function redirectToIndex(string $type, string $message): RedirectResponse
+    {
+        $parameters = $type === 'guide' ? [] : ['tipo' => $type];
+
+        return redirect()
+            ->route('admin.categories.index', $parameters)
+            ->with('status', $message);
+    }
+
+    private function ensureManagedType(Category $category): void
+    {
+        abort_unless(array_key_exists($category->type, Category::TYPES), 404);
     }
 }

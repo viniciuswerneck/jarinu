@@ -76,3 +76,47 @@ it('returns not found for non-guide categories on admin category endpoints', fun
 
     $this->assertDatabaseHas('categories', ['id' => $category->id, 'slug' => 'noticias', 'type' => 'news']);
 });
+
+it('allows super admin to manage classified categories separately from guide ones', function () {
+    $admin = User::factory()->create();
+    $admin->forceFill(['role' => UserRole::SUPER_ADMIN])->save();
+    Category::factory()->create(['type' => 'guide', 'slug' => 'outros', 'name' => 'Outros do Guia']);
+
+    $this->actingAs($admin)->post(route('admin.categories.store'), [
+        'type' => 'classified',
+        'name' => 'Outros Classificados',
+        'slug' => 'outros',
+        'is_active' => true,
+    ])->assertRedirect(route('admin.categories.index', ['tipo' => 'classified']));
+
+    $this->assertDatabaseHas('categories', ['type' => 'classified', 'slug' => 'outros']);
+
+    $this->actingAs($admin)->get(route('admin.categories.index', ['tipo' => 'classified']))
+        ->assertOk()
+        ->assertSee('Outros Classificados')
+        ->assertDontSee('Outros do Guia');
+});
+
+it('rejects duplicate slugs within the same category type', function () {
+    $admin = User::factory()->create();
+    $admin->forceFill(['role' => UserRole::SUPER_ADMIN])->save();
+    Category::factory()->create(['type' => 'classified', 'slug' => 'moveis']);
+
+    $this->actingAs($admin)->post(route('admin.categories.store'), [
+        'type' => 'classified',
+        'name' => 'Móveis',
+        'slug' => 'moveis',
+    ])->assertSessionHasErrors('slug');
+});
+
+it('rejects unknown category types', function () {
+    $admin = User::factory()->create();
+    $admin->forceFill(['role' => UserRole::SUPER_ADMIN])->save();
+
+    $this->actingAs($admin)->get(route('admin.categories.index', ['tipo' => 'news']))->assertNotFound();
+    $this->actingAs($admin)->post(route('admin.categories.store'), [
+        'type' => 'news',
+        'name' => 'Notícias',
+        'slug' => 'noticias',
+    ])->assertSessionHasErrors('type');
+});

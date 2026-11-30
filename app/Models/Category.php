@@ -11,6 +11,11 @@ class Category extends Model
     /** @use HasFactory<CategoryFactory> */
     use HasFactory;
 
+    public const TYPES = [
+        'guide' => 'Guia',
+        'classified' => 'Classificados',
+    ];
+
     /**
      * @var list<string>
      */

@@ -29,12 +29,28 @@ class CategorySeeder extends Seeder
             'Outros',
         ];
 
-        foreach ($categories as $name) {
-            $slug = str($name)->slug()->toString();
-            Category::query()->updateOrCreate(
-                ['slug' => $slug, 'type' => 'guide'],
-                ['name' => $name, 'is_active' => true],
-            );
+        $classifiedCategories = [
+            'Eletrônicos',
+            'Celulares',
+            'Móveis',
+            'Eletrodomésticos',
+            'Veículos',
+            'Roupas e Calçados',
+            'Infantil',
+            'Esporte e Lazer',
+            'Ferramentas',
+            'Animais e Acessórios',
+            'Casa e Jardim',
+            'Outros',
+        ];
+
+        foreach (['guide' => $categories, 'classified' => $classifiedCategories] as $type => $names) {
+            foreach ($names as $name) {
+                Category::query()->updateOrCreate(
+                    ['slug' => str($name)->slug()->toString(), 'type' => $type],
+                    ['name' => $name, 'is_active' => true],
+                );
+            }
         }
     }
 }

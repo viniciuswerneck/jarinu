@@ -2,8 +2,10 @@
 
 namespace App\Http\Requests\Admin;
 
+use App\Models\Category;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
+use Illuminate\Validation\Rule;
 
 class StoreCategoryRequest extends FormRequest
 {
@@ -19,7 +21,8 @@ class StoreCategoryRequest extends FormRequest
     {
         return [
             'name' => ['required', 'string', 'max:255'],
-            'slug' => ['required', 'string', 'max:255', 'unique:categories,slug'],
+            'type' => ['required', Rule::in(array_keys(Category::TYPES))],
+            'slug' => ['required', 'string', 'max:255', Rule::unique('categories', 'slug')->where('type', $this->input('type'))],
             'is_active' => ['boolean'],
         ];
     }
@@ -28,6 +31,7 @@ class StoreCategoryRequest extends FormRequest
     {
         $this->merge([
             'is_active' => $this->boolean('is_active'),
+            'type' => $this->input('type', 'guide'),
         ]);
     }
 }
