@@ -97,6 +97,10 @@
                     </div>
                 @endif
 
+                @unless ($business->is_claimed)
+                    @include('guide.partials.register-cta')
+                @endunless
+
                 @if ($business->posts->isNotEmpty())
                     <div class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-black/5 sm:p-8">
                         <h2 class="text-2xl font-semibold text-brand-950">Novidades</h2>

@@ -84,3 +84,16 @@ it('announces each review rating to screen readers', function () {
     $this->get(route('guide.show', $this->business))
         ->assertSee('<span class="sr-only">4 de 5 estrelas</span>', false);
 });
+
+it('invites other businesses to register on unclaimed profiles only', function () {
+    $this->get(route('guide.show', $this->business))
+        ->assertOk()
+        ->assertSee('Sua empresa também pode estar aqui')
+        ->assertSee(route('businesses.register.create'), false);
+
+    $this->business->update(['is_claimed' => true]);
+
+    $this->get(route('guide.show', $this->business))
+        ->assertOk()
+        ->assertDontSee('Sua empresa também pode estar aqui');
+});
