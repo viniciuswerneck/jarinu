@@ -119,7 +119,7 @@
     }
 
     .hero-rise > * {
-        animation: hero-rise 400ms var(--ease-out) both;
+        animation: hero-rise 400ms var(--ease-out) backwards;
     }
 
     .hero-rise > :nth-child(2) {
@@ -137,6 +137,11 @@
     .hero-rise > :nth-child(n + 5) {
         animation-delay: 170ms;
     }
+
+    .hero-sun {
+        animation: sun-float 8s cubic-bezier(0.45, 0, 0.55, 1) infinite;
+        will-change: transform;
+    }
 }
 
 @starting-style {
@@ -150,6 +155,16 @@
     from {
         opacity: 0;
         transform: translateY(8px);
+    }
+}
+
+@keyframes sun-float {
+    0%,
+    100% {
+        transform: translateY(0);
+    }
+    50% {
+        transform: translateY(-8px);
     }
 }
 
@@ -183,6 +198,10 @@
     }
 
     .hero-rise > * {
-        animation: fade-in 200ms ease both;
+        animation: fade-in 200ms ease backwards;
+    }
+
+    .hero-sun {
+        animation: none;
     }
 }

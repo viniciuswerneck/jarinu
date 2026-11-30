@@ -2,7 +2,7 @@
     {{-- Hero --}}
     <section class="relative overflow-hidden bg-gradient-to-b from-sun-100 via-sun-50 to-brand-50">
         <div class="pointer-events-none absolute -right-24 -top-24 h-96 w-96 rounded-full bg-sun-300/50 blur-3xl" aria-hidden="true"></div>
-        <div class="pointer-events-none absolute right-[12%] top-16 hidden h-40 w-40 rounded-full bg-gradient-to-br from-sun-300 to-sun-500 shadow-[0_0_120px_40px_rgba(242,179,61,0.35)] lg:block" aria-hidden="true"></div>
+        <div class="hero-sun pointer-events-none absolute right-[12%] top-16 hidden h-40 w-40 rounded-full bg-gradient-to-br from-sun-300 to-sun-500 shadow-[0_0_120px_40px_rgba(242,179,61,0.35)] lg:block" aria-hidden="true"></div>
 
         <div class="relative mx-auto max-w-7xl px-4 pb-40 pt-14 sm:px-6 sm:pb-48 sm:pt-20 lg:px-8">
             <div class="hero-rise max-w-3xl">
