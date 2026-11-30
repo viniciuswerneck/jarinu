@@ -40,6 +40,8 @@ class Business extends Model
         'longitude',
         'osm_type',
         'osm_id',
+        'source',
+        'source_url',
         'status',
         'is_claimed',
     ];

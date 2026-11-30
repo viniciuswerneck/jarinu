@@ -19,7 +19,7 @@ it('seeds demo data idempotently', function () {
     $this->seed(DemoSeeder::class);
     $this->seed(DemoSeeder::class);
 
-    expect(Business::query()->where('status', BusinessStatus::PUBLISHED)->count())->toBe(28);
+    expect(Business::query()->where('status', BusinessStatus::PUBLISHED)->whereNull('source')->count())->toBe(28);
     expect(Business::query()->where('is_claimed', true)->count())->toBe(7);
     expect(BusinessPost::query()->count())->toBe(9);
     expect(BusinessClaim::query()->where('status', BusinessClaimStatus::PENDING)->count())->toBe(5);
@@ -36,7 +36,7 @@ it('seeds demo data idempotently', function () {
     expect(Event::query()->whereNull('category_id')->count())->toBe(0);
 
     expect(Page::query()->published()->where('section', Page::SECTION_HISTORY)->count())->toBe(3);
-    expect(Page::query()->published()->where('section', Page::SECTION_INSTITUTIONAL)->count())->toBe(3);
+    expect(Page::query()->published()->where('section', Page::SECTION_INSTITUTIONAL)->count())->toBe(4);
 });
 
 it('refuses to run in production', function () {

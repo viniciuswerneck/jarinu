@@ -1,0 +1,68 @@
+<?php
+
+// Fonte: Prefeitura de Jarinu, seção Turismo (consultado em 30/11/2026).
+// https://www.jarinu.sp.gov.br/turismo/gastronomia e https://www.jarinu.sp.gov.br/turismo/hospedagens
+// Formato: [nome, categoria (slug), endereço, bairro, telefone, página de origem, site (opcional)]
+
+$gastronomia = 'https://www.jarinu.sp.gov.br/turismo/gastronomia';
+$hospedagens = 'https://www.jarinu.sp.gov.br/turismo/hospedagens';
+
+return [
+    ['Acarajé da Mari', 'alimentacao', 'Rua Bari, 382', 'Dos Ivo', '(11) 95779-6257', $gastronomia],
+    ['Açaí, Tapioca & Cia', 'alimentacao', 'Rua Juvenal Lopes de Camargo, 300', 'Centro', '(11) 96394-2679', $gastronomia],
+    ['Adega e Empório Falcão', 'mercados', 'Estrada Natal Lorencini, km 5', 'Pitangal', '(11) 99647-2116', $gastronomia],
+    ['Armazém Dallas', 'mercados', 'Av. Vereador João Pedro Ferraz', 'Esplanada do Carmo', '(11) 99630-1559', $gastronomia],
+    ['Bella Bari', 'restaurantes', 'Rua Cel. José Inácio, 131', 'Centro', '(11) 4016-3379', $gastronomia],
+    ['Bella Bari Adega e Pizzaria 2 Irmãos', 'restaurantes', 'Rua Cel. José Inácio, 107', 'Centro', '(11) 4016-4450', $gastronomia],
+    ['Casarão "7"', 'restaurantes', 'Rua José de Moura, 122', 'Centro', null, $gastronomia],
+    ['Chalé Frutos do Campo', 'alimentacao', 'Estrada Municipal Atilio Squizato, 15', 'Fim do Campo', '(11) 4016-5424', $gastronomia],
+    ['Churrascaria Barril Gril', 'restaurantes', 'Rod. Edgard Máximo Zambotto, km 73', 'Trieste', '(11) 4016-1255', $gastronomia],
+    ['Churrascaria Galpão Gaúcho', 'restaurantes', 'Rod. Edgard Máximo Zambotto, km 71', 'Alambique', '(11) 4016-3572', $gastronomia],
+    ['Churrascaria Lareiras', 'restaurantes', 'Rod. Edgard Máximo Zambotto, km 78', 'Ponte Alta', '(11) 99179-6723', $gastronomia],
+    ['Costelão Fogo de Chão', 'restaurantes', 'Av. São Luiz, 2500', 'Maracanã', '(11) 93377-2142', $gastronomia],
+    ['Delícias do Milho', 'alimentacao', 'Rod. Edgard Máximo Zambotto, km 70', 'Fim do Campo', '(11) 4016-1191', $gastronomia],
+    ['Empório D. Maria', 'alimentacao', 'Rua Vereador Herminio Contesini, 41', 'Centro', '(11) 94239-4508', $gastronomia],
+    ['Estação Gourmet Restaurante e Pizzaria', 'restaurantes', 'Rua Cel. José Inácio, 63', 'Centro', '(11) 4016-2042', $gastronomia],
+    ["Et's Burger e Pizza", 'alimentacao', 'Av. Ângelo Bernucci, 157', 'Centro', '(11) 96860-3872', $gastronomia],
+    ['Fermentaria Local', 'alimentacao', 'Rua Silvia, 59', 'Maracanã', '(11) 98811-6014', $gastronomia],
+    ["Friday's Bier Cervejaria Artesanal", 'alimentacao', 'Rua Padre João Batista Riolo, 135', 'Jardim da Saúde', '(11) 99708-5880', $gastronomia],
+    ['Graal Mirante', 'restaurantes', 'Rod. D. Pedro I, km 89', 'Ponte Alta', '(11) 2858-4929', $gastronomia],
+    ['Good Milk Shake', 'alimentacao', 'Rua Independência, 42', 'Centro', '(11) 4016-2826', $gastronomia],
+    ['Holland Confeitaria', 'padarias', 'Rua João Pessoa, 189, loja 5 (Galeria Shopping Kiko)', 'Centro', '(11) 97894-7006', $gastronomia],
+    ['Ice Nunes Sorvetes', 'alimentacao', 'Rua José Eduardo, 126', 'Maracanã', '(11) 99835-8341', $gastronomia],
+    ['Lanchonete Laranjão', 'alimentacao', 'Rod. Edgard Máximo Zambotto, km 71', 'Alambique', null, $gastronomia],
+    ['Lice Café', 'alimentacao', 'Rua Independência, 342', 'Centro', '(11) 91270-0346', $gastronomia],
+    ['Milk Shake Mix e Açaí Jarinu', 'alimentacao', 'Rua Independência, 313', 'Centro', '(11) 95610-3187', $gastronomia],
+    ['Pig Bom On Tap – Choperia', 'alimentacao', 'Av. Conceição, 90', 'Maracanã', '(11) 4016-3281', $gastronomia],
+    ['Panificadora 17 de Abril', 'padarias', 'Rua Independência, 135', 'Centro', '(11) 4016-4334', $gastronomia],
+    ['Pesqueiro Pedra Azul', 'lazer', 'Rod. Edgard Máximo Zambotto, km 69', 'Pedra Azul', '(11) 94191-7757', $gastronomia],
+    ['Pesqueiro Pedra Branca', 'lazer', 'Rod. Edgard Máximo Zambotto, km 70', 'Pedra Branca', '(11) 99898-6012', $gastronomia],
+    ['Pizzaria Kantinho da Amizade', 'restaurantes', 'Av. Conceição, 152', 'Maracanã', '(11) 4016-3492', $gastronomia],
+    ['Pizzaria Bella Bari', 'restaurantes', 'Rua Cel. José Inácio, 09', 'Centro', '(11) 4016-1051', $gastronomia],
+    ['Pizzaria Bella Itália', 'restaurantes', 'Rua Dr. Arthur Bernardes, 344', 'Centro', '(11) 4016-1755', $gastronomia],
+    ['Pizzaria De & Li', 'restaurantes', 'Rua José Eduardo, 115', 'Maracanã', '(11) 4017-2176', $gastronomia],
+    ['Pizzaria Tia Cleunice', 'restaurantes', 'Rua José Eduardo, 200', 'Maracanã', '(11) 4016-1928', $gastronomia],
+    ['Point Açaideira Açaí Jarinu', 'alimentacao', 'Av. Dr. Arthur Bernardes, 413', 'Centro', '(11) 97532-1249', $gastronomia],
+    ['Poli Geleias', 'alimentacao', 'Av. Dr. Antenor Soares Gandra, 74', 'Centro', '(11) 99914-2542', $gastronomia],
+    ['Restaurante Tia Nilza', 'restaurantes', 'Rua Independência, 152', 'Centro', '(11) 4016-4452', $gastronomia],
+    ['Sítio Rancho do Vale – Pesqueiro', 'lazer', 'Estrada Municipal Jacinto Marin, s/n', 'Pitangal', '(11) 94478-3280', $gastronomia],
+    ['Suelem Doces', 'alimentacao', 'Av. Dr. Antenor Soares Gandra, 458', 'Centro', '(11) 97372-5309', $gastronomia],
+    ['Tadeu – Sorvetes tradicionais', 'alimentacao', 'Praça da Matriz', 'Centro', null, $gastronomia],
+    ['Tenda da Lua – Café e Lanchonete', 'alimentacao', 'Rua João Pessoa, 118', 'Centro', '(11) 97312-5310', $gastronomia],
+    ['Villão Public House', 'alimentacao', 'Rua Bari, 206', 'Vila Nova Trieste', '(11) 94574-3451', $gastronomia],
+    ['Vinícola Santa Bruna – Restaurante', 'restaurantes', 'Estrada Municipal Xisto Valter Bernucci, km 1,5', 'Água Preta', '(11) 93708-6676 / (11) 4016-1982', $gastronomia],
+
+    ['Alegro by Tauá', 'hospedagem', 'Estrada Municipal Alberto Tofani, 6.100', 'Ponte Alta', '(11) 3182-0500', $hospedagens],
+    ['Chácara Green Hill – B&B', 'hospedagem', 'Estrada Ernesta Biasin Ferrara, s/nº', 'Chavi', null, $hospedagens],
+    ["Fazenda D'Anape", 'hospedagem', 'Rod. Edgard Máximo Zambotto, km 70,5', 'Fim do Campo', '(11) 3182-0260', $hospedagens],
+    ['Hotel Canaã Express', 'hospedagem', 'Av. Ângelo Bernucci, 447 – Rod. Edgard Máximo Zambotto, km 71', 'Alambique', '(11) 94748-3559 / (11) 96570-2201', $hospedagens],
+    ['Hotel Paradies Express', 'hospedagem', 'Av. Vereador João Pedro Ferraz, 1.300', 'Bairro José de Lima', '(11) 2750-2500', $hospedagens],
+    ['Hotel Pirâmides Jarinu', 'hospedagem', 'Rod. Edgard Máximo Zambotto, km 74,5', 'Nova Trieste', '(11) 4016-3452', $hospedagens],
+    ['Hotel Vison', 'hospedagem', 'Rua Benedito Estevam de Godoy, 80', 'Jardim da Saúde', '(11) 4016-3137', $hospedagens],
+    ['Pousada Jarinu', 'hospedagem', 'Rod. Edgard Máximo Zambotto, km 66,2 – Av. São Luiz', 'Estância São Luiz', '(11) 93377-2142', $hospedagens],
+    ['Pousada Mariângela', 'hospedagem', 'Rua Lucrécia Valéria, 74', 'Parque Antônio Af. Pereira', '(11) 4016-3249 / (11) 99842-4167', $hospedagens],
+    ['Recanto da Preguiça', 'hospedagem', 'Rua Dinah de Barros, 1771', 'Maracanã', '(11) 94224-5732', $hospedagens],
+    ['Pousada Recanto dos Maximianos', 'hospedagem', 'Rod. Edgard Máximo Zambotto, km 69,5', 'Fim do Campo', '(11) 4016-1136', $hospedagens],
+    ['Pousada Sítio Pauletto', 'hospedagem', null, 'Água Preta', '(11) 4016-4729', $hospedagens, 'https://www.sitiopauletto.com.br'],
+    ['SP Race Park', 'lazer', 'Estrada Municipal Xisto Walter Bernucci', 'Água Preta', '(11) 95190-6850', $hospedagens],
+];

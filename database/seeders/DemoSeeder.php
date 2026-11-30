@@ -34,7 +34,7 @@ class DemoSeeder extends Seeder
             throw new RuntimeException('DemoSeeder cria dados fictícios e não pode rodar em produção.');
         }
 
-        $this->call(CategorySeeder::class);
+        $this->call(PrefeituraContentSeeder::class);
 
         $users = $this->seedUsers();
         $businesses = $this->seedBusinesses();
@@ -396,53 +396,6 @@ class DemoSeeder extends Seeder
     private function seedPages(): void
     {
         $pages = [
-            [Page::SECTION_HISTORY, 'origem-de-jarinu', 'A origem de Jarinu', 'Dos primeiros caminhos de tropeiros à formação do povoado.', 1, true, <<<'MD'
-> **Texto de exemplo.** Este conteúdo é fictício e serve apenas para visualizar o layout. Substitua pelo texto oficial no painel administrativo.
-
-## Os primeiros caminhos
-
-Antes de existir a cidade, a região era cortada por trilhas usadas por tropeiros que levavam mercadorias entre o interior e o litoral. Os pousos ao longo dessas trilhas reuniam pequenas roças, capelas e as primeiras famílias.
-
-## O povoado
-
-Com o tempo, o comércio em torno da capela deu origem a um povoado. As festas religiosas e as feiras de produtores eram os momentos em que toda a vizinhança se encontrava.
-
-- Primeiras famílias e propriedades rurais
-- Construção da capela
-- Abertura das estradas que ligam os bairros
-
-## Emancipação
-
-A conquista da autonomia política marcou o início de uma nova fase, com escolas, posto de saúde e a organização dos bairros que conhecemos hoje.
-MD],
-            [Page::SECTION_HISTORY, 'marcos-historicos', 'Marcos históricos', 'Datas e acontecimentos que ajudaram a construir a cidade.', 2, true, <<<'MD'
-> **Texto de exemplo.** Este conteúdo é fictício e serve apenas para visualizar o layout. Substitua pelo texto oficial no painel administrativo.
-
-## Linha do tempo
-
-1. **Século XIX** — pousos de tropeiros e primeiras propriedades rurais.
-2. **Início do século XX** — crescimento do povoado em torno da igreja.
-3. **Meados do século XX** — chegada da energia elétrica e das primeiras linhas de ônibus.
-4. **Emancipação** — instalação do município e da primeira Câmara.
-5. **Anos 2000** — crescimento das chácaras e do turismo rural.
-MD],
-            [Page::SECTION_HISTORY, 'pontos-culturais', 'Pontos culturais e de memória', 'Lugares que guardam a memória e a cultura da cidade.', 3, true, <<<'MD'
-> **Texto de exemplo.** Este conteúdo é fictício e serve apenas para visualizar o layout. Substitua pelo texto oficial no painel administrativo.
-
-## Igreja Matriz
-
-Ponto de encontro da comunidade há gerações, palco das principais festas religiosas da cidade.
-
-## Praça da Matriz
-
-O coração do centro: feiras, apresentações da Banda Municipal e encontros de fim de semana.
-
-## Estradas rurais
-
-Os caminhos entre os bairros rurais preservam paisagens, capelas e casarões antigos que contam a história do campo.
-
-> Tem fotos antigas ou histórias da família para compartilhar? Fale com a equipe do portal.
-MD],
             [Page::SECTION_INSTITUTIONAL, 'sobre', 'Sobre o portal', 'O que é o Portal de Jarinu e como ele funciona.', 1, true, <<<'MD'
 O **Portal de Jarinu** reúne em um só lugar o guia de comércios e serviços, a agenda de eventos, os classificados da comunidade e a história da cidade.
 
@@ -504,9 +457,6 @@ MD],
                 ],
             );
 
-            if ($section === Page::SECTION_HISTORY && ! $page->cover_image_path) {
-                $page->update(['cover_image_path' => $this->placeholderImage("pages/{$page->id}/demo.jpg", $title, $index + 4)]);
-            }
         }
     }
 

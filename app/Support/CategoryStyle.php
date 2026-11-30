@@ -40,6 +40,7 @@ class CategoryStyle
         'imobiliarias' => ['green', 'home'],
         'profissionais' => ['sky', 'briefcase'],
         'lazer' => ['teal', 'sun'],
+        'hospedagem' => ['violet', 'home'],
         'eletronicos' => ['sky', 'computer'],
         'celulares' => ['sky', 'phone'],
         'moveis' => ['clay', 'home'],

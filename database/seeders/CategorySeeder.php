@@ -26,6 +26,7 @@ class CategorySeeder extends Seeder
             'Imobiliárias',
             'Profissionais',
             'Lazer',
+            'Hospedagem',
             'Outros',
         ];
 

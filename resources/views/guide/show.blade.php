@@ -106,7 +106,7 @@
                 @endif
             </div>
 
-            <aside class="relative z-10 min-w-0 space-y-6 lg:-mt-6">
+            <aside class="relative z-10 order-first min-w-0 space-y-6 lg:order-none lg:-mt-6">
                 <div class="rounded-3xl bg-white p-6 shadow-lg shadow-brand-900/5 ring-1 ring-black/5">
                     <h2 class="text-xl font-semibold text-brand-950">Fale com a empresa</h2>
 
@@ -146,6 +146,16 @@
                         <p class="mt-4 text-sm text-slate-500">Nenhuma informação de contato disponível.</p>
                     @endunless
                 </div>
+
+                @if (! $business->is_claimed && ($business->source || $business->osm_id))
+                    <p class="px-2 text-xs leading-5 text-slate-500">
+                        @if ($business->source === \Database\Seeders\PrefeituraContentSeeder::SOURCE)
+                            Dados públicos divulgados pela <a href="{{ $business->source_url ?? 'https://www.jarinu.sp.gov.br/turismo' }}" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-slate-700">Prefeitura de Jarinu (Turismo)</a>. Podem estar desatualizados.
+                        @else
+                            Dados de &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="font-semibold underline hover:text-slate-700">colaboradores do OpenStreetMap</a>. Podem estar desatualizados.
+                        @endif
+                    </p>
+                @endif
 
                 @unless ($business->is_claimed)
                     <div class="rounded-3xl bg-sun-50 p-6 ring-1 ring-sun-200">

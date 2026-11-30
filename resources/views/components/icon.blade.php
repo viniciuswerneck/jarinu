@@ -36,7 +36,7 @@
     ];
 @endphp
 
-<svg {{ $attributes->merge(['class' => 'h-5 w-5']) }} fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true">
+<svg {{ $attributes->class(['h-5 w-5' => ! $attributes->has('class')]) }} fill="none" viewBox="0 0 24 24" stroke-width="1.6" stroke="currentColor" aria-hidden="true">
     @foreach (explode(' M', $paths[$name] ?? $paths['store']) as $index => $segment)
         <path stroke-linecap="round" stroke-linejoin="round" d="{{ $index === 0 ? $segment : 'M'.$segment }}" />
     @endforeach

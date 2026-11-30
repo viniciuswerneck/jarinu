@@ -82,7 +82,17 @@ php artisan storage:link
 
 O `storage:link` publica as fotos enviadas (classificados) em `public/storage`. Para elas aparecerem, o `APP_URL` do `.env` precisa ter a mesma porta usada no navegador (ex.: `APP_URL=http://localhost:8000` com `php artisan serve`).
 
-### 3.1 (Opcional) Dados fictícios de demonstração
+### 3.1 Conteúdo real da cidade
+
+O `migrate --seed` já roda o `PrefeituraContentSeeder`, que cria:
+
+- **História**: três páginas escritas a partir dos dados públicos da Prefeitura e do IBGE (origem, emancipação e números, lugares para conhecer), com as fontes citadas.
+- **Serviços da Prefeitura** (`/pagina/servicos`, no menu): emergências, atendimento e links para os serviços on-line oficiais, com aviso de que o portal não é o site oficial.
+- **Guia**: 56 estabelecimentos de gastronomia, lazer e hospedagem listados na seção de Turismo da Prefeitura (`database/data/prefeitura-turismo.php`), como perfis não reivindicados com a fonte indicada no perfil.
+
+Pode rodar de novo (`php artisan db:seed --class=PrefeituraContentSeeder`) para atualizar: não duplica e não sobrescreve perfis já reivindicados.
+
+### 3.2 (Opcional) Dados fictícios de demonstração
 
 Para ver o portal "cheio" no ambiente local:
 
@@ -90,7 +100,7 @@ Para ver o portal "cheio" no ambiente local:
 php artisan db:seed --class=DemoSeeder
 ```
 
-Cria 28 empresas fictícias publicadas em vários bairros e categorias, 7 delas já reivindicadas e com postagens, além de reivindicações e cadastros pendentes para testar a moderação no admin. Também cria 14 classificados com fotos ilustrativas (10 publicados, 2 em análise, 1 recusado e 1 encerrado) 10 eventos na agenda (8 próximos, 2 já realizados), 3 páginas de História marcadas como texto de exemplo e modelos de "Sobre", "Termos de uso" e "Política de privacidade" para revisão. Os usuários de exemplo usam e-mails `@exemplo.com` (`ana@`, `carlos@`, `mariana@`, `juliana@`, `roberto@`, `pedro@`, `fernanda@`, `lucas@`) com a senha `password`. Pode rodar mais de uma vez sem duplicar; o seeder se recusa a rodar em produção.
+Somente para desenvolvimento local. Cria 28 empresas fictícias publicadas em vários bairros e categorias, 7 delas já reivindicadas e com postagens, além de reivindicações e cadastros pendentes para testar a moderação no admin. Também cria 14 classificados com fotos ilustrativas (10 publicados, 2 em análise, 1 recusado e 1 encerrado), 10 eventos na agenda (8 próximos, 2 já realizados) e modelos de "Sobre", "Termos de uso" e "Política de privacidade" para revisão. Os usuários de exemplo usam e-mails `@exemplo.com` (`ana@`, `carlos@`, `mariana@`, `juliana@`, `roberto@`, `pedro@`, `fernanda@`, `lucas@`) com a senha `password`. Pode rodar mais de uma vez sem duplicar; o seeder se recusa a rodar em produção.
 
 ### 4. Iniciar a aplicação
 

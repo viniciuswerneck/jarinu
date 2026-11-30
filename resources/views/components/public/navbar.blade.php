@@ -12,6 +12,7 @@
                     <a href="{{ route('events.index') }}" class="press {{ request()->routeIs('events.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Agenda</a>
                     <a href="{{ route('classifieds.index') }}" class="press {{ request()->routeIs('classifieds.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Classificados</a>
                     <a href="{{ route('history.index') }}" class="press {{ request()->routeIs('history.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">História</a>
+                    <a href="{{ route('pages.show', 'servicos') }}" class="press {{ request()->is('pagina/servicos') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Serviços</a>
                 </div>
             </div>
 
@@ -57,6 +58,7 @@
             <a href="{{ route('events.index') }}" class="block rounded-md px-3 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50">Agenda</a>
             <a href="{{ route('classifieds.index') }}" class="block rounded-md px-3 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50">Classificados</a>
             <a href="{{ route('history.index') }}" class="block rounded-md px-3 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50">História</a>
+            <a href="{{ route('pages.show', 'servicos') }}" class="block rounded-md px-3 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50">Serviços da Prefeitura</a>
         </div>
         <div class="border-t border-slate-200 px-4 py-4 sm:px-6">
             @auth
