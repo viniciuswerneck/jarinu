@@ -42,6 +42,8 @@ Route::get('/pagina/{slug}', [PageController::class, 'show'])->name('pages.show'
 
 Route::get('/agenda', [EventController::class, 'index'])->name('events.index');
 Route::get('/agenda/{event:slug}/calendario.ics', [EventController::class, 'ics'])->name('events.ics');
+Route::get('/turismo', [PageController::class, 'tourismIndex'])->name('tourism.index');
+Route::get('/turismo/{slug}', [PageController::class, 'tourism'])->name('tourism.show');
 Route::get('/agenda/{event:slug}', [EventController::class, 'show'])->name('events.show');
 
 Route::get('/classificados', [ClassifiedController::class, 'index'])->name('classifieds.index');

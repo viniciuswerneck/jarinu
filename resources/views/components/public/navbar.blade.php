@@ -1,22 +1,11 @@
-<nav x-data="{ open: false }" class="sticky top-0 z-50 border-b border-cream-200 bg-cream/90 backdrop-blur supports-[backdrop-filter]:bg-cream/80">
+<nav x-data="{ open: false }" class="sticky top-0 z-50 border-b border-cream-200 bg-cream/95 backdrop-blur supports-[backdrop-filter]:bg-cream/90">
     <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-        <div class="flex h-20 items-center justify-between gap-6">
-            <div class="flex items-center gap-10">
-                <a href="{{ route('home') }}" class="group" aria-label="Portal de Jarinu, página inicial">
-                    <x-logo />
-                </a>
+        <div class="flex h-20 items-center justify-between gap-4">
+            <a href="{{ route('home') }}" class="group shrink-0" aria-label="Tem em Jarinu, página inicial">
+                <x-logo />
+            </a>
 
-                <div class="hidden items-center gap-1 md:flex">
-                    <a href="{{ route('home') }}" class="press {{ request()->routeIs('home') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Início</a>
-                    <a href="{{ route('guide.index') }}" class="press {{ request()->routeIs('guide.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Guia</a>
-                    <a href="{{ route('events.index') }}" class="press {{ request()->routeIs('events.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Agenda</a>
-                    <a href="{{ route('classifieds.index') }}" class="press {{ request()->routeIs('classifieds.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Classificados</a>
-                    <a href="{{ route('history.index') }}" class="press {{ request()->routeIs('history.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">História</a>
-                    <a href="{{ route('pages.show', 'servicos') }}" class="press {{ request()->is('pagina/servicos') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Serviços</a>
-                </div>
-            </div>
-
-            <div class="hidden items-center gap-3 md:flex">
+            <div class="hidden items-center gap-2 md:flex">
                 @auth
                     <span class="max-w-32 truncate text-sm font-medium text-slate-600">{{ Auth::user()->name }}</span>
                     @if (Route::has('dashboard'))
@@ -49,6 +38,18 @@
                 </button>
             </div>
         </div>
+
+        <div class="hidden border-t border-cream-200/80 md:block">
+            <div class="flex items-center gap-1 py-2">
+                <a href="{{ route('home') }}" class="press {{ request()->routeIs('home') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Início</a>
+                <a href="{{ route('guide.index') }}" class="press {{ request()->routeIs('guide.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Guia</a>
+                <a href="{{ route('events.index') }}" class="press {{ request()->routeIs('events.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Agenda</a>
+                <a href="{{ route('classifieds.index') }}" class="press {{ request()->routeIs('classifieds.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Classificados</a>
+                <a href="{{ route('history.index') }}" class="press {{ request()->routeIs('history.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">História</a>
+                <a href="{{ route('tourism.index') }}" class="press {{ request()->routeIs('tourism.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Turismo</a>
+                <a href="{{ route('pages.show', 'servicos') }}" class="press {{ request()->is('pagina/servicos') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Serviços</a>
+            </div>
+        </div>
     </div>
 
     <div x-show="open" x-cloak x-transition.origin.top id="menu-mobile" class="border-t border-slate-200 bg-white md:hidden">
@@ -58,6 +59,7 @@
             <a href="{{ route('events.index') }}" class="block rounded-md px-3 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50">Agenda</a>
             <a href="{{ route('classifieds.index') }}" class="block rounded-md px-3 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50">Classificados</a>
             <a href="{{ route('history.index') }}" class="block rounded-md px-3 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50">História</a>
+            <a href="{{ route('tourism.index') }}" class="block rounded-md px-3 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50">Turismo</a>
             <a href="{{ route('pages.show', 'servicos') }}" class="block rounded-md px-3 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50">Serviços da Prefeitura</a>
         </div>
         <div class="border-t border-slate-200 px-4 py-4 sm:px-6">

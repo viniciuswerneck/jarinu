@@ -1,9 +1,20 @@
 <x-public-layout>
     <x-slot:title>{{ $page->title }}</x-slot:title>
 
-    @php($isHistory = $page->section === \App\Models\Page::SECTION_HISTORY)
+    @php
+        $eyebrow = match ($page->section) {
+            \App\Models\Page::SECTION_HISTORY => 'Nossa história',
+            \App\Models\Page::SECTION_TOURISM => 'Turismo',
+            default => 'Tem em Jarinu',
+        };
+        $icon = match ($page->section) {
+            \App\Models\Page::SECTION_HISTORY => 'book',
+            \App\Models\Page::SECTION_TOURISM => 'map-pin',
+            default => 'leaf',
+        };
+    @endphp
 
-    <x-public.page-hero :eyebrow="$isHistory ? 'Nossa história' : 'Portal de Jarinu'" :icon="$isHistory ? 'book' : 'leaf'" :title="$page->title" :description="$page->summary" />
+    <x-public.page-hero :eyebrow="$eyebrow" :icon="$icon" :title="$page->title" :description="$page->summary" />
 
     <article class="pb-16">
         <div class="mx-auto max-w-6xl px-4 sm:px-6 lg:px-8">
@@ -23,8 +34,8 @@
                 </div>
 
                 @if ($siblings->count() > 1)
-                    <aside class="lg:sticky lg:top-28 lg:self-start">
-                        <h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-clay-600">{{ $isHistory ? 'Mais sobre Jarinu' : 'Páginas' }}</h2>
+                    <aside class="lg:sticky lg:top-36 lg:self-start">
+                        <h2 class="text-xs font-semibold uppercase tracking-[0.2em] text-clay-600">{{ match ($page->section) { \App\Models\Page::SECTION_HISTORY => 'Mais sobre Jarinu', \App\Models\Page::SECTION_TOURISM => 'Mais em Turismo', default => 'Páginas' } }}</h2>
                         <ul class="mt-4 space-y-1">
                             @foreach ($siblings as $sibling)
                                 <li>

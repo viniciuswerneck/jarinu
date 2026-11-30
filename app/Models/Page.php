@@ -20,8 +20,11 @@ class Page extends Model
 
     public const SECTION_INSTITUTIONAL = 'institutional';
 
+    public const SECTION_TOURISM = 'tourism';
+
     public const SECTIONS = [
         self::SECTION_HISTORY => 'História',
+        self::SECTION_TOURISM => 'Turismo',
         self::SECTION_INSTITUTIONAL => 'Institucional',
     ];
 
@@ -99,9 +102,11 @@ class Page extends Model
 
     public function url(): string
     {
-        return $this->section === self::SECTION_HISTORY
-            ? route('history.show', $this)
-            : route('pages.show', $this);
+        return match ($this->section) {
+            self::SECTION_HISTORY => route('history.show', $this),
+            self::SECTION_TOURISM => route('tourism.show', $this),
+            default => route('pages.show', $this),
+        };
     }
 
     public function getRouteKeyName(): string

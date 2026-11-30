@@ -20,6 +20,7 @@
                             <li><a href="{{ route('events.index') }}" class="transition hover:text-white">Agenda</a></li>
                             <li><a href="{{ route('classifieds.index') }}" class="transition hover:text-white">Classificados</a></li>
                             <li><a href="{{ route('history.index') }}" class="transition hover:text-white">História</a></li>
+                            <li><a href="{{ route('tourism.index') }}" class="transition hover:text-white">Turismo</a></li>
                         </ul>
                     </div>
                     <div>
@@ -38,8 +39,8 @@
                                 @endif
                             @endauth
                             <li><a href="{{ route('dashboard.classifieds.create') }}" class="transition hover:text-white">Anunciar grátis</a></li>
-                        </ul>
                             <li><a href="{{ route('businesses.register.create') }}" class="transition hover:text-white">Cadastrar empresa grátis</a></li>
+                        </ul>
                     </div>
                     @php($institutionalPages = \App\Models\Page::query()->published()->section(\App\Models\Page::SECTION_INSTITUTIONAL)->get(['id', 'section', 'title', 'slug']))
                     @if ($institutionalPages->isNotEmpty())

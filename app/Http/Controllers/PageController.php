@@ -20,6 +20,18 @@ class PageController extends Controller
         return $this->render($request, Page::SECTION_HISTORY, $slug);
     }
 
+    public function tourismIndex(): View
+    {
+        return view('pages.tourism-index', [
+            'pages' => Page::query()->published()->section(Page::SECTION_TOURISM)->get(),
+        ]);
+    }
+
+    public function tourism(Request $request, string $slug): View
+    {
+        return $this->render($request, Page::SECTION_TOURISM, $slug);
+    }
+
     public function show(Request $request, string $slug): View
     {
         return $this->render($request, Page::SECTION_INSTITUTIONAL, $slug);

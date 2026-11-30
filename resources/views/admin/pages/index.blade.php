@@ -6,7 +6,7 @@
             <div>
                 <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-700">Conteúdo</p>
                 <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-950">Páginas</h1>
-                <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Páginas da seção História e páginas institucionais (sobre, termos, privacidade). As institucionais publicadas aparecem no rodapé do site.</p>
+                <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-600">Páginas das seções História, Turismo e institucionais (sobre, termos, privacidade). As institucionais publicadas aparecem no rodapé do site.</p>
             </div>
             <a href="{{ route('admin.pages.create', ['secao' => $section]) }}" class="inline-flex items-center justify-center rounded-md bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-800">Nova página</a>
         </div>

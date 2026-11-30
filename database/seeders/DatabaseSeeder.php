@@ -15,6 +15,7 @@ class DatabaseSeeder extends Seeder
             AdminUserSeeder::class,
             CategorySeeder::class,
             PrefeituraContentSeeder::class,
+            TourismPagesSeeder::class,
             InstitutionalPagesSeeder::class,
         ]);
     }
