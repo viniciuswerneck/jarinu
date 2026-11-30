@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\BusinessClaimController;
 use App\Http\Controllers\BusinessController;
+use App\Http\Controllers\BusinessCorrectionController;
 use App\Http\Controllers\BusinessReviewController;
 use App\Http\Controllers\ClassifiedController;
 use App\Http\Controllers\Dashboard\BusinessPostController;
@@ -43,6 +44,9 @@ Route::middleware('auth')->group(function () {
         ->name('guide.reviews.store');
 });
 Route::get('/guia/{business:slug}', [BusinessController::class, 'show'])->name('guide.show');
+Route::post('/guia/{business:slug}/correcao', [BusinessCorrectionController::class, 'store'])
+    ->middleware('throttle:business-corrections')
+    ->name('guide.corrections.store');
 
 Route::get('/historia', [PageController::class, 'historyIndex'])->name('history.index');
 Route::get('/historia/{slug}', [PageController::class, 'history'])->name('history.show');
