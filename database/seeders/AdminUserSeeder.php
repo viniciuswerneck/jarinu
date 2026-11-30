@@ -19,7 +19,7 @@ class AdminUserSeeder extends Seeder
         }
 
         $user = User::query()->updateOrCreate(
-            ['email' => env('ADMIN_EMAIL', 'admin@portaljarinu.com.br')],
+            ['email' => env('ADMIN_EMAIL', 'admin@tememjarinu.com.br')],
             [
                 'name' => env('ADMIN_NAME', 'Administrador'),
                 'password' => $password,

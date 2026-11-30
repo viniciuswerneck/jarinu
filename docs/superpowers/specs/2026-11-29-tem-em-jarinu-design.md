@@ -1,8 +1,8 @@
-# Portal de Jarinu — Design
+# Tem em Jarinu — Design
 
 ## Intenção e porquê
 
-Criar o **Portal de Jarinu**, um site útil para o dia a dia de quem mora em Jarinu. A ideia é reunir em um só lugar o que hoje as pessoas procuram espalhado em grupos de WhatsApp, Instagram, Google e boca a boca: comércios e serviços da cidade, agenda de eventos, classificados e informações sobre a cidade.
+Criar o **Tem em Jarinu**, um site útil para o dia a dia de quem mora em Jarinu. A ideia é reunir em um só lugar o que hoje as pessoas procuram espalhado em grupos de WhatsApp, Instagram, Google e boca a boca: comércios e serviços da cidade, agenda de eventos, classificados e informações sobre a cidade.
 
 O portal precisa nascer útil: o guia de comércios não pode começar vazio. O objetivo de produto é que “todo mundo na cidade acesse”, o que significa priorizar utilidade prática recorrente, não apenas conteúdo institucional.
 
@@ -227,7 +227,7 @@ Página inicial:
 
 ## Critérios de sucesso da primeira versão
 
-- Um morador consegue encontrar um comércio de Jarinu pelo guia sem o portal estar vazio.
+- Um morador consegue encontrar um comércio de Jarinu pelo guia sem o Tem em Jarinu estar vazio.
 - Uma pessoa física consegue se cadastrar e publicar um classificado com contato.
 - Uma empresa consegue ter perfil e publicar uma postagem/anúncio.
 - Um visitante consegue ver agenda e história da cidade.

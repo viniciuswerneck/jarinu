@@ -1,7 +1,7 @@
 <x-guest-layout>
     <div class="mb-6">
         <h1 class="text-2xl font-bold tracking-tight text-slate-900">Acesse sua conta</h1>
-        <p class="mt-2 text-sm text-slate-600">Entre para acompanhar sua conta no Portal de Jarinu.</p>
+        <p class="mt-2 text-sm text-slate-600">Entre para acompanhar sua conta no Tem em Jarinu.</p>
     </div>
 
     <x-auth-session-status class="mb-4" :status="session('status')" />

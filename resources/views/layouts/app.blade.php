@@ -8,7 +8,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
         <meta name="robots" content="noindex">
 
-        <title>{{ isset($title) ? $title.' · Portal de Jarinu' : 'Minha conta · Portal de Jarinu' }}</title>
+        <title>{{ isset($title) ? $title.' · Tem em Jarinu' : 'Minha conta · Tem em Jarinu' }}</title>
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=fraunces:500,600,700|plus-jakarta-sans:400,500,600,700,800&display=swap" rel="stylesheet" />

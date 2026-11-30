@@ -1,7 +1,7 @@
 <x-guest-layout>
     <div class="mb-6">
         <h1 class="text-2xl font-bold tracking-tight text-slate-900">Crie sua conta</h1>
-        <p class="mt-2 text-sm text-slate-600">Cadastre-se para participar do Portal de Jarinu.</p>
+        <p class="mt-2 text-sm text-slate-600">Cadastre-se para participar do Tem em Jarinu.</p>
     </div>
 
     <form method="POST" action="{{ route('register') }}" class="space-y-5">

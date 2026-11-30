@@ -9,7 +9,7 @@
     </svg>
     @unless ($compact)
         <span class="flex flex-col leading-none">
-            <span class="text-[0.68rem] font-semibold uppercase tracking-[0.26em] {{ $dark ? 'text-sun-300' : 'text-clay-500' }}">Portal de</span>
+            <span class="text-[0.68rem] font-semibold uppercase tracking-[0.26em] {{ $dark ? 'text-sun-300' : 'text-clay-500' }}">Tem em</span>
             <span class="font-display text-2xl font-semibold tracking-tight {{ $dark ? 'text-white' : 'text-brand-900' }}">Jarinu</span>
         </span>
     @endunless

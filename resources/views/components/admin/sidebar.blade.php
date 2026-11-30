@@ -34,7 +34,7 @@
 >
     <div class="flex h-full flex-col">
         <div class="flex h-20 items-center gap-3 border-b border-slate-800 px-6">
-            <a href="{{ route('home') }}" aria-label="Portal de Jarinu, voltar ao site">
+            <a href="{{ route('home') }}" aria-label="Tem em Jarinu, voltar ao site">
                 <x-logo dark />
             </a>
         </div>

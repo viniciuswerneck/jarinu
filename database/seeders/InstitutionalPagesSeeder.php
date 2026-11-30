@@ -12,7 +12,7 @@ class InstitutionalPagesSeeder extends Seeder
     public function run(): void
     {
         $pages = [
-            ['sobre', 'Sobre o portal', 'O que é o Portal de Jarinu e como ele funciona.', 1, $this->about()],
+            ['sobre', 'Sobre o portal', 'O que é o Tem em Jarinu e como ele funciona.', 1, $this->about()],
             ['termos-de-uso', 'Termos de uso', 'Regras para usar o portal, publicar anúncios e gerenciar perfis de empresas.', 2, $this->terms()],
             ['privacidade', 'Política de privacidade', 'Quais dados coletamos e como eles são usados.', 3, $this->privacy()],
         ];
@@ -39,7 +39,7 @@ class InstitutionalPagesSeeder extends Seeder
     private function about(): string
     {
         return <<<'MD'
-O **Portal de Jarinu** reúne em um só lugar o guia de comércios e serviços, a agenda de eventos, os classificados da comunidade e a história da cidade.
+O **Tem em Jarinu** reúne em um só lugar o guia de comércios e serviços, a agenda de eventos, os classificados da comunidade e a história da cidade.
 
 É uma **iniciativa independente**: não é o site oficial da Prefeitura de Jarinu nem tem vínculo com órgãos públicos. Para serviços oficiais, veja a página [Serviços da Prefeitura](/pagina/servicos).
 
@@ -47,7 +47,7 @@ O **Portal de Jarinu** reúne em um só lugar o guia de comércios e serviços, 
 
 - **Guia:** os perfis iniciais vêm de dados públicos da Prefeitura de Jarinu e do OpenStreetMap. Cada empresa pode reivindicar o próprio perfil para mantê-lo atualizado e publicar novidades.
 - **Classificados:** qualquer pessoa cadastrada pode anunciar gratuitamente. Todo anúncio passa por análise antes de ser publicado.
-- **Agenda:** os eventos são conferidos e publicados pela equipe do portal.
+- **Agenda:** os eventos são conferidos e publicados pela equipe do Tem em Jarinu.
 - **História:** textos sobre a cidade, com as fontes indicadas.
 
 O contato entre as pessoas é sempre direto, por WhatsApp ou telefone. O portal não intermedeia negociações nem recebe pagamentos.
@@ -61,11 +61,11 @@ MD;
         return <<<MD
 *Última atualização: {$updatedAt}.*
 
-Estes Termos de uso explicam as regras para usar o **Portal de Jarinu** — o guia de comércios e serviços, a agenda, os classificados e as demais páginas do site. Ao criar uma conta ou publicar qualquer conteúdo, você declara que leu e concorda com estes termos e com a [Política de privacidade](/pagina/privacidade).
+Estes Termos de uso explicam as regras para usar o **Tem em Jarinu** — o guia de comércios e serviços, a agenda, os classificados e as demais páginas do site. Ao criar uma conta ou publicar qualquer conteúdo, você declara que leu e concorda com estes termos e com a [Política de privacidade](/pagina/privacidade).
 
 ## 1. Sobre o portal
 
-O Portal de Jarinu é uma **iniciativa independente**. Ele **não é o site oficial da Prefeitura de Jarinu** e não representa nenhum órgão público. Informações oficiais devem ser confirmadas nos canais da Prefeitura, reunidos em [Serviços da Prefeitura](/pagina/servicos).
+O Tem em Jarinu é uma **iniciativa independente**. Ele **não é o site oficial da Prefeitura de Jarinu** e não representa nenhum órgão público. Informações oficiais devem ser confirmadas nos canais da Prefeitura, reunidos em [Serviços da Prefeitura](/pagina/servicos).
 
 O portal apenas **divulga** informações e anúncios. Ele não vende produtos, não presta os serviços anunciados, não intermedeia negociações e não recebe pagamentos.
 
@@ -80,9 +80,9 @@ O portal apenas **divulga** informações e anúncios. Ele não vende produtos, 
 ## 3. Guia de comércios e perfis de empresas
 
 - Os perfis iniciais do guia são criados a partir de **dados públicos** (Prefeitura de Jarinu e OpenStreetMap) e aparecem como *não reivindicados*. Essas informações podem estar desatualizadas.
-- O responsável por uma empresa pode **reivindicar o perfil** enviando uma comprovação. A equipe do portal analisa o pedido e pode aprová-lo ou recusá-lo. Enviar comprovação falsa ou reivindicar empresa de terceiros leva à recusa e pode levar à suspensão da conta.
+- O responsável por uma empresa pode **reivindicar o perfil** enviando uma comprovação. A equipe do Tem em Jarinu analisa o pedido e pode aprová-lo ou recusá-lo. Enviar comprovação falsa ou reivindicar empresa de terceiros leva à recusa e pode levar à suspensão da conta.
 - Após a aprovação, o responsável pode editar os dados do perfil e publicar novidades, promoções e avisos, e passa a responder pela veracidade dessas informações.
-- Se você é dono de um negócio listado e quer **corrigir ou remover** o perfil, reivindique-o ou fale com a equipe do portal.
+- Se você é dono de um negócio listado e quer **corrigir ou remover** o perfil, reivindique-o ou fale com a equipe do Tem em Jarinu.
 
 ## 4. Classificados
 
@@ -106,7 +106,7 @@ O portal apenas **divulga** informações e anúncios. Ele não vende produtos, 
 
 ## 5. Agenda e conteúdos do portal
 
-Eventos e páginas informativas são publicados pela equipe do portal com base em informações dos organizadores e de fontes públicas. Datas, horários e valores podem mudar: **confirme com os organizadores** antes de ir.
+Eventos e páginas informativas são publicados pela equipe do Tem em Jarinu com base em informações dos organizadores e de fontes públicas. Datas, horários e valores podem mudar: **confirme com os organizadores** antes de ir.
 
 ## 6. Negociações e contato
 
@@ -129,15 +129,15 @@ Não é permitido:
 
 ## 8. Seu conteúdo
 
-Você continua dono dos textos e fotos que publica e declara ter o direito de usá-los. Ao publicar, você autoriza o Portal de Jarinu, de forma gratuita e não exclusiva, a exibir esse conteúdo no site enquanto ele estiver publicado, inclusive adaptando o tamanho das imagens.
+Você continua dono dos textos e fotos que publica e declara ter o direito de usá-los. Ao publicar, você autoriza o Tem em Jarinu, de forma gratuita e não exclusiva, a exibir esse conteúdo no site enquanto ele estiver publicado, inclusive adaptando o tamanho das imagens.
 
 ## 9. Moderação, remoção e suspensão
 
-A equipe do portal pode, a qualquer momento e sem aviso prévio, **recusar, editar, retirar do ar ou excluir** conteúdos que descumpram estes termos ou a lei, e **suspender ou excluir contas** envolvidas em abusos. Também podemos atender a pedidos de autoridades e a ordens judiciais.
+A equipe do Tem em Jarinu pode, a qualquer momento e sem aviso prévio, **recusar, editar, retirar do ar ou excluir** conteúdos que descumpram estes termos ou a lei, e **suspender ou excluir contas** envolvidas em abusos. Também podemos atender a pedidos de autoridades e a ordens judiciais.
 
 ## 10. Limitação de responsabilidade
 
-O portal é oferecido "como está". Fazemos o possível para mantê-lo disponível e com informações corretas, mas não garantimos que ele funcione sem interrupções nem que todas as informações estejam sempre atualizadas. O Portal de Jarinu não se responsabiliza pelo conteúdo publicado por usuários e empresas nem pelas negociações feitas entre eles, ressalvados os direitos garantidos por lei.
+O portal é oferecido "como está". Fazemos o possível para mantê-lo disponível e com informações corretas, mas não garantimos que ele funcione sem interrupções nem que todas as informações estejam sempre atualizadas. O Tem em Jarinu não se responsabiliza pelo conteúdo publicado por usuários e empresas nem pelas negociações feitas entre eles, ressalvados os direitos garantidos por lei.
 
 ## 11. Privacidade
 
@@ -170,7 +170,7 @@ Os dados servem para operar o portal, moderar conteúdo e permitir que interessa
 
 ## Seus direitos (LGPD)
 
-Você pode editar ou excluir sua conta a qualquer momento em **Meu perfil**. Para outras solicitações, fale com a equipe do portal.
+Você pode editar ou excluir sua conta a qualquer momento em **Meu perfil**. Para outras solicitações, fale com a equipe do Tem em Jarinu.
 MD;
     }
 }

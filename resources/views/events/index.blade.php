@@ -1,7 +1,7 @@
 <x-public-layout>
     <x-slot:title>Agenda</x-slot:title>
 
-    <x-public.page-hero eyebrow="Agenda" icon="calendar" title="O que acontece em Jarinu" description="Festas, feiras, cultura, esporte e encontros da comunidade. Programação conferida pela equipe do portal.">
+    <x-public.page-hero eyebrow="Agenda" icon="calendar" title="O que acontece em Jarinu" description="Festas, feiras, cultura, esporte e encontros da comunidade. Programação conferida pela equipe do Tem em Jarinu.">
         <x-slot:actions>
             <div class="flex flex-col gap-4">
                 <nav class="flex flex-wrap gap-2" aria-label="Período">

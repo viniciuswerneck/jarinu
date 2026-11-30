@@ -173,7 +173,7 @@ class Event extends Model
         $lines = [
             'BEGIN:VCALENDAR',
             'VERSION:2.0',
-            'PRODID:-//Portal de Jarinu//Agenda//PT-BR',
+            'PRODID:-//Tem em Jarinu//Agenda//PT-BR',
             'CALSCALE:GREGORIAN',
             'BEGIN:VEVENT',
             'UID:evento-'.$this->id.'@'.parse_url((string) config('app.url'), PHP_URL_HOST),

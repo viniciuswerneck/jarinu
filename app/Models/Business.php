@@ -107,7 +107,7 @@ class Business extends Model
 
     public function whatsappUrl(): ?string
     {
-        return WhatsApp::url($this->whatsapp, "Olá! Encontrei a {$this->name} no Portal de Jarinu.");
+        return WhatsApp::url($this->whatsapp, "Olá! Encontrei a {$this->name} no Tem em Jarinu.");
     }
 
     public static function safeUrl(?string $url): ?string

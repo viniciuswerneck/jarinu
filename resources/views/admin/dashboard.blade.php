@@ -1,5 +1,5 @@
 <x-admin-layout>
-    <x-slot name="title">Painel Administrativo · Portal de Jarinu</x-slot>
+    <x-slot name="title">Painel Administrativo · Tem em Jarinu</x-slot>
 
     <div class="space-y-8">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
@@ -36,7 +36,7 @@
         <section aria-labelledby="areas-title" class="rounded-2xl border border-slate-200 bg-white shadow-sm">
             <div class="border-b border-slate-200 px-6 py-5">
                 <h2 id="areas-title" class="text-base font-semibold text-slate-900">Áreas de gestão</h2>
-                <p class="mt-1 text-sm text-slate-600">Acesso centralizado às áreas do Portal de Jarinu. Os módulos serão liberados nas próximas etapas.</p>
+                <p class="mt-1 text-sm text-slate-600">Acesso centralizado às áreas do Tem em Jarinu. Os módulos serão liberados nas próximas etapas.</p>
             </div>
             <div class="divide-y divide-slate-100">
                 @foreach ([

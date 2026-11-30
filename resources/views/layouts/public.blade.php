@@ -7,8 +7,8 @@
         <meta name="color-scheme" content="light">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ isset($title) ? $title.' · Portal de Jarinu' : 'Portal de Jarinu' }}</title>
-        <meta name="description" content="Portal de Jarinu — guia de comércios, agenda, classificados e história da cidade em um só lugar.">
+        <title>{{ isset($title) ? $title.' · Tem em Jarinu' : 'Tem em Jarinu' }}</title>
+        <meta name="description" content="Tem em Jarinu — guia de comércios, agenda, classificados e história da cidade em um só lugar.">
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=fraunces:500,600,700|plus-jakarta-sans:400,500,600,700,800&display=swap" rel="stylesheet" />

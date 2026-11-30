@@ -118,7 +118,7 @@ Dois dos destaques do turismo local apontados pela Prefeitura.
 
 Uma das festas mais tradicionais da cidade, divulgada pela Prefeitura entre os destaques do turismo de Jarinu. Acompanhe as datas na [Agenda](/agenda).
 
-> Conhece a história de algum desses lugares ou tem fotos antigas de Jarinu? Ajude a contar essa história — fale com a equipe do portal.
+> Conhece a história de algum desses lugares ou tem fotos antigas de Jarinu? Ajude a contar essa história — fale com a equipe do Tem em Jarinu.
 MD,
             ],
         ];
@@ -147,7 +147,7 @@ MD,
         $gov = 'https://www.jarinu.sp.gov.br';
 
         $body = <<<MD
-> O Portal de Jarinu é uma iniciativa independente e **não é o site oficial da Prefeitura**. Os links abaixo levam aos canais oficiais. Confirme horários e telefones antes de se deslocar.
+> O Tem em Jarinu é uma iniciativa independente e **não é o site oficial da Prefeitura**. Os links abaixo levam aos canais oficiais. Confirme horários e telefones antes de se deslocar.
 
 ## Emergências
 

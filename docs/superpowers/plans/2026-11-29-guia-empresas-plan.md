@@ -8,7 +8,7 @@
 
 **Tech Stack:** PHP 8.2+, Laravel 11, MySQL, Blade, Tailwind CSS, Alpine.js, Pest, Laravel HTTP client.
 
-**Spec:** `docs/superpowers/specs/2026-11-29-portal-jarinu-design.md`
+**Spec:** `docs/superpowers/specs/2026-11-29-tem-em-jarinu-design.md`
 
 ## Global Constraints
 

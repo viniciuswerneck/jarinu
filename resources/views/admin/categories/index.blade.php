@@ -1,5 +1,5 @@
 <x-admin-layout>
-    <x-slot name="title">Categorias · Portal de Jarinu</x-slot>
+    <x-slot name="title">Categorias · Tem em Jarinu</x-slot>
 
     @php($typeParams = $type === 'guide' ? [] : ['tipo' => $type])
 

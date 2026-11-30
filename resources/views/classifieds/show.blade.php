@@ -96,7 +96,7 @@
                             <li>Confira o produto antes de pagar.</li>
                             <li>Desconfie de preços muito abaixo do mercado e nunca pague adiantado para desconhecidos.</li>
                         </ul>
-                        <p class="mt-3 text-xs text-sky-800">O Portal de Jarinu não intermedeia as negociações.</p>
+                        <p class="mt-3 text-xs text-sky-800">O Tem em Jarinu não intermedeia as negociações.</p>
                     </div>
                 </aside>
             </div>

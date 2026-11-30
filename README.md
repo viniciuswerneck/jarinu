@@ -1,4 +1,4 @@
-# Portal de Jarinu
+# Tem em Jarinu
 
 Portal digital da cidade de **Jarinu/SP**, pensado para ser útil no dia a dia do morador: guia de comércios e serviços, agenda, classificados, história da cidade e informações locais — com gestão de conteúdo pelo painel administrativo.
 
@@ -66,14 +66,14 @@ Edite o `.env` com as credenciais do seu MySQL:
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=portal_jarinu
+DB_DATABASE=tememjarinu
 DB_USERNAME=root
 DB_PASSWORD=
 ```
 
 ### 3. Criar banco, migrar e semear
 
-Crie o banco `portal_jarinu` no MySQL e depois execute:
+Crie o banco `tememjarinu` no MySQL e depois execute:
 
 ```bash
 php artisan migrate --seed
@@ -124,7 +124,7 @@ O seeder cria/atualiza a conta de super administrador com base nas variáveis do
 
 ```env
 ADMIN_NAME=Administrador
-ADMIN_EMAIL=admin@portaljarinu.com.br
+ADMIN_EMAIL=admin@tememjarinu.com.br
 ADMIN_PASSWORD=
 ```
 

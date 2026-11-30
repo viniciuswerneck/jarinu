@@ -1,5 +1,5 @@
 <x-admin-layout>
-    <x-slot name="title">Nova página · Portal de Jarinu</x-slot>
+    <x-slot name="title">Nova página · Tem em Jarinu</x-slot>
 
     <div class="space-y-8">
         <div>

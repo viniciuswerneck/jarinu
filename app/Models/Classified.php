@@ -139,7 +139,7 @@ class Classified extends Model
 
     public function whatsappUrl(): ?string
     {
-        return WhatsApp::url($this->whatsapp, "Olá! Vi seu anúncio \"{$this->title}\" no Portal de Jarinu.");
+        return WhatsApp::url($this->whatsapp, "Olá! Vi seu anúncio \"{$this->title}\" no Tem em Jarinu.");
     }
 
     public function getRouteKeyName(): string

@@ -1,5 +1,5 @@
 <x-admin-layout>
-    <x-slot name="title">Classificados · Portal de Jarinu</x-slot>
+    <x-slot name="title">Classificados · Tem em Jarinu</x-slot>
 
     <div class="space-y-8">
         <div>

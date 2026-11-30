@@ -1,5 +1,5 @@
 <x-admin-layout>
-    <x-slot name="title">Editar Empresa · Portal de Jarinu</x-slot>
+    <x-slot name="title">Editar Empresa · Tem em Jarinu</x-slot>
 
     @php
         $statusLabels = ['published' => 'Publicada', 'draft' => 'Rascunho', 'rejected' => 'Recusada'];

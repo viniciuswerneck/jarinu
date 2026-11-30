@@ -1,5 +1,5 @@
 <x-admin-layout>
-    <x-slot name="title">Agenda · Portal de Jarinu</x-slot>
+    <x-slot name="title">Agenda · Tem em Jarinu</x-slot>
 
     <div class="space-y-8">
         <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">

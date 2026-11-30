@@ -1,14 +1,14 @@
-# Portal de Jarinu — Foundation Implementation Plan
+# Tem em Jarinu — Foundation Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Criar a base do Portal de Jarinu em Laravel + MySQL com autenticação, papéis (super admin e usuário), layout público profissional e painel administrativo com controle total.
+**Goal:** Criar a base do Tem em Jarinu em Laravel + MySQL com autenticação, papéis (super admin e usuário), layout público profissional e painel administrativo com controle total.
 
 **Architecture:** Monolito Laravel com Blade + Tailwind + Alpine.js. Laravel Breeze fornece autenticação Blade. Autorização por papel simples no modelo `User` (`role` enum/string) com gates/policies e middleware `admin`. Layout público e admin separados, ambos com aparência profissional e confiável.
 
 **Tech Stack:** PHP 8.2+, Laravel 11, MySQL 8, Laravel Breeze (Blade), Tailwind CSS, Alpine.js, Pest (testes), Vite.
 
-**Spec:** `docs/superpowers/specs/2026-11-29-portal-jarinu-design.md`
+**Spec:** `docs/superpowers/specs/2026-11-29-tem-em-jarinu-design.md`
 
 ## Global Constraints
 
@@ -95,7 +95,7 @@ Definir chaves/valores padrão seguros:
 DB_CONNECTION=mysql
 DB_HOST=127.0.0.1
 DB_PORT=3306
-DB_DATABASE=portal_jarinu
+DB_DATABASE=tememjarinu
 DB_USERNAME=root
 DB_PASSWORD=
 APP_LOCALE=pt_BR
@@ -161,7 +161,7 @@ Na migration de users, adicionar `role` string default `user` (index opcional). 
 
 - [ ] **Step 4: Implementar seed de super admin**
 
-`AdminUserSeeder` deve criar/atualizar usuário pelo e-mail de `ADMIN_EMAIL` (default documentado no `.env.example`, ex.: `admin@portaljarinu.com.br`) com senha de `ADMIN_PASSWORD`, nome `Administrador`, role `SUPER_ADMIN`. Seed idempotente via `updateOrCreate`. Adicionar chaves em `.env.example`: `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`.
+`AdminUserSeeder` deve criar/atualizar usuário pelo e-mail de `ADMIN_EMAIL` (default documentado no `.env.example`, ex.: `admin@tememjarinu.com.br`) com senha de `ADMIN_PASSWORD`, nome `Administrador`, role `SUPER_ADMIN`. Seed idempotente via `updateOrCreate`. Adicionar chaves em `.env.example`: `ADMIN_NAME`, `ADMIN_EMAIL`, `ADMIN_PASSWORD`.
 
 - [ ] **Step 5: Rodar testes**
 
@@ -247,7 +247,7 @@ it('renders the public home page', function () {
     $response = $this->get('/');
 
     $response->assertOk();
-    $response->assertSee('Portal de Jarinu');
+    $response->assertSee('Tem em Jarinu');
     $response->assertSee('Guia');
     $response->assertSee('Agenda');
     $response->assertSee('Classificados');
@@ -368,7 +368,7 @@ git commit -m "feat: align breeze auth with public portal layout"
 
 **Files:**
 - Create: `README.md` (substituir padrão Laravel com setup do projeto)
-- Modify: `.env.example` (se faltar algo), `docs/superpowers/plans/2026-11-29-portal-jarinu-foundation-plan.md` (checklist apenas ao executar)
+- Modify: `.env.example` (se faltar algo), `docs/superpowers/plans/2026-11-29-tem-em-jarinu-foundation-plan.md` (checklist apenas ao executar)
 - Test: suíte completa
 
 **Interfaces:**

@@ -4,7 +4,7 @@
         <div class="mx-auto max-w-7xl px-4 pb-10 pt-8 sm:px-6 lg:px-8">
             <div class="grid gap-10 lg:grid-cols-12 lg:gap-8">
                 <div class="lg:col-span-5">
-                    <a href="{{ route('home') }}" aria-label="Portal de Jarinu, página inicial">
+                    <a href="{{ route('home') }}" aria-label="Tem em Jarinu, página inicial">
                         <x-logo dark />
                     </a>
                     <p class="mt-5 max-w-md text-sm leading-6 text-brand-100/80">
@@ -43,7 +43,7 @@
                     @php($institutionalPages = \App\Models\Page::query()->published()->section(\App\Models\Page::SECTION_INSTITUTIONAL)->get(['id', 'section', 'title', 'slug']))
                     @if ($institutionalPages->isNotEmpty())
                         <div>
-                            <h3 class="text-sm font-semibold text-sun-300">Portal</h3>
+                            <h3 class="text-sm font-semibold text-sun-300">Tem em Jarinu</h3>
                             <ul class="mt-4 space-y-3 text-sm">
                                 @foreach ($institutionalPages as $institutionalPage)
                                     <li><a href="{{ $institutionalPage->url() }}" class="transition hover:text-white">{{ $institutionalPage->title }}</a></li>
@@ -56,7 +56,7 @@
 
             <div class="mt-12 flex flex-col gap-3 border-t border-white/10 pt-6 text-xs text-brand-100/70 sm:flex-row sm:items-center sm:justify-between">
                 <p>
-                    &copy; {{ date('Y') }} Portal de Jarinu. Desenvolvido por
+                    &copy; {{ date('Y') }} Tem em Jarinu. Desenvolvido por
                     <a href="https://lab.werneck.dev.br/" target="_blank" rel="noopener" class="font-semibold text-sun-300 underline-offset-2 hover:text-sun-200 hover:underline">WerneckLab</a>.
                 </p>
                 <p>
