@@ -17,7 +17,10 @@ it('renders the public home page', function () {
     $response->assertSee('Agenda');
     $response->assertSee('Classificados');
     $response->assertSee('História');
-    $response->assertSee('Nenhum evento programado no momento');
+    $response->assertDontSee('eventos programados');
+    $response->assertDontSee('anúncios nos classificados');
+    $response->assertDontSee('O que vem por aí em Jarinu');
+    $response->assertSee('Anunciar grátis');
 });
 
 it('shows real content from every module', function () {
@@ -50,4 +53,14 @@ it('does not show posts from unpublished businesses', function () {
     BusinessPost::factory()->create(['business_id' => $business->id, 'title' => 'Post de empresa oculta']);
 
     $this->get('/')->assertOk()->assertDontSee('Post de empresa oculta');
+});
+
+it('shows only the counters that are above zero', function () {
+    Business::factory()->create(['status' => BusinessStatus::PUBLISHED]);
+    Event::factory()->create();
+
+    $this->get('/')
+        ->assertSee('comércio ou serviço no guia')
+        ->assertSee('evento programado')
+        ->assertDontSee('anúncios nos classificados');
 });

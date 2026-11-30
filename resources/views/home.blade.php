@@ -48,70 +48,79 @@
     </section>
 
     {{-- Números --}}
-    <section class="relative z-10 -mt-16 sm:-mt-20">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <dl class="grid gap-4 sm:grid-cols-3">
-                @foreach ([
-                    ['route' => 'guide.index', 'value' => $stats['businesses'], 'label' => 'comércios e serviços no guia', 'icon' => 'store', 'tone' => 'bg-brand-600'],
-                    ['route' => 'events.index', 'value' => $stats['events'], 'label' => $stats['events'] === 1 ? 'evento programado' : 'eventos programados', 'icon' => 'calendar', 'tone' => 'bg-clay-500'],
-                    ['route' => 'classifieds.index', 'value' => $stats['classifieds'], 'label' => $stats['classifieds'] === 1 ? 'anúncio nos classificados' : 'anúncios nos classificados', 'icon' => 'tag', 'tone' => 'bg-sun-500'],
-                ] as $stat)
-                    <a href="{{ route($stat['route']) }}" class="group flex items-center gap-4 rounded-3xl bg-white p-5 shadow-lg shadow-brand-900/5 ring-1 ring-black/5 transition-[transform,box-shadow] duration-200 ease-out-strong hover:-translate-y-1 hover:shadow-xl active:scale-[0.98]">
-                        <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl {{ $stat['tone'] }} text-white"><x-icon :name="$stat['icon']" class="h-7 w-7" /></span>
-                        <span>
-                            <dt class="sr-only">{{ $stat['label'] }}</dt>
-                            <dd>
-                                <span class="block font-display text-3xl font-semibold text-brand-950">{{ number_format($stat['value'], 0, ',', '.') }}</span>
-                                <span class="block text-sm font-medium text-slate-600">{{ $stat['label'] }}</span>
-                            </dd>
-                        </span>
-                    </a>
-                @endforeach
-            </dl>
-        </div>
-    </section>
+    @if ($statCards->isNotEmpty())
+        <section class="relative z-10 -mt-16 sm:-mt-20">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <dl @class(['grid gap-4', 'sm:grid-cols-2' => $statCards->count() === 2, 'sm:grid-cols-3' => $statCards->count() === 3, 'sm:max-w-md' => $statCards->count() === 1])>
+                    @foreach ($statCards as $stat)
+                        <a href="{{ route($stat['route']) }}" class="group flex items-center gap-4 rounded-3xl bg-white p-5 shadow-lg shadow-brand-900/5 ring-1 ring-black/5 transition-[transform,box-shadow] duration-200 ease-out-strong hover:-translate-y-1 hover:shadow-xl active:scale-[0.98]">
+                            <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl {{ $stat['tone'] }} text-white"><x-icon :name="$stat['icon']" class="h-7 w-7" /></span>
+                            <span>
+                                <dt class="sr-only">{{ $stat['label'] }}</dt>
+                                <dd>
+                                    <span class="block font-display text-3xl font-semibold text-brand-950">{{ number_format($stat['value'], 0, ',', '.') }}</span>
+                                    <span class="block text-sm font-medium text-slate-600">{{ $stat['label'] }}</span>
+                                </dd>
+                            </span>
+                        </a>
+                    @endforeach
+                </dl>
+            </div>
+        </section>
+    @endif
 
     {{-- Agenda --}}
-    <section id="agenda" class="py-20 sm:py-24">
-        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <x-public.section-heading eyebrow="Agenda" title="O que vem por aí em Jarinu" :href="route('events.index')" link-label="Ver agenda completa">
-                Festas, feiras, cultura e esporte para você se programar.
-            </x-public.section-heading>
+    @if ($events->isNotEmpty())
+        <section id="agenda" class="py-20 sm:py-24">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <x-public.section-heading eyebrow="Agenda" title="O que vem por aí em Jarinu" :href="route('events.index')" link-label="Ver agenda completa">
+                    Festas, feiras, cultura e esporte para você se programar.
+                </x-public.section-heading>
 
-            @if ($events->isEmpty())
-                <div class="mt-10 rounded-3xl border-2 border-dashed border-brand-200 bg-white/60 p-10 text-center text-slate-600">Nenhum evento programado no momento. Volte em breve!</div>
-            @else
                 <div class="mt-10 grid gap-6 lg:grid-cols-3">
                     @foreach ($events as $event)
                         @include('events._tile', ['event' => $event])
                     @endforeach
                 </div>
-            @endif
-        </div>
-    </section>
+            </div>
+        </section>
+    @endif
 
     {{-- Classificados --}}
-    <section id="classificados" class="relative overflow-hidden bg-sun-50 py-20 sm:py-24">
-        <div class="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-sun-200/60 blur-3xl" aria-hidden="true"></div>
-        <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <x-public.section-heading eyebrow="Classificados" title="Achados da vizinhança" :href="route('classifieds.index')">
-                Compre e venda direto com quem mora aqui.
-                <x-slot:actions>
-                    <a href="{{ route('dashboard.classifieds.create') }}" class="press inline-flex items-center rounded-full bg-clay-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-clay-700/20 transition hover:bg-clay-600">Anunciar grátis</a>
-                </x-slot:actions>
-            </x-public.section-heading>
+    @if ($classifieds->isNotEmpty())
+        <section id="classificados" class="relative overflow-hidden bg-sun-50 py-20 sm:py-24">
+            <div class="pointer-events-none absolute -left-24 top-10 h-72 w-72 rounded-full bg-sun-200/60 blur-3xl" aria-hidden="true"></div>
+            <div class="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <x-public.section-heading eyebrow="Classificados" title="Achados da vizinhança" :href="route('classifieds.index')">
+                    Compre e venda direto com quem mora aqui.
+                    <x-slot:actions>
+                        <a href="{{ route('dashboard.classifieds.create') }}" class="press inline-flex items-center rounded-full bg-clay-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-clay-700/20 transition hover:bg-clay-600">Anunciar grátis</a>
+                    </x-slot:actions>
+                </x-public.section-heading>
 
-            @if ($classifieds->isEmpty())
-                <div class="mt-10 rounded-3xl border-2 border-dashed border-sun-200 bg-white/60 p-10 text-center text-slate-600">Ainda não há anúncios publicados. Que tal ser o primeiro?</div>
-            @else
                 <div class="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
                     @foreach ($classifieds as $classified)
                         @include('classifieds._card', ['classified' => $classified])
                     @endforeach
                 </div>
-            @endif
-        </div>
-    </section>
+            </div>
+        </section>
+    @else
+        <section id="classificados" class="pt-20 sm:pt-24">
+            <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+                <div class="flex flex-col gap-5 rounded-[2rem] bg-sun-100 px-8 py-8 ring-1 ring-sun-200 sm:flex-row sm:items-center sm:justify-between sm:px-12">
+                    <div class="flex items-center gap-4">
+                        <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl bg-sun-500 text-white"><x-icon name="tag" class="h-7 w-7" /></span>
+                        <div>
+                            <h2 class="text-2xl font-semibold text-brand-950">Classificados de Jarinu</h2>
+                            <p class="mt-1 text-slate-700">Venda o que você não usa mais, direto para quem mora aqui. É grátis.</p>
+                        </div>
+                    </div>
+                    <a href="{{ route('dashboard.classifieds.create') }}" class="press inline-flex shrink-0 items-center justify-center rounded-full bg-clay-500 px-6 py-3 text-sm font-semibold text-white shadow-sm hover:bg-clay-600">Anunciar grátis</a>
+                </div>
+            </div>
+        </section>
+    @endif
 
     {{-- Novidades do comércio --}}
     <section id="guia" class="py-20 sm:py-24">
@@ -165,11 +174,17 @@
                 <div class="mt-10 grid gap-6 md:grid-cols-3">
                     @foreach ($historyPages as $page)
                         <a href="{{ $page->url() }}" class="group overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5 transition-[transform,box-shadow] duration-200 ease-out-strong hover:-translate-y-1 hover:shadow-lg active:scale-[0.98]">
-                            <div class="aspect-[16/10] overflow-hidden bg-clay-100">
-                                @if ($page->coverImageUrl())
+                            @if ($page->coverImageUrl())
+                                <div class=" aspect-[16/10] overflow-hidden bg-clay-100">
                                     <img src="{{ $page->coverImageUrl() }}" alt="" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 ease-out-strong group-hover:scale-[1.03]">
-                                @endif
-                            </div>
+                                </div>
+                            @else
+                                <div class="relative h-24 overflow-hidden bg-gradient-to-br from-clay-400 to-sun-400" aria-hidden="true">
+                                    <div class="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-sun-200/70"></div>
+                                    <x-icon name="book" class="absolute bottom-3 left-6 h-9 w-9 text-white/90" />
+                                    <x-public.hills tone="light" class="absolute inset-x-0 bottom-0 h-8 opacity-70" />
+                                </div>
+                            @endif
                             <div class="p-6">
                                 <h3 class="font-display text-xl font-semibold text-brand-950 group-hover:text-brand-700">{{ $page->title }}</h3>
                                 @if ($page->summary)

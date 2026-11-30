@@ -34,7 +34,7 @@ class DemoSeeder extends Seeder
             throw new RuntimeException('DemoSeeder cria dados fictícios e não pode rodar em produção.');
         }
 
-        $this->call(PrefeituraContentSeeder::class);
+        $this->call([PrefeituraContentSeeder::class, InstitutionalPagesSeeder::class]);
 
         $users = $this->seedUsers();
         $businesses = $this->seedBusinesses();
@@ -45,7 +45,6 @@ class DemoSeeder extends Seeder
         $this->seedRegistrations($users);
         $this->seedClassifieds($users);
         $this->seedEvents();
-        $this->seedPages();
         $this->refreshPlaceholderImages();
     }
 
@@ -390,73 +389,6 @@ class DemoSeeder extends Seeder
             if (! $event->image_path) {
                 $event->update(['image_path' => $this->placeholderImage("events/{$event->id}/demo.jpg", $title, $index + 2)]);
             }
-        }
-    }
-
-    private function seedPages(): void
-    {
-        $pages = [
-            [Page::SECTION_INSTITUTIONAL, 'sobre', 'Sobre o portal', 'O que é o Portal de Jarinu e como ele funciona.', 1, true, <<<'MD'
-O **Portal de Jarinu** reúne em um só lugar o guia de comércios e serviços, a agenda de eventos, os classificados da comunidade e a história da cidade.
-
-## Como funciona
-
-- **Guia:** parte dos dados vem do OpenStreetMap. Empresas podem reivindicar o próprio perfil para mantê-lo atualizado.
-- **Classificados:** qualquer pessoa cadastrada pode anunciar. Todo anúncio passa por análise antes de ser publicado.
-- **Agenda:** os eventos são conferidos e publicados pela equipe do portal.
-
-O contato entre as pessoas é sempre direto, por WhatsApp ou telefone. O portal não intermedeia negociações.
-MD],
-            [Page::SECTION_INSTITUTIONAL, 'termos-de-uso', 'Termos de uso', 'Regras para usar o portal e publicar conteúdo.', 2, true, <<<'MD'
-> **Modelo para revisão.** Este texto é um ponto de partida e deve ser revisado (inclusive juridicamente) antes do lançamento.
-
-## Cadastro
-
-Para publicar classificados ou gerenciar uma empresa é preciso ter uma conta com dados verdadeiros. Você é responsável pelas atividades feitas com a sua conta.
-
-## Conteúdo publicado
-
-- É proibido anunciar produtos ilegais, falsificados, armas, medicamentos controlados e animais silvestres.
-- Fotos e descrições devem corresponder ao que está sendo anunciado.
-- O portal pode recusar, retirar do ar ou excluir conteúdos que descumpram estas regras.
-
-## Responsabilidade
-
-As negociações acontecem diretamente entre as pessoas. O portal não garante produtos, serviços ou pagamentos.
-MD],
-            [Page::SECTION_INSTITUTIONAL, 'privacidade', 'Política de privacidade', 'Quais dados coletamos e como eles são usados.', 3, true, <<<'MD'
-> **Modelo para revisão.** Este texto é um ponto de partida e deve ser revisado (inclusive juridicamente) antes do lançamento.
-
-## Dados que coletamos
-
-- Nome, e-mail e senha (armazenada de forma criptografada) para criar a conta.
-- Telefone e WhatsApp que você decide exibir em anúncios ou no perfil da empresa.
-- Informações de comprovação enviadas em reivindicações de empresa, vistas apenas pela administração.
-
-## Como usamos
-
-Os dados servem para operar o portal, moderar conteúdo e permitir que interessados entrem em contato com você. Não vendemos dados pessoais.
-
-## Seus direitos (LGPD)
-
-Você pode editar ou excluir sua conta a qualquer momento em **Meu perfil**. Para outras solicitações, fale com a equipe do portal.
-MD],
-        ];
-
-        foreach ($pages as $index => [$section, $slug, $title, $summary, $position, $published, $body]) {
-            $page = Page::query()->updateOrCreate(
-                ['slug' => $slug],
-                [
-                    'section' => $section,
-                    'title' => $title,
-                    'summary' => $summary,
-                    'body' => $body,
-                    'position' => $position,
-                    'is_published' => $published,
-                    'updated_by' => $this->reviewerId(),
-                ],
-            );
-
         }
     }
 

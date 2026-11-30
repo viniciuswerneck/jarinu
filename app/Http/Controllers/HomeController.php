@@ -9,6 +9,7 @@ use App\Models\Category;
 use App\Models\Classified;
 use App\Models\Event;
 use App\Models\Page;
+use Illuminate\Support\Collection;
 use Illuminate\View\View;
 
 class HomeController extends Controller
@@ -51,11 +52,23 @@ class HomeController extends Controller
                 ->limit(3)
                 ->get(),
             'historyPages' => Page::query()->published()->section(Page::SECTION_HISTORY)->limit(3)->get(),
-            'stats' => [
-                'businesses' => Business::query()->where('status', BusinessStatus::PUBLISHED)->count(),
-                'events' => Event::query()->published()->upcoming()->count(),
-                'classifieds' => Classified::query()->visible()->count(),
-            ],
+            'statCards' => $this->statCards(),
         ]);
+    }
+
+    /**
+     * @return Collection<int, array{route: string, value: int, label: string, icon: string, tone: string}>
+     */
+    private function statCards(): Collection
+    {
+        $businesses = Business::query()->where('status', BusinessStatus::PUBLISHED)->count();
+        $events = Event::query()->published()->upcoming()->count();
+        $classifieds = Classified::query()->visible()->count();
+
+        return collect([
+            ['route' => 'guide.index', 'value' => $businesses, 'label' => $businesses === 1 ? 'comércio ou serviço no guia' : 'comércios e serviços no guia', 'icon' => 'store', 'tone' => 'bg-brand-600'],
+            ['route' => 'events.index', 'value' => $events, 'label' => $events === 1 ? 'evento programado' : 'eventos programados', 'icon' => 'calendar', 'tone' => 'bg-clay-500'],
+            ['route' => 'classifieds.index', 'value' => $classifieds, 'label' => $classifieds === 1 ? 'anúncio nos classificados' : 'anúncios nos classificados', 'icon' => 'tag', 'tone' => 'bg-sun-500'],
+        ])->filter(fn (array $stat) => $stat['value'] > 0)->values();
     }
 }

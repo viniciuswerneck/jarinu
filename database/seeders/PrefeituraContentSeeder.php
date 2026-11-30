@@ -124,6 +124,10 @@ MD,
         ];
 
         foreach ($pages as $page) {
+            if ($this->editedByAdmin($page['slug'])) {
+                continue;
+            }
+
             Page::query()->updateOrCreate(
                 ['slug' => $page['slug']],
                 [
@@ -208,6 +212,10 @@ O [Centro de Soluções]({$gov}/centro-de-solucoes) reúne **Poupatempo**, **Pro
 *Informações reunidas a partir do [site oficial da Prefeitura de Jarinu]({$gov}). Os números de emergência são nacionais.*
 MD;
 
+        if ($this->editedByAdmin('servicos')) {
+            return;
+        }
+
         Page::query()->updateOrCreate(
             ['slug' => 'servicos'],
             [
@@ -219,6 +227,11 @@ MD;
                 'is_published' => true,
             ],
         );
+    }
+
+    private function editedByAdmin(string $slug): bool
+    {
+        return Page::query()->where('slug', $slug)->whereNotNull('updated_by')->exists();
     }
 
     private function seedBusinesses(): void

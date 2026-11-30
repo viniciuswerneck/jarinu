@@ -14,11 +14,17 @@
                 <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     @foreach ($pages as $page)
                         <article class="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5 transition-[transform,box-shadow] duration-200 ease-out-strong hover:-translate-y-1 hover:shadow-xl active:scale-[0.98]">
-                            <a href="{{ $page->url() }}" class="block aspect-[16/9] overflow-hidden bg-clay-100">
-                                @if ($page->coverImageUrl())
+                            @if ($page->coverImageUrl())
+                                <a href="{{ $page->url() }}" class="block aspect-[16/9] overflow-hidden bg-clay-100">
                                     <img src="{{ $page->coverImageUrl() }}" alt="" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 ease-out-strong group-hover:scale-[1.03]">
-                                @endif
-                            </a>
+                                </a>
+                            @else
+                                <div class="relative h-24 overflow-hidden bg-gradient-to-br from-clay-400 to-sun-400" aria-hidden="true">
+                                    <div class="absolute -right-6 -top-6 h-20 w-20 rounded-full bg-sun-200/70"></div>
+                                    <x-icon name="book" class="absolute bottom-3 left-6 h-9 w-9 text-white/90" />
+                                    <x-public.hills tone="light" class="absolute inset-x-0 bottom-0 h-8 opacity-70" />
+                                </div>
+                            @endif
                             <div class="flex flex-1 flex-col p-6">
                                 <h2 class="font-display text-xl font-semibold text-brand-950">
                                     <a href="{{ $page->url() }}" class="hover:text-brand-800">{{ $page->title }}</a>
