@@ -27,6 +27,10 @@ class CategorySeeder extends Seeder
             'Profissionais',
             'Lazer',
             'Hospedagem',
+            'Indústria',
+            'Lojas e Presentes',
+            'Sítios e Chácaras',
+            'Associações e Entidades',
             'Outros',
         ];
 
