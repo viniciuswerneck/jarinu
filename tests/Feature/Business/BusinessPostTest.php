@@ -2,6 +2,7 @@
 
 use App\Enums\BusinessPostStatus;
 use App\Enums\BusinessPostType;
+use App\Enums\BusinessStatus;
 use App\Enums\UserRole;
 use App\Models\Business;
 use App\Models\BusinessPost;
@@ -73,7 +74,7 @@ it('allows approved responsible to update and delete a post', function () {
 });
 
 it('lists published posts on the public business page ordered by newest first', function () {
-    $business = Business::factory()->create(['status' => \App\Enums\BusinessStatus::PUBLISHED]);
+    $business = Business::factory()->create(['status' => BusinessStatus::PUBLISHED]);
     $older = BusinessPost::factory()->for($business)->create([
         'title' => 'Post antigo',
         'status' => BusinessPostStatus::PUBLISHED,

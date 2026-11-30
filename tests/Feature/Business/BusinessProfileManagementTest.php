@@ -1,5 +1,6 @@
 <?php
 
+use App\Enums\BusinessStatus;
 use App\Enums\UserRole;
 use App\Models\Business;
 use App\Models\User;
@@ -56,7 +57,7 @@ it('does not allow regular user to change protected business fields', function (
     $user = User::factory()->create();
     $business = Business::factory()->create([
         'is_claimed' => true,
-        'status' => \App\Enums\BusinessStatus::PUBLISHED,
+        'status' => BusinessStatus::PUBLISHED,
         'osm_id' => 12345,
     ]);
     $business->responsibles()->attach($user->id, ['role' => 'owner']);
@@ -67,13 +68,13 @@ it('does not allow regular user to change protected business fields', function (
         'phone' => '11999990000',
         'osm_id' => 99999,
         'is_claimed' => false,
-        'status' => \App\Enums\BusinessStatus::DRAFT->value,
+        'status' => BusinessStatus::DRAFT->value,
     ])->assertRedirect();
 
     $business->refresh();
     expect($business->osm_id)->toBe(12345);
     expect($business->is_claimed)->toBeTrue();
-    expect($business->status)->toBe(\App\Enums\BusinessStatus::PUBLISHED);
+    expect($business->status)->toBe(BusinessStatus::PUBLISHED);
     expect($business->description)->toBe('Descrição ok');
 });
 

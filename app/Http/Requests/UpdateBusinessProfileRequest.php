@@ -2,7 +2,6 @@
 
 namespace App\Http\Requests;
 
-use App\Models\Business;
 use App\Models\Category;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
