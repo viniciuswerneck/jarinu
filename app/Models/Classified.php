@@ -125,7 +125,7 @@ class Classified extends Model
 
     public function canBeRenewed(): bool
     {
-        return $this->status === ClassifiedStatus::PUBLISHED
+        return in_array($this->status, [ClassifiedStatus::PUBLISHED, ClassifiedStatus::PAUSED], true)
             && $this->expires_at !== null
             && $this->expires_at->lte(now()->addDays(self::RENEW_WINDOW_DAYS));
     }

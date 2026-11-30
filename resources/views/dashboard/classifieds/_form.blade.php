@@ -82,8 +82,8 @@
 </div>
 
 <div class="rounded-md bg-amber-50 px-4 py-3 text-sm text-amber-900">
-    Todo anúncio passa por análise antes de aparecer nos classificados. {{ $current ? 'Ao salvar alterações, ele volta para análise.' : '' }}
-    Publicado, fica no ar por {{ \App\Models\Classified::LIFETIME_DAYS }} dias e pode ser renovado.
+    Anunciar é <strong class="font-semibold">gratuito</strong>. Todo anúncio passa por análise antes de aparecer nos classificados. {{ $current ? 'Ao salvar alterações, ele volta para análise.' : '' }}
+    Publicado, fica no ar por {{ \App\Models\Classified::LIFETIME_DAYS }} dias e pode ser renovado ou pausado quando quiser.
 </div>
 
 <div class="flex items-center gap-4">

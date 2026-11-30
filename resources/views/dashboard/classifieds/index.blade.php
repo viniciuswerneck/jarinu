@@ -38,12 +38,28 @@
                             <p class="mt-2 rounded-md bg-red-50 px-3 py-2 text-sm text-red-700"><strong>Motivo da recusa:</strong> {{ $classified->review_notes }}</p>
                         @elseif ($classified->status === \App\Enums\ClassifiedStatus::PUBLISHED && $classified->expires_at)
                             <p class="mt-1 text-xs text-slate-500">{{ $classified->isExpired() ? 'Expirou em' : 'Expira em' }} {{ $classified->expires_at->format('d/m/Y') }}</p>
+                        @elseif ($classified->status === \App\Enums\ClassifiedStatus::PAUSED && $classified->expires_at)
+                            <p class="mt-1 text-xs text-slate-500">Pausado · {{ $classified->expires_at->isPast() ? 'Expirou em' : 'Expira em' }} {{ $classified->expires_at->format('d/m/Y') }}</p>
                         @endif
 
                         <div class="mt-3 flex flex-wrap items-center gap-x-4 gap-y-2 text-sm">
                             <a href="{{ route('classifieds.show', $classified) }}" class="font-semibold text-brand-700 hover:text-brand-800">{{ $classified->isVisible() ? 'Ver anúncio' : 'Pré-visualizar' }}</a>
                             @if ($classified->status !== \App\Enums\ClassifiedStatus::CLOSED)
                                 <a href="{{ route('dashboard.classifieds.edit', $classified) }}" class="font-semibold text-brand-700 hover:text-brand-800">Editar</a>
+                            @endif
+                            @if ($classified->status === \App\Enums\ClassifiedStatus::PUBLISHED)
+                                <form method="POST" action="{{ route('dashboard.classifieds.pause', $classified) }}">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="font-semibold text-sky-700 hover:text-sky-800">Pausar</button>
+                                </form>
+                            @endif
+                            @if ($classified->status === \App\Enums\ClassifiedStatus::PAUSED)
+                                <form method="POST" action="{{ route('dashboard.classifieds.unpause', $classified) }}">
+                                    @csrf
+                                    @method('PATCH')
+                                    <button type="submit" class="font-semibold text-green-700 hover:text-green-800">Reativar</button>
+                                </form>
                             @endif
                             @if ($classified->canBeRenewed())
                                 <form method="POST" action="{{ route('dashboard.classifieds.renew', $classified) }}">

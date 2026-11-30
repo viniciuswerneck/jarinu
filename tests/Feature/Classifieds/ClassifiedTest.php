@@ -237,3 +237,34 @@ it('shows validation errors in Portuguese', function () {
         ->post(route('dashboard.classifieds.store'), classifiedPayload(['title' => '']))
         ->assertSessionHasErrors(['title' => 'O campo título é obrigatório.']);
 });
+
+it('lets the owner pause and reactivate a published classified', function () {
+    $classified = Classified::factory()->published()->create();
+
+    $this->actingAs($classified->user)->patch(route('dashboard.classifieds.pause', $classified))
+        ->assertRedirect()
+        ->assertSessionHas('status');
+
+    expect($classified->fresh()->status)->toBe(ClassifiedStatus::PAUSED);
+    $this->get(route('classifieds.index'))->assertDontSee($classified->title);
+
+    $this->actingAs($classified->user)->patch(route('dashboard.classifieds.unpause', $classified))
+        ->assertRedirect()
+        ->assertSessionHas('status');
+
+    expect($classified->fresh()->status)->toBe(ClassifiedStatus::PUBLISHED);
+    $this->get(route('classifieds.index'))->assertSee($classified->title);
+});
+
+it('does not reactivate an expired paused classified', function () {
+    $classified = Classified::factory()->published()->create([
+        'status' => ClassifiedStatus::PAUSED,
+        'expires_at' => now()->subDay(),
+    ]);
+
+    $this->actingAs($classified->user)->patch(route('dashboard.classifieds.unpause', $classified))
+        ->assertRedirect()
+        ->assertSessionHas('error');
+
+    expect($classified->fresh()->status)->toBe(ClassifiedStatus::PAUSED);
+});

@@ -115,6 +115,36 @@ class ClassifiedController extends Controller
         return back()->with('status', 'Anúncio encerrado. Ele não aparece mais nos classificados.');
     }
 
+    public function pause(Classified $classified): RedirectResponse
+    {
+        Gate::authorize('update', $classified);
+
+        if ($classified->status !== ClassifiedStatus::PUBLISHED) {
+            return back()->with('error', 'Só anúncios publicados podem ser pausados.');
+        }
+
+        $classified->update(['status' => ClassifiedStatus::PAUSED]);
+
+        return back()->with('status', 'Anúncio pausado. Ele saiu dos classificados e você pode reativar quando quiser.');
+    }
+
+    public function unpause(Classified $classified): RedirectResponse
+    {
+        Gate::authorize('update', $classified);
+
+        if ($classified->status !== ClassifiedStatus::PAUSED) {
+            return back()->with('error', 'Só anúncios pausados podem ser reativados.');
+        }
+
+        if ($classified->expires_at?->isPast()) {
+            return back()->with('error', 'Este anúncio expirou. Renove-o para voltar aos classificados.');
+        }
+
+        $classified->update(['status' => ClassifiedStatus::PUBLISHED]);
+
+        return back()->with('status', 'Anúncio reativado. Ele voltou a aparecer nos classificados.');
+    }
+
     public function destroy(Classified $classified): RedirectResponse
     {
         Gate::authorize('delete', $classified);
