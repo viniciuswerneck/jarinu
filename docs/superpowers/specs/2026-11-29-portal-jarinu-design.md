@@ -79,7 +79,8 @@ Estas decisões vieram da conversa e devem ser tratadas como definidas:
 - Não há curtidas, comentários, compartilhamentos ou chat interno na primeira versão.
 - **Conta (1A):** a mesma conta pode publicar classificados como pessoa física e também gerenciar uma ou mais empresas. Uma empresa pode ter mais de um responsável, se necessário.
 - **Reivindicação de empresa:** perfis importados do OSM já aparecem publicamente no guia como “não reivindicado”. O responsável pode reivindicar enviando comprovação simples; o pedido fica pendente até aprovação do admin. Só após aprovação a empresa pode editar o perfil e publicar. Enquanto não reivindicado/pendente, ninguém de fora edita ou publica em nome da empresa. Empresa sem perfil no mapa pode solicitar cadastro novo.
-- **Administração:** deve existir uma conta de super administrador (dono) com controle total sobre todo o portal e suas configurações.
+- **Administração:** deve existir uma conta de super administrador (dono) com controle total sobre todo o portal e suas configurações. O admin pode editar qualquer conteúdo (anúncios de empresas, classificados, eventos, páginas), moderar/aprovar/recusar/remover publicações, banir/suspender usuários e alterar textos das páginas do site.
+- **Gestão de conteúdo via painel (estilo CMS/WordPress):** conteúdos gerenciáveis do site entram pelo painel administrativo — páginas institucionais, história, agenda, textos, destaques e moderação de publicações.
 
 ## Proposta de produto (chamadas minhas, sujeitas a correção)
 
