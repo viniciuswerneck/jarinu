@@ -3,6 +3,7 @@
         ['label' => 'Painel', 'route' => 'admin.dashboard', 'active' => request()->routeIs('admin.dashboard'), 'icon' => 'dashboard'],
         ['label' => 'Categorias', 'route' => 'admin.categories.index', 'active' => request()->routeIs('admin.categories.*'), 'icon' => 'guide'],
         ['label' => 'Empresas', 'active' => false, 'icon' => 'business', 'soon' => true],
+        ['label' => 'Reivindicações', 'route' => 'admin.claims.index', 'active' => request()->routeIs('admin.claims.*'), 'icon' => 'business'],
         ['label' => 'Classificados', 'active' => false, 'icon' => 'classifieds', 'soon' => true],
         ['label' => 'Agenda', 'active' => false, 'icon' => 'calendar', 'soon' => true],
         ['label' => 'História', 'active' => false, 'icon' => 'history', 'soon' => true],

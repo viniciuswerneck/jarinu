@@ -1,7 +1,9 @@
 <?php
 
+use App\Http\Controllers\Admin\BusinessClaimController as AdminBusinessClaimController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\BusinessClaimController;
 use App\Http\Controllers\BusinessController;
 use App\Http\Controllers\GuideController;
 use App\Http\Controllers\ProfileController;
@@ -12,6 +14,12 @@ Route::get('/', function () {
 })->name('home');
 
 Route::get('/guia', [GuideController::class, 'index'])->name('guide.index');
+Route::middleware('auth')->group(function () {
+    Route::get('/guia/cadastrar-empresa', [BusinessClaimController::class, 'createRegistration'])->name('businesses.register.create');
+    Route::post('/guia/cadastrar-empresa', [BusinessClaimController::class, 'storeRegistration'])->name('businesses.register.store');
+    Route::get('/guia/{business:slug}/reivindicar', [BusinessClaimController::class, 'create'])->name('guide.claim.create');
+    Route::post('/guia/{business:slug}/reivindicar', [BusinessClaimController::class, 'store'])->name('businesses.claims.store');
+});
 Route::get('/guia/{business:slug}', [BusinessController::class, 'show'])->name('guide.show');
 
 Route::get('/dashboard', function () {
@@ -30,6 +38,9 @@ Route::get('/admin', DashboardController::class)
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('categories', CategoryController::class)->except('show');
+    Route::get('claims', [AdminBusinessClaimController::class, 'index'])->name('claims.index');
+    Route::patch('claims/{claim}/approve', [AdminBusinessClaimController::class, 'approve'])->name('claims.approve');
+    Route::patch('claims/{claim}/reject', [AdminBusinessClaimController::class, 'reject'])->name('claims.reject');
 });
 
 require __DIR__.'/auth.php';

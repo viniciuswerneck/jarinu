@@ -34,6 +34,13 @@
     </section>
 
     <section class="py-12 sm:py-14">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            @if (session('status'))
+                <div class="mb-8 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
+                    {{ session('status') }}
+                </div>
+            @endif
+        </div>
         <div class="mx-auto grid max-w-7xl gap-8 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
             <div class="space-y-8 lg:col-span-2">
                 <div class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm sm:p-8">
@@ -117,6 +124,17 @@
                     <div class="rounded-2xl border border-amber-200 bg-amber-50 p-6">
                         <h2 class="text-sm font-semibold text-amber-900">Perfil não reivindicado</h2>
                         <p class="mt-2 text-sm leading-6 text-amber-800">Este perfil foi cadastrado automaticamente e ainda não foi reivindicado pelo responsável pela empresa.</p>
+                        <div class="mt-4">
+                            @auth
+                                <a href="{{ route('guide.claim.create', $business) }}" class="inline-flex items-center justify-center rounded-md bg-brand-700 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-800">
+                                    Reivindicar esta empresa
+                                </a>
+                            @else
+                                <a href="{{ route('login') }}" class="inline-flex items-center justify-center rounded-md bg-brand-700 px-4 py-2 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-800">
+                                    Entrar para reivindicar
+                                </a>
+                            @endauth
+                        </div>
                     </div>
                 @endunless
             </aside>
