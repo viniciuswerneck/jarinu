@@ -8,6 +8,7 @@
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
         <title>{{ isset($title) ? $title.' · Tem em Jarinu' : 'Tem em Jarinu' }}</title>
+        <x-favicons />
         <meta name="description" content="Acesse sua conta no Tem em Jarinu para acompanhar serviços, classificados e informações da cidade.">
 
         <link rel="preconnect" href="https://fonts.bunny.net">
