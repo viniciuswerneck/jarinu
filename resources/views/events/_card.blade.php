@@ -1,30 +1,32 @@
-<article class="group flex overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-slate-300 hover:shadow-md">
-    <div class="flex w-20 shrink-0 flex-col items-center justify-center bg-brand-800 px-2 py-4 text-white">
-        <span class="text-xs font-semibold uppercase tracking-wide text-brand-100">{{ $event->starts_at->locale('pt_BR')->translatedFormat('M') }}</span>
-        <span class="text-3xl font-bold leading-none">{{ $event->starts_at->format('d') }}</span>
-        <span class="mt-1 text-xs text-brand-100">{{ $event->starts_at->locale('pt_BR')->translatedFormat('D') }}</span>
+@php($style = $event->category?->style() ?? \App\Support\CategoryStyle::for(null))
+
+<article class="group flex overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5 transition hover:-translate-y-0.5 hover:shadow-lg">
+    <div class="flex w-20 shrink-0 flex-col items-center justify-center {{ $style['bg'] }} px-2 py-4 text-white sm:w-24">
+        <span class="text-xs font-bold uppercase tracking-wider text-white/80">{{ $event->starts_at->locale('pt_BR')->translatedFormat('M') }}</span>
+        <span class="font-display text-4xl font-semibold leading-none">{{ $event->starts_at->format('d') }}</span>
+        <span class="mt-1 text-xs text-white/80">{{ $event->starts_at->locale('pt_BR')->translatedFormat('D') }}</span>
     </div>
-    <div class="min-w-0 flex-1 p-5">
+    <div class="min-w-0 flex-1 p-5 sm:p-6">
         <div class="flex flex-wrap items-center gap-2">
             @if ($event->category)
-                <span class="text-xs font-semibold uppercase tracking-[0.16em] text-brand-700">{{ $event->category->name }}</span>
+                <span class="inline-flex items-center gap-1.5 rounded-full {{ $style['soft'] }} px-2.5 py-1 text-xs font-semibold {{ $style['text'] }}"><x-icon :name="$style['icon']" class="h-3.5 w-3.5" />{{ $event->category->name }}</span>
             @endif
             @if ($event->is_featured)
-                <span class="rounded-full bg-amber-50 px-2 py-0.5 text-xs font-semibold text-amber-800 ring-1 ring-inset ring-amber-200">Destaque</span>
+                <span class="rounded-full bg-sun-400 px-2.5 py-1 text-xs font-bold text-brand-950">Destaque</span>
             @endif
         </div>
-        <h3 class="mt-1 text-lg font-semibold text-slate-900">
-            <a href="{{ route('events.show', $event) }}" class="hover:text-brand-800">{{ $event->title }}</a>
+        <h3 class="mt-2 font-display text-xl font-semibold text-brand-950">
+            <a href="{{ route('events.show', $event) }}" class="hover:text-brand-700">{{ $event->title }}</a>
         </h3>
-        <p class="mt-1 text-sm text-slate-600">{{ $event->dateLabel() }}</p>
-        <p class="mt-1 truncate text-sm text-slate-500">{{ collect([$event->location_name, $event->neighborhood])->filter()->implode(' · ') }}</p>
+        <p class="mt-2 flex items-start gap-2 text-sm text-slate-600"><x-icon name="clock" class="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />{{ $event->dateLabel() }}</p>
+        <p class="mt-1 flex items-start gap-2 truncate text-sm text-slate-600"><x-icon name="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />{{ collect([$event->location_name, $event->neighborhood])->filter()->implode(' · ') }}</p>
         @if ($event->price_info)
-            <p class="mt-2 text-sm font-semibold text-slate-800">{{ $event->price_info }}</p>
+            <p class="mt-3 text-sm font-semibold text-brand-700">{{ $event->price_info }}</p>
         @endif
     </div>
     @if ($event->imageUrl() && ! ($compact ?? false))
-        <a href="{{ route('events.show', $event) }}" class="hidden w-40 shrink-0 bg-slate-100 sm:block">
-            <img src="{{ $event->imageUrl() }}" alt="" loading="lazy" class="h-full w-full object-cover">
+        <a href="{{ route('events.show', $event) }}" class="hidden w-48 shrink-0 overflow-hidden bg-slate-100 sm:block" tabindex="-1" aria-hidden="true">
+            <img src="{{ $event->imageUrl() }}" alt="" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
         </a>
     @endif
 </article>

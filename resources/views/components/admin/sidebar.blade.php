@@ -34,14 +34,8 @@
 >
     <div class="flex h-full flex-col">
         <div class="flex h-20 items-center gap-3 border-b border-slate-800 px-6">
-            <a href="{{ route('home') }}" class="group inline-flex items-center gap-3" aria-label="Portal de Jarinu, voltar ao site">
-                <span class="inline-flex h-10 w-10 items-center justify-center rounded-xl bg-brand-700 text-sm font-bold tracking-tight text-white shadow-sm shadow-brand-950/40">
-                    PJ
-                </span>
-                <span class="flex flex-col leading-none">
-                    <span class="text-[0.7rem] font-semibold uppercase tracking-[0.24em] text-brand-300">Portal</span>
-                    <span class="text-lg font-bold tracking-tight text-white group-hover:text-brand-100">Jarinu</span>
-                </span>
+            <a href="{{ route('home') }}" aria-label="Portal de Jarinu, voltar ao site">
+                <x-logo dark />
             </a>
         </div>
 

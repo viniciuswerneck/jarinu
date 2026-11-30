@@ -12,6 +12,7 @@ use App\Models\Business;
 use App\Models\BusinessClaim;
 use App\Models\Category;
 use App\Models\Classified;
+use App\Models\ClassifiedImage;
 use App\Models\Event;
 use App\Models\Page;
 use App\Models\User;
@@ -45,6 +46,7 @@ class DemoSeeder extends Seeder
         $this->seedClassifieds($users);
         $this->seedEvents();
         $this->seedPages();
+        $this->refreshPlaceholderImages();
     }
 
     /**
@@ -510,24 +512,63 @@ MD],
 
     private function placeholderImage(string $path, string $label, int $seed): string
     {
-        $palette = [[14, 116, 144], [21, 128, 61], [180, 83, 9], [109, 40, 217], [190, 18, 60], [30, 64, 175]];
-        [$r, $g, $b] = $palette[$seed % count($palette)];
+        $palettes = [
+            ['#fdefc9', '#fef9ec', '#f2b33d', '#ade0bf', '#4fb076', '#1f7a4d'],
+            ['#f6c9b6', '#fdf4f0', '#e8921a', '#efa585', '#d9643a', '#853425'],
+            ['#ccfbf1', '#f0fdfa', '#f2b33d', '#5eead4', '#0d9488', '#134e4a'],
+            ['#ede9fe', '#faf5ff', '#fadd8f', '#c4b5fd', '#7c3aed', '#4c1d95'],
+            ['#e0f2fe', '#f0f9ff', '#f7c655', '#7dd3fc', '#0284c7', '#0c4a6e'],
+            ['#ffe4e6', '#fff1f2', '#f2b33d', '#fda4af', '#e11d48', '#881337'],
+        ];
+        $colors = $palettes[$seed % count($palettes)];
+        $rgb = fn (string $hex) => array_map('hexdec', str_split(ltrim($hex, '#'), 2));
 
-        $image = imagecreatetruecolor(800, 600);
-        imagefill($image, 0, 0, imagecolorallocate($image, $r, $g, $b));
-        imagefilledrectangle($image, 0, 470, 800, 600, imagecolorallocate($image, (int) ($r * 0.7), (int) ($g * 0.7), (int) ($b * 0.7)));
+        $width = 800;
+        $height = 600;
+        $image = imagecreatetruecolor($width, $height);
+        imageantialias($image, true);
 
-        $white = imagecolorallocate($image, 255, 255, 255);
-        $text = mb_strimwidth(Str::ascii($label), 0, 70, '...');
-        imagestring($image, 5, 40, 520, $text, $white);
-        imagestring($image, 3, 40, 550, 'Foto ilustrativa - dados ficticios', $white);
+        [$r1, $g1, $b1] = $rgb($colors[0]);
+        [$r2, $g2, $b2] = $rgb($colors[1]);
+        for ($y = 0; $y < $height; $y++) {
+            $t = $y / $height;
+            imageline($image, 0, $y, $width, $y, imagecolorallocate($image, (int) ($r1 + ($r2 - $r1) * $t), (int) ($g1 + ($g2 - $g1) * $t), (int) ($b1 + ($b2 - $b1) * $t)));
+        }
+
+        $sunX = 160 + ($seed * 97) % 480;
+        imagefilledellipse($image, $sunX, 190, 150, 150, imagecolorallocate($image, ...$rgb($colors[2])));
+
+        foreach ([[3, 330, 55], [4, 410, 40], [5, 490, 30]] as $layer => [$colorIndex, $base, $amplitude]) {
+            $points = [0, $height];
+            for ($x = 0; $x <= $width; $x += 20) {
+                $points[] = $x;
+                $points[] = (int) ($base + $amplitude * sin($x / (130 + $layer * 40) + $seed + $layer * 1.7));
+            }
+            $points[] = $width;
+            $points[] = $height;
+            imagefilledpolygon($image, $points, imagecolorallocate($image, ...$rgb($colors[$colorIndex])));
+        }
+
+        imagestring($image, 2, 24, $height - 30, 'Imagem ilustrativa - '.mb_strimwidth(Str::ascii($label), 0, 60, '...'), imagecolorallocatealpha($image, 255, 255, 255, 40));
 
         ob_start();
-        imagejpeg($image, null, 80);
+        imagejpeg($image, null, 85);
         Storage::disk('public')->put($path, (string) ob_get_clean());
         imagedestroy($image);
 
         return $path;
+    }
+
+    private function refreshPlaceholderImages(): void
+    {
+        ClassifiedImage::query()->where('path', 'like', '%/demo-%')->with('classified')->get()
+            ->each(fn (ClassifiedImage $image) => $this->placeholderImage($image->path, $image->classified->title, $image->classified_id + $image->position));
+
+        Event::query()->where('image_path', 'like', '%/demo.jpg')->get()
+            ->each(fn (Event $event) => $this->placeholderImage($event->image_path, $event->title, $event->id + 2));
+
+        Page::query()->where('cover_image_path', 'like', '%/demo.jpg')->get()
+            ->each(fn (Page $page) => $this->placeholderImage($page->cover_image_path, $page->title, $page->id + 4));
     }
 
     private function reviewerId(): ?int

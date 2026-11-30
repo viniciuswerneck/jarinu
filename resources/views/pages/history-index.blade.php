@@ -1,13 +1,7 @@
 <x-public-layout>
     <x-slot:title>História de Jarinu</x-slot:title>
 
-    <section class="bg-brand-950 text-white">
-        <div class="mx-auto max-w-7xl px-4 py-16 sm:px-6 lg:px-8 lg:py-20">
-            <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-200">História</p>
-            <h1 class="mt-3 max-w-3xl text-3xl font-bold tracking-tight sm:text-5xl">Conheça a história de Jarinu</h1>
-            <p class="mt-5 max-w-2xl text-base leading-7 text-brand-100">A origem da cidade, seus marcos, pessoas e lugares que fazem parte da memória da comunidade.</p>
-        </div>
-    </section>
+    <x-public.page-hero eyebrow="Nossa história" icon="book" title="Conheça a história de Jarinu" description="A origem da cidade, seus marcos, pessoas e lugares que fazem parte da memória da comunidade." />
 
     <section class="py-12 sm:py-16">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">

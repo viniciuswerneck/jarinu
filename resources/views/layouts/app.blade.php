@@ -9,11 +9,11 @@
         <title>{{ isset($title) ? $title.' · Portal de Jarinu' : 'Minha conta · Portal de Jarinu' }}</title>
 
         <link rel="preconnect" href="https://fonts.bunny.net">
-        <link href="https://fonts.bunny.net/css?family=plus-jakarta-sans:400,500,600,700,800&display=swap" rel="stylesheet" />
+        <link href="https://fonts.bunny.net/css?family=fraunces:500,600,700|plus-jakarta-sans:400,500,600,700,800&display=swap" rel="stylesheet" />
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
     </head>
-    <body class="font-sans text-slate-900 antialiased">
+    <body class="site font-sans text-slate-900 antialiased">
         <a href="#conteudo-principal" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-brand-700 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">
             Ir para o conteúdo principal
         </a>
@@ -27,7 +27,7 @@
             ];
         @endphp
 
-        <div class="flex min-h-screen flex-col bg-slate-50">
+        <div class="flex min-h-screen flex-col bg-cream">
             <x-public.navbar />
 
             <div class="border-b border-slate-200 bg-white">

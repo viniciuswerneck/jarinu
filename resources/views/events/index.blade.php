@@ -1,30 +1,25 @@
 <x-public-layout>
     <x-slot:title>Agenda</x-slot:title>
 
-    <section class="border-b border-slate-200 bg-white">
-        <div class="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8 lg:py-16">
-            <div class="max-w-3xl">
-                <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-700">Agenda</p>
-                <h1 class="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">O que acontece em Jarinu</h1>
-                <p class="mt-4 text-base leading-7 text-slate-600">Festas, eventos culturais, esportivos e da comunidade. Programação conferida pela equipe do portal.</p>
-            </div>
-
-            <div class="mt-8 flex flex-col gap-4 lg:flex-row lg:items-center lg:justify-between">
+    <x-public.page-hero eyebrow="Agenda" icon="calendar" title="O que acontece em Jarinu" description="Festas, feiras, cultura, esporte e encontros da comunidade. Programação conferida pela equipe do portal.">
+        <x-slot:actions>
+            <div class="flex flex-col gap-4">
                 <nav class="flex flex-wrap gap-2" aria-label="Período">
                     @foreach (['proximos' => 'Próximos eventos', 'anteriores' => 'Eventos anteriores'] as $key => $label)
                         @php($active = ($key === 'anteriores') === $past)
-                        <a href="{{ route('events.index', array_filter(['periodo' => $key === 'anteriores' ? 'anteriores' : null, 'categoria' => $categorySlug ?: null])) }}" @if ($active) aria-current="page" @endif class="{{ $active ? 'bg-brand-800 text-white' : 'bg-white text-slate-700 ring-1 ring-inset ring-slate-200 hover:bg-slate-50' }} rounded-full px-4 py-2 text-sm font-semibold transition">{{ $label }}</a>
+                        <a href="{{ route('events.index', array_filter(['periodo' => $key === 'anteriores' ? 'anteriores' : null, 'categoria' => $categorySlug ?: null])) }}" @if ($active) aria-current="page" @endif class="{{ $active ? 'bg-brand-700 text-white shadow-sm' : 'bg-white/90 text-slate-700 ring-1 ring-black/5 hover:bg-white' }} rounded-full px-5 py-2.5 text-sm font-semibold transition">{{ $label }}</a>
                     @endforeach
                 </nav>
                 <nav class="flex flex-wrap gap-2" aria-label="Categorias">
-                    <a href="{{ route('events.index', array_filter(['periodo' => $past ? 'anteriores' : null])) }}" class="{{ $categorySlug === '' ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }} rounded-full px-3 py-1.5 text-xs font-semibold transition">Todas</a>
+                    <a href="{{ route('events.index', array_filter(['periodo' => $past ? 'anteriores' : null])) }}" class="{{ $categorySlug === '' ? 'bg-brand-950 text-white' : 'bg-white/90 text-slate-700 ring-1 ring-black/5 hover:bg-white' }} rounded-full px-4 py-2 text-xs font-semibold transition">Todas</a>
                     @foreach ($categories as $category)
-                        <a href="{{ route('events.index', array_filter(['periodo' => $past ? 'anteriores' : null, 'categoria' => $category->slug])) }}" class="{{ $categorySlug === $category->slug ? 'bg-slate-900 text-white' : 'bg-slate-100 text-slate-700 hover:bg-slate-200' }} rounded-full px-3 py-1.5 text-xs font-semibold transition">{{ $category->name }}</a>
+                        @php($style = $category->style())
+                        <a href="{{ route('events.index', array_filter(['periodo' => $past ? 'anteriores' : null, 'categoria' => $category->slug])) }}" class="{{ $categorySlug === $category->slug ? $style['bg'].' text-white' : 'bg-white/90 text-slate-700 ring-1 ring-black/5 hover:bg-white' }} inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition"><x-icon :name="$style['icon']" class="h-3.5 w-3.5" />{{ $category->name }}</a>
                     @endforeach
                 </nav>
             </div>
-        </div>
-    </section>
+        </x-slot:actions>
+    </x-public.page-hero>
 
     <section class="py-12 sm:py-14">
         <div class="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">

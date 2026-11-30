@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Support\CategoryStyle;
 use Database\Factories\CategoryFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -41,5 +42,13 @@ class Category extends Model
     public function businesses(): HasMany
     {
         return $this->hasMany(Business::class);
+    }
+
+    /**
+     * @return array{bg: string, soft: string, text: string, ring: string, bar: string, icon: string}
+     */
+    public function style(): array
+    {
+        return CategoryStyle::for($this);
     }
 }

@@ -12,7 +12,13 @@
     }
 
     body {
-        @apply bg-slate-50 text-slate-900 antialiased;
+        @apply bg-cream text-slate-900 antialiased;
+    }
+
+    .site h1,
+    .site h2 {
+        @apply font-display tracking-tight;
+        font-optical-sizing: auto;
     }
 
     ::selection {
