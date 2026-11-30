@@ -5,7 +5,6 @@ namespace App\Services\Osm;
 use App\Enums\BusinessStatus;
 use App\Models\Business;
 use App\Models\Category;
-use Illuminate\Support\Str;
 
 class OverpassBusinessImporter
 {
@@ -37,13 +36,14 @@ class OverpassBusinessImporter
 
     /**
      * @param  array<int, array<string, mixed>>  $elements
-     * @return array{imported: int, updated: int, ignored: int}
+     * @return array{imported: int, updated: int, ignored: int, skipped: int}
      */
     public function importElements(array $elements): array
     {
         $imported = 0;
         $updated = 0;
         $ignored = 0;
+        $skipped = 0;
 
         foreach ($elements as $element) {
             $tags = $element['tags'] ?? [];
@@ -70,6 +70,12 @@ class OverpassBusinessImporter
                 ->where('osm_id', $osmId)
                 ->first();
 
+            if ($existing?->is_claimed) {
+                $skipped++;
+
+                continue;
+            }
+
             $attributes = $this->mapAttributes($element, $tags, $name);
 
             if ($existing) {
@@ -79,7 +85,7 @@ class OverpassBusinessImporter
             } else {
                 $attributes['osm_type'] = $osmType;
                 $attributes['osm_id'] = $osmId;
-                $attributes['slug'] = $this->generateUniqueSlug($name);
+                $attributes['slug'] = Business::uniqueSlug($name);
                 $attributes['status'] = BusinessStatus::PUBLISHED;
                 $attributes['is_claimed'] = false;
                 Business::query()->create($attributes);
@@ -91,6 +97,7 @@ class OverpassBusinessImporter
             'imported' => $imported,
             'updated' => $updated,
             'ignored' => $ignored,
+            'skipped' => $skipped,
         ];
     }
 
@@ -173,23 +180,5 @@ class OverpassBusinessImporter
         $trimmed = trim($value);
 
         return $trimmed === '' ? null : $trimmed;
-    }
-
-    private function generateUniqueSlug(string $name): string
-    {
-        $base = Str::slug($name);
-        if ($base === '') {
-            $base = 'empresa';
-        }
-
-        $slug = $base;
-        $suffix = 2;
-
-        while (Business::query()->where('slug', $slug)->exists()) {
-            $slug = $base.'-'.$suffix;
-            $suffix++;
-        }
-
-        return $slug;
     }
 }

@@ -17,9 +17,13 @@ Route::get('/', function () {
 Route::get('/guia', [GuideController::class, 'index'])->name('guide.index');
 Route::middleware('auth')->group(function () {
     Route::get('/guia/cadastrar-empresa', [BusinessClaimController::class, 'createRegistration'])->name('businesses.register.create');
-    Route::post('/guia/cadastrar-empresa', [BusinessClaimController::class, 'storeRegistration'])->name('businesses.register.store');
+    Route::post('/guia/cadastrar-empresa', [BusinessClaimController::class, 'storeRegistration'])
+        ->middleware('throttle:business-submissions')
+        ->name('businesses.register.store');
     Route::get('/guia/{business:slug}/reivindicar', [BusinessClaimController::class, 'create'])->name('guide.claim.create');
-    Route::post('/guia/{business:slug}/reivindicar', [BusinessClaimController::class, 'store'])->name('businesses.claims.store');
+    Route::post('/guia/{business:slug}/reivindicar', [BusinessClaimController::class, 'store'])
+        ->middleware('throttle:business-submissions')
+        ->name('businesses.claims.store');
 });
 Route::get('/guia/{business:slug}', [BusinessController::class, 'show'])->name('guide.show');
 

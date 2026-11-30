@@ -4,6 +4,7 @@ namespace App\Http\Controllers\Admin;
 
 use App\Enums\BusinessClaimStatus;
 use App\Enums\BusinessStatus;
+use App\Exceptions\BusinessAlreadyClaimedException;
 use App\Http\Controllers\Controller;
 use App\Models\BusinessClaim;
 use Illuminate\Http\RedirectResponse;
@@ -49,7 +50,7 @@ class BusinessClaimController extends Controller
                     ->firstOrFail();
 
                 if ($lockedBusiness->is_claimed) {
-                    throw new \RuntimeException('Business already claimed.');
+                    throw new BusinessAlreadyClaimedException;
                 }
 
                 $claim->update([
@@ -79,14 +80,10 @@ class BusinessClaimController extends Controller
                         'review_notes' => 'Outra reivindicação foi aprovada.',
                     ]);
             });
-        } catch (\RuntimeException $exception) {
-            if ($exception->getMessage() === 'Business already claimed.') {
-                return redirect()
-                    ->route('admin.claims.index')
-                    ->with('error', 'Esta empresa já foi reivindicada.');
-            }
-
-            throw $exception;
+        } catch (BusinessAlreadyClaimedException) {
+            return redirect()
+                ->route('admin.claims.index')
+                ->with('error', 'Esta empresa já foi reivindicada.');
         }
 
         return redirect()
@@ -106,12 +103,18 @@ class BusinessClaimController extends Controller
             'review_notes' => ['nullable', 'string', 'max:2000'],
         ]);
 
-        $claim->update([
-            'status' => BusinessClaimStatus::REJECTED,
-            'reviewed_by' => $request->user()->id,
-            'reviewed_at' => now(),
-            'review_notes' => $validated['review_notes'] ?? null,
-        ]);
+        DB::transaction(function () use ($request, $claim, $validated): void {
+            $claim->update([
+                'status' => BusinessClaimStatus::REJECTED,
+                'reviewed_by' => $request->user()->id,
+                'reviewed_at' => now(),
+                'review_notes' => $validated['review_notes'] ?? null,
+            ]);
+
+            if ($claim->is_new_business && $claim->business->status === BusinessStatus::DRAFT) {
+                $claim->business->update(['status' => BusinessStatus::REJECTED]);
+            }
+        });
 
         return redirect()
             ->route('admin.claims.index')

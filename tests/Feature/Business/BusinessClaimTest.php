@@ -282,3 +282,56 @@ it('rolls back approval when a subsequent write fails', function () {
         'user_id' => $user->id,
     ]);
 });
+
+it('marks the draft business as rejected when its registration is rejected', function () {
+    $admin = User::factory()->create();
+    $admin->forceFill(['role' => UserRole::SUPER_ADMIN])->save();
+
+    $business = Business::factory()->create(['status' => BusinessStatus::DRAFT]);
+    $claim = BusinessClaim::factory()->create([
+        'business_id' => $business->id,
+        'status' => BusinessClaimStatus::PENDING,
+        'is_new_business' => true,
+    ]);
+
+    $this->actingAs($admin)->patch(route('admin.claims.reject', $claim))->assertRedirect();
+
+    expect($business->fresh()->status)->toBe(BusinessStatus::REJECTED);
+    expect($claim->fresh()->status)->toBe(BusinessClaimStatus::REJECTED);
+});
+
+it('keeps an existing business published when a claim on it is rejected', function () {
+    $admin = User::factory()->create();
+    $admin->forceFill(['role' => UserRole::SUPER_ADMIN])->save();
+
+    $business = Business::factory()->create(['status' => BusinessStatus::PUBLISHED]);
+    $claim = BusinessClaim::factory()->create([
+        'business_id' => $business->id,
+        'status' => BusinessClaimStatus::PENDING,
+        'is_new_business' => false,
+    ]);
+
+    $this->actingAs($admin)->patch(route('admin.claims.reject', $claim))->assertRedirect();
+
+    expect($business->fresh()->status)->toBe(BusinessStatus::PUBLISHED);
+});
+
+it('rate limits business submissions per user', function () {
+    $user = User::factory()->create();
+    $payload = [
+        'responsible_name' => 'João',
+        'responsible_email' => 'joao@empresa.com',
+        'responsible_phone' => '11999990000',
+        'proof' => 'CNPJ 00.000.000/0001-00',
+    ];
+
+    foreach (range(1, 5) as $i) {
+        $this->actingAs($user)
+            ->post(route('businesses.register.store'), [...$payload, 'name' => "Empresa {$i}"])
+            ->assertRedirect();
+    }
+
+    $this->actingAs($user)
+        ->post(route('businesses.register.store'), [...$payload, 'name' => 'Empresa 6'])
+        ->assertTooManyRequests();
+});

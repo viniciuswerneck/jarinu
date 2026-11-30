@@ -19,7 +19,7 @@ it('reports imported updated and ignored counts', function () {
     ]], 200)]);
 
     $this->artisan('osm:import-businesses')
-        ->expectsOutputToContain('1 importados, 0 atualizados, 1 ignorados')
+        ->expectsOutputToContain('1 importados, 0 atualizados, 1 ignorados, 0 preservados')
         ->assertExitCode(0);
 });
 

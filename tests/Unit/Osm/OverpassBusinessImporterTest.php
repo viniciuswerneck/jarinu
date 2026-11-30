@@ -110,3 +110,26 @@ it('updates existing imported business on reimport', function () {
     expect($result['updated'])->toBe(1);
     expect($result['imported'])->toBe(0);
 });
+
+it('does not overwrite claimed businesses on reimport', function () {
+    Business::factory()->create([
+        'osm_type' => 'node',
+        'osm_id' => 88,
+        'name' => 'Nome do Dono',
+        'phone' => '9999',
+        'is_claimed' => true,
+    ]);
+
+    $result = app(OverpassBusinessImporter::class)->importElements([[
+        'type' => 'node',
+        'id' => 88,
+        'tags' => ['name' => 'Nome do OSM', 'phone' => '1111'],
+    ]]);
+
+    $business = Business::query()->where('osm_id', 88)->firstOrFail();
+
+    expect($business->name)->toBe('Nome do Dono');
+    expect($business->phone)->toBe('9999');
+    expect($result['skipped'])->toBe(1);
+    expect($result['updated'])->toBe(0);
+});

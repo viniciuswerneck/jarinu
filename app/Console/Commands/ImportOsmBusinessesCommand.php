@@ -59,10 +59,11 @@ class ImportOsmBusinessesCommand extends Command
         $result = $importer->importElements($elements);
 
         $this->info(sprintf(
-            'Importação OSM concluída: %d importados, %d atualizados, %d ignorados.',
+            'Importação OSM concluída: %d importados, %d atualizados, %d ignorados, %d preservados (reivindicados).',
             $result['imported'],
             $result['updated'],
             $result['ignored'],
+            $result['skipped'],
         ));
 
         return self::SUCCESS;
