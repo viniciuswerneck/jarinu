@@ -31,7 +31,11 @@
         <a href="/" aria-label="Tem em Jarinu, página inicial" style="padding:0">
             <svg width="64" height="64" viewBox="0 0 48 48" aria-hidden="true"><defs><clipPath id="r"><rect width="48" height="48" rx="12"/></clipPath></defs><g clip-path="url(#r)"><rect width="48" height="48" fill="#1f7a4d"/><circle cx="31" cy="19" r="7" fill="#f2b33d"/><path d="M0 34c7-7 13-9 19-6s10 3 15-2 10-5 14-2v24H0Z" fill="#4fb076"/><path d="M0 39c8-4 15-5 22-2s13 2 19-2c3-2 5-2 7-1v14H0Z" fill="#154f34"/></g></svg>
         </a>
-        <p class="code">Erro @yield('code')</p>
+        @hasSection('code')
+            <p class="code">Erro @yield('code')</p>
+        @else
+            <p class="code">@yield('eyebrow')</p>
+        @endif
         <h1>@yield('title')</h1>
         <p>@yield('message')</p>
         <div class="actions">

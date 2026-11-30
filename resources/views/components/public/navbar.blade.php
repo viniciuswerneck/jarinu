@@ -63,6 +63,7 @@
             <a href="{{ route('tourism.index') }}" class="block rounded-md px-3 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50">Turismo</a>
             <a href="{{ route('pages.show', 'servicos') }}" class="block rounded-md px-3 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50">Serviços da Prefeitura</a>
             <a href="{{ route('contact.create') }}" class="block rounded-md px-3 py-2 text-base font-semibold text-slate-700 hover:bg-slate-50">Contato</a>
+            <x-public.install-app variant="menu" />
         </div>
         <div class="border-t border-slate-200 px-4 py-4 sm:px-6">
             @auth

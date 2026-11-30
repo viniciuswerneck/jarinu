@@ -23,7 +23,7 @@ Criar um portal confiável, profissional e fácil de usar, com cara de produto g
 
 - Domínio próprio e e-mail com SPF/DKIM/DMARC (hoje o envio sai de `send@werneck.dev.br`, sem DKIM).
 - Revisão jurídica dos Termos de uso e da Política de privacidade.
-- Configuração do servidor: `.env` de produção (`APP_ENV=production`, `APP_DEBUG=false`, `APP_URL`), cron do `schedule:run`, `storage:link`, `migrate --seed` e `guide:reclassify-outros`.
+- Publicar na Hostinger seguindo "Publicação na Hostinger" abaixo (`deploy/hostinger.sh`).
 
 ## Stack
 
@@ -211,6 +211,40 @@ cd /home/USUARIO/caminho-do-projeto && php artisan schedule:run >> /dev/null 2>&
 ```
 
 Os e-mails saem com até ~1 minuto de atraso. Envios que falham três vezes vão para `failed_jobs` (`php artisan queue:retry all` reenvia).
+
+## Publicação na Hostinger (hospedagem compartilhada)
+
+Na Hostinger o domínio aponta para `~/domains/SEU_DOMINIO/public_html`. Só a pasta `public/` do Laravel pode ficar acessível pela web, então o projeto fica **ao lado** e `public_html` vira um link para `public/`:
+
+```
+~/domains/SEU_DOMINIO/
+├── tem-em-jarinu/        ← o projeto (git clone ou upload)
+│   └── public/
+└── public_html  →  tem-em-jarinu/public   (link criado pelo script)
+```
+
+**No seu computador** (a Hostinger compartilhada não tem Node):
+
+```bash
+npm run build          # gera public/build — envie essa pasta junto com o projeto
+```
+
+**No servidor, pelo SSH** (hPanel → Avançado → Acesso SSH):
+
+```bash
+cd ~/domains/SEU_DOMINIO
+git clone https://github.com/viniciuswerneck/jarinu.git tem-em-jarinu   # ou envie os arquivos
+cd tem-em-jarinu
+cp .env.example .env    # preencha: APP_ENV=production, APP_DEBUG=false, APP_URL=https://SEU_DOMINIO, DB_*, MAIL_*, ADMIN_*
+php artisan key:generate
+DOMAIN=SEU_DOMINIO bash deploy/hostinger.sh
+```
+
+O script confere o `.env`, instala as dependências, roda as migrations, cria o link das fotos, gera os caches e transforma `public_html` no link para `public/` (o conteúdo antigo é guardado como `public_html.antes-DATA`). Na primeira vez, siga também os passos que ele mostra no final: seed, importação do Overture, cron do `schedule:run` e SSL.
+
+Para **atualizar** depois: `git pull`, envie o `public/build` novo e rode o script de novo.
+
+**Sem SSH?** Envie o projeto inteiro para dentro de `public_html`: o `.htaccess` da raiz manda tudo para `public/` e bloqueia arquivos internos como o `.env`. Funciona, mas o link é mais seguro.
 
 ## Fluxo de empresas no guia
 

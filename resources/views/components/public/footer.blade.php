@@ -57,6 +57,7 @@
                                 <li><a href="{{ $institutionalPage->url() }}" class="transition hover:text-white">{{ $institutionalPage->title }}</a></li>
                             @endforeach
                             <li><a href="{{ route('contact.create') }}" class="transition hover:text-white">Fale com a gente</a></li>
+                            <li><x-public.install-app /></li>
                         </ul>
                     </div>
                 </div>
