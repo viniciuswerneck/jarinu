@@ -1,14 +1,41 @@
 # Portal de Jarinu
 
-Fundação do portal da cidade de Jarinu, construída com Laravel. Esta etapa entrega a base técnica e visual do projeto: autenticação, papéis de acesso, layout público profissional e shell administrativo.
+Portal digital da cidade de **Jarinu/SP**, pensado para ser útil no dia a dia do morador: guia de comércios e serviços, agenda, classificados, história da cidade e informações locais — com gestão de conteúdo pelo painel administrativo.
+
+> **Status:** Fundação concluída (Plano 1). Os próximos módulos serão implementados de forma incremental.
+
+## Visão
+
+Criar um portal confiável, profissional e fácil de usar, com cara de produto grande, onde moradores e empresas encontrem e publiquem informações relevantes da cidade.
+
+## O que já está pronto (Fundação)
+
+- **Autenticação** com Laravel Breeze (login, registro, recuperação de senha, verificação).
+- **Papéis de acesso** com `UserRole` e conta **super administrador** (controle total).
+- **Proteção administrativa**: rota `/admin` protegida por `auth` + middleware `admin`.
+- **Layout público** profissional e responsivo, com identidade visual do portal.
+- **Painel administrativo** com shell inicial/dashboard para evolução dos módulos.
+- **Qualidade**: suíte de testes com Pest, Pint e build de produção com Vite.
+
+## Próximos módulos
+
+- **Guia de comércios e serviços** com base inicial importada de mapas (ex.: OpenStreetMap).
+- **Perfis de empresas** com reivindicação, aprovação e publicações.
+- **Classificados** no estilo jornal (pessoa física publica e informa contato).
+- **Agenda/Eventos** da cidade.
+- **História de Jarinu** e páginas institucionais.
+- **CMS no painel**: conteúdos e textos gerenciáveis pelo administrador, no estilo WordPress.
 
 ## Stack
 
-- **PHP 8.2+**
-- **Laravel 11**
-- **MySQL**
-- **Node.js + npm**
-- **Vite + Tailwind CSS + Alpine.js**
+| Camada | Tecnologia |
+|---|---|
+| Backend | PHP 8.2+, Laravel 11 |
+| Banco de dados | MySQL |
+| Frontend | Blade, Tailwind CSS, Alpine.js |
+| Build | Vite, npm |
+| Testes | Pest / PHPUnit |
+| Qualidade | Laravel Pint |
 
 ## Requisitos
 
@@ -17,68 +44,60 @@ Fundação do portal da cidade de Jarinu, construída com Laravel. Esta etapa en
 - Node.js e npm
 - MySQL
 
-## Instalação
+## Como rodar localmente
 
-1. Instale as dependências PHP:
-
-   ```bash
-   composer install
-   ```
-
-2. Copie o arquivo de ambiente:
-
-   ```bash
-   cp .env.example .env
-   ```
-
-3. Configure o banco de dados no `.env`. O projeto usa MySQL por padrão:
-
-   ```env
-   DB_CONNECTION=mysql
-   DB_HOST=127.0.0.1
-   DB_PORT=3306
-   DB_DATABASE=portal_jarinu
-   DB_USERNAME=root
-   DB_PASSWORD=
-   ```
-
-4. Gere a chave da aplicação:
-
-   ```bash
-   php artisan key:generate
-   ```
-
-5. Execute as migrations e seeders:
-
-   ```bash
-   php artisan migrate --seed
-   ```
-
-6. Instale as dependências front-end:
-
-   ```bash
-   npm install
-   ```
-
-7. Inicie o ambiente de desenvolvimento:
-
-   ```bash
-   npm run dev
-   ```
-
-   Em outro terminal, suba a aplicação Laravel:
-
-   ```bash
-   php artisan serve
-   ```
-
-Para gerar os assets de produção:
+### 1. Clonar e instalar dependências
 
 ```bash
-npm run build
+git clone https://github.com/viniciuswerneck/jarinu.git
+cd jarinu
+composer install
+npm install
 ```
 
-## Credenciais do super administrador
+### 2. Configurar ambiente
+
+```bash
+cp .env.example .env
+php artisan key:generate
+```
+
+Edite o `.env` com as credenciais do seu MySQL:
+
+```env
+DB_CONNECTION=mysql
+DB_HOST=127.0.0.1
+DB_PORT=3306
+DB_DATABASE=portal_jarinu
+DB_USERNAME=root
+DB_PASSWORD=
+```
+
+### 3. Criar banco, migrar e semear
+
+Crie o banco `portal_jarinu` no MySQL e depois execute:
+
+```bash
+php artisan migrate --seed
+```
+
+### 4. Iniciar a aplicação
+
+Em um terminal:
+
+```bash
+npm run dev
+```
+
+Em outro terminal:
+
+```bash
+php artisan serve
+```
+
+Acesse: [http://localhost:8000](http://localhost:8000)
+
+## Super administrador
 
 O seeder cria/atualiza a conta de super administrador com base nas variáveis do `.env`:
 
@@ -88,34 +107,71 @@ ADMIN_EMAIL=admin@portaljarinu.com.br
 ADMIN_PASSWORD=
 ```
 
-**Defina `ADMIN_PASSWORD` com uma senha forte e única antes de executar `php artisan migrate --seed`.** O seeder falha intencionalmente se `ADMIN_PASSWORD` estiver ausente ou vazio, para evitar a criação de uma conta administrativa com credencial padrão conhecida. Nunca use senhas padrão ou previsíveis, especialmente em ambientes compartilhados, de homologação ou públicos. A conta recebe o papel `super_admin`.
+> **Importante:** defina `ADMIN_PASSWORD` com uma senha forte e única **antes** de executar `php artisan migrate --seed`.  
+> O seeder falha intencionalmente se `ADMIN_PASSWORD` estiver ausente ou vazio, evitando criação de conta administrativa com credencial padrão conhecida.
 
-## Testes e qualidade
+A conta recebe o papel `super_admin` e tem controle total do portal.
 
-Execute a suíte de testes:
+## Comandos úteis
 
 ```bash
+# Testes
 php artisan test
-```
 
-Execute a verificação de estilo PHP com Pint:
-
-```bash
+# Estilo PHP (Pint)
 ./vendor/bin/pint --test
-```
 
-Build de produção:
-
-```bash
+# Build de produção
 npm run build
+
+# Limpar caches
+php artisan optimize:clear
 ```
 
 ## Estrutura inicial
 
-- `/` — home pública com layout profissional e seções de próximos módulos.
-- `/login` e `/register` — autenticação Laravel Breeze alinhada ao layout público.
-- `/admin` — shell administrativo protegido por `auth` + middleware `admin`; apenas papéis administrativos acessam.
+```text
+app/
+  Enums/                # Papéis e enums do domínio
+  Http/
+    Controllers/Admin/  # Controllers do painel admin
+    Middleware/         # Middleware de autorização/admin
+  Models/               # Models Eloquent
+resources/
+  views/
+    admin/              # Dashboard e shell admin
+    auth/               # Telas Breeze alinhadas ao portal
+    components/         # Componentes públicos/admin
+    layouts/            # Layouts público e admin
+    home.blade.php      # Home pública
+routes/
+  web.php               # Rotas públicas/admin
+  auth.php              # Rotas de autenticação
+tests/
+  Feature/              # Testes de comportamento
+```
 
-## Planos futuros e dados geográficos
+## Rotas principais
 
-Os próximos planos incluem guia de empresas, classificados, agenda e história. Para funcionalidades que utilizarem dados do OpenStreetMap, manter atribuição adequada e observar a licença **ODbL** (Open Database License) do OpenStreetMap.
+| Rota | Descrição | Acesso |
+|---|---|---|
+| `/` | Home pública | Público |
+| `/login` | Login | Público |
+| `/register` | Cadastro | Público |
+| `/dashboard` | Dashboard do usuário autenticado | Autenticado/verificado |
+| `/admin` | Painel administrativo | `auth` + `admin` |
+
+## Observações de produto
+
+- O portal terá aparência profissional e confiável, como produto mantido por uma empresa grande.
+- Conteúdos gerenciáveis serão administrados pelo painel (modelo CMS).
+- O contato entre usuários/empresas será externo (WhatsApp/telefone/link), sem chat interno na primeira fase.
+- Não haverá funcionalidades de rede social (curtir/comentar/compartilhar/seguir) na primeira fase.
+
+## OpenStreetMap / ODbL
+
+Futuras funcionalidades de guia podem usar dados do OpenStreetMap. Quando isso for implementado, o projeto deverá manter a atribuição adequada e respeitar a licença **Open Database License (ODbL)** do OpenStreetMap.
+
+## Licença
+
+Este projeto está em desenvolvimento. Defina a licença conforme a estratégia do produto antes da distribuição pública.
