@@ -125,6 +125,7 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::patch('corrections/{correction}/resolve', [AdminBusinessCorrectionController::class, 'resolve'])->name('corrections.resolve');
     Route::get('contatos', [AdminContactMessageController::class, 'index'])->name('contacts.index');
     Route::patch('contatos/{message}/respondida', [AdminContactMessageController::class, 'answer'])->name('contacts.answer');
+    Route::delete('contatos/{message}', [AdminContactMessageController::class, 'destroy'])->name('contacts.destroy');
     Route::get('claims', [AdminBusinessClaimController::class, 'index'])->name('claims.index');
     Route::patch('claims/{claim}/approve', [AdminBusinessClaimController::class, 'approve'])->name('claims.approve');
     Route::patch('claims/{claim}/reject', [AdminBusinessClaimController::class, 'reject'])->name('claims.reject');

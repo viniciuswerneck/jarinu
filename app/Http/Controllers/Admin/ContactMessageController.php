@@ -47,4 +47,11 @@ class ContactMessageController extends Controller
 
         return back()->with('status', "Mensagem de {$message->name} marcada como respondida.");
     }
+
+    public function destroy(ContactMessage $message): RedirectResponse
+    {
+        $message->delete();
+
+        return back()->with('status', "Mensagem de {$message->name} apagada.");
+    }
 }

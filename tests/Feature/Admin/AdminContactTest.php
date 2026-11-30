@@ -65,3 +65,30 @@ it('shows new messages on the dashboard and in the menu', function () {
 it('links the contact page from the footer', function () {
     $this->get(route('home'))->assertSee(route('contact.create'), false);
 });
+
+it('deletes a contact message', function () {
+    $message = ContactMessage::factory()->create(['name' => 'Spam Bot']);
+
+    $this->actingAs(contactModerator())
+        ->delete(route('admin.contacts.destroy', $message))
+        ->assertRedirect()
+        ->assertSessionHas('status', 'Mensagem de Spam Bot apagada.');
+
+    expect(ContactMessage::query()->count())->toBe(0);
+});
+
+it('shows a delete button on each message', function () {
+    $message = ContactMessage::factory()->create();
+
+    $this->actingAs(contactModerator())->get('/admin/contatos')
+        ->assertSee(route('admin.contacts.destroy', $message), false)
+        ->assertSee('Apagar');
+});
+
+it('forbids non admins from deleting', function () {
+    $message = ContactMessage::factory()->create();
+
+    $this->actingAs(User::factory()->create())->delete("/admin/contatos/{$message->id}")->assertForbidden();
+
+    expect(ContactMessage::query()->count())->toBe(1);
+});

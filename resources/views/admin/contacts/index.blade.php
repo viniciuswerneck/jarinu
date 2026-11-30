@@ -51,6 +51,11 @@
                                     <button type="submit" class="rounded-md bg-green-600 px-3 py-1.5 text-xs font-semibold text-white hover:bg-green-700">Marcar como respondida</button>
                                 </form>
                             @endif
+                            <form method="POST" action="{{ route('admin.contacts.destroy', $message) }}" onsubmit="return confirm('Apagar esta mensagem? Não dá para desfazer.')">
+                                @csrf
+                                @method('DELETE')
+                                <button type="submit" class="rounded-md bg-white px-3 py-1.5 text-xs font-semibold text-red-600 ring-1 ring-inset ring-red-200 hover:bg-red-50">Apagar</button>
+                            </form>
                         </div>
                     </li>
                 @empty
