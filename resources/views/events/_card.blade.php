@@ -22,7 +22,7 @@
             <p class="mt-2 text-sm font-semibold text-slate-800">{{ $event->price_info }}</p>
         @endif
     </div>
-    @if ($event->imageUrl())
+    @if ($event->imageUrl() && ! ($compact ?? false))
         <a href="{{ route('events.show', $event) }}" class="hidden w-40 shrink-0 bg-slate-100 sm:block">
             <img src="{{ $event->imageUrl() }}" alt="" loading="lazy" class="h-full w-full object-cover">
         </a>

@@ -2,29 +2,27 @@
 
 Portal digital da cidade de **Jarinu/SP**, pensado para ser útil no dia a dia do morador: guia de comércios e serviços, agenda, classificados, história da cidade e informações locais — com gestão de conteúdo pelo painel administrativo.
 
-> **Status:** Fundação concluída (Plano 1). Os próximos módulos serão implementados de forma incremental.
+> **Status:** todos os módulos da primeira versão implementados (guia, empresas, classificados, agenda, história/páginas e home dinâmica). Pendente para o lançamento: verificação de e-mail, revisão dos textos legais e conteúdo oficial da história.
 
 ## Visão
 
 Criar um portal confiável, profissional e fácil de usar, com cara de produto grande, onde moradores e empresas encontrem e publiquem informações relevantes da cidade.
 
-## O que já está pronto (Fundação)
+## O que já está pronto
 
-- **Autenticação** com Laravel Breeze (login, registro, recuperação de senha, verificação).
-- **Papéis de acesso** com `UserRole` e conta **super administrador** (controle total).
-- **Proteção administrativa**: rota `/admin` protegida por `auth` + middleware `admin`.
-- **Layout público** profissional e responsivo, com identidade visual do portal.
-- **Painel administrativo** com shell inicial/dashboard para evolução dos módulos.
+- **Contas e papéis**: autenticação com Laravel Breeze, conta **super administrador** e painel `/admin` protegido.
+- **Guia de comércios e serviços** com importação do OpenStreetMap, busca e categorias.
+- **Perfis de empresas** com reivindicação, aprovação pelo admin, edição pelo responsável e postagens.
+- **Classificados** com fotos, moderação antes da publicação, expiração e renovação.
+- **Agenda** de eventos cadastrada pelo admin, com exportação para calendário.
+- **História e páginas institucionais** editáveis no painel (Markdown seguro).
+- **Home dinâmica** com atalhos do guia, próximos eventos, classificados recentes, novidades do comércio e história.
 - **Qualidade**: suíte de testes com Pest, Pint e build de produção com Vite.
 
-## Próximos módulos
+## Pendências antes do lançamento
 
-- **Guia de comércios e serviços** com base inicial importada de mapas (ex.: OpenStreetMap).
-- **Perfis de empresas** com reivindicação, aprovação e publicações.
-- **Classificados** no estilo jornal (pessoa física publica e informa contato).
-- **Agenda/Eventos** da cidade.
-- **História de Jarinu** e páginas institucionais.
-- **CMS no painel**: conteúdos e textos gerenciáveis pelo administrador, no estilo WordPress.
+- Verificação de e-mail e envio de e-mails (configuração do mailer).
+- Revisar "Termos de uso" e "Política de privacidade" e substituir os textos de exemplo da História pelo conteúdo oficial.
 
 ## Stack
 
