@@ -52,7 +52,7 @@ Em **1807**, foi constituído um patrimônio de terras em nome de **Nossa Senhor
 - **5 de fevereiro de 1842** — o povoado se torna freguesia, instalada no ano seguinte.
 - Durante esse período, Jarinu pertenceu a Atibaia, com uma breve passagem pelo município de Jundiaí entre **1844 e 1846**.
 
-O lugar era chamado de **Campo Largo do Atibaia**, ou simplesmente Campo Largo. O nome **Jarinu** foi adotado depois e seria a forma em tupi de "campo largo" — uma tradução que, segundo a própria Prefeitura, hoje é questionada.
+O lugar era chamado de **Campo Largo do Atibaia**, ou simplesmente Campo Largo. O nome **Jarinu** foi adotado depois e seria a forma em tupi de "campo largo" — uma tradução que hoje é questionada.
 
 ## A primeira tentativa de autonomia
 
