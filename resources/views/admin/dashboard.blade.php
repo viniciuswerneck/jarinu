@@ -18,7 +18,7 @@
         <section aria-labelledby="resumo-title">
             <div class="flex items-center justify-between">
                 <h2 id="resumo-title" class="text-base font-semibold text-slate-900">Resumo do portal</h2>
-                <p class="text-sm text-slate-500">Contagens iniciais</p>
+                <p class="text-sm text-slate-500">Dados em tempo real</p>
             </div>
             <dl class="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
                 @foreach ($stats as $stat)
@@ -40,8 +40,8 @@
             </div>
             <div class="divide-y divide-slate-100">
                 @foreach ([
-                    ['name' => 'Guia', 'description' => 'Comércios, serviços, categorias e informações do guia da cidade.', 'status' => 'Em breve'],
-                    ['name' => 'Empresas', 'description' => 'Perfis empresariais, reivindicações e responsáveis.', 'status' => 'Em breve'],
+                    ['name' => 'Guia', 'description' => 'Comércios, serviços, categorias e informações do guia da cidade.', 'status' => 'Disponível'],
+                    ['name' => 'Empresas', 'description' => 'Perfis empresariais, reivindicações e responsáveis.', 'status' => 'Disponível'],
                     ['name' => 'Classificados', 'description' => 'Anúncios da comunidade, moderação e denúncias.', 'status' => 'Em breve'],
                     ['name' => 'Agenda', 'description' => 'Eventos, programação e calendário da cidade.', 'status' => 'Em breve'],
                     ['name' => 'História', 'description' => 'Conteúdo institucional e marcos históricos de Jarinu.', 'status' => 'Em breve'],

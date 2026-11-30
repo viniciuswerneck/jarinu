@@ -1,6 +1,7 @@
 <?php
 
 use App\Http\Controllers\Admin\BusinessClaimController as AdminBusinessClaimController;
+use App\Http\Controllers\Admin\BusinessController as AdminBusinessController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\BusinessClaimController;
@@ -55,6 +56,7 @@ Route::get('/admin', DashboardController::class)
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('categories', CategoryController::class)->except('show');
+    Route::resource('businesses', AdminBusinessController::class)->only(['index', 'edit', 'update']);
     Route::get('claims', [AdminBusinessClaimController::class, 'index'])->name('claims.index');
     Route::patch('claims/{claim}/approve', [AdminBusinessClaimController::class, 'approve'])->name('claims.approve');
     Route::patch('claims/{claim}/reject', [AdminBusinessClaimController::class, 'reject'])->name('claims.reject');

@@ -53,7 +53,9 @@
 
         <div class="mt-12 border-t border-slate-200 pt-8 flex flex-col gap-4 sm:flex-row sm:items-center sm:justify-between">
             <p class="text-sm text-slate-500">&copy; {{ date('Y') }} Portal de Jarinu. Todos os direitos reservados.</p>
-            <p class="text-sm text-slate-500">Feito para a comunidade de Jarinu.</p>
+            <p class="text-sm text-slate-500">
+                Dados do guia em parte &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="font-medium text-slate-600 underline hover:text-slate-900">colaboradores do OpenStreetMap</a> (ODbL).
+            </p>
         </div>
     </div>
 </footer>

@@ -134,7 +134,7 @@ php artisan osm:import-businesses --lat=-23.1013 --lon=-46.7286 --radius=5000
 
 ## Importação OSM do guia
 
-O guia pode ser populado com dados iniciais do OpenStreetMap via Overpass API. O comando é idempotente: reimportações atualizam registros existentes pela chave `osm_type + osm_id`, sem duplicar.
+O guia pode ser populado com dados iniciais do OpenStreetMap via Overpass API. O comando é idempotente: reimportações atualizam registros existentes pela chave `osm_type + osm_id`, sem duplicar. Empresas já **reivindicadas** são preservadas: a importação não sobrescreve dados editados pelo responsável.
 
 Configurações padrão em `config/osm.php` (ou variáveis de ambiente):
 
@@ -145,6 +145,14 @@ OSM_JARINU_LAT=-23.1013
 OSM_JARINU_LON=-46.7286
 OSM_JARINU_RADIUS=5000
 ```
+
+## Fluxo de empresas no guia
+
+1. **Importadas do OSM** entram publicadas como "não reivindicado".
+2. Um usuário logado pode **reivindicar** um perfil (`/guia/{slug}/reivindicar`) ou **cadastrar empresa nova** (`/guia/cadastrar-empresa`), enviando comprovação. Cadastros novos ficam como rascunho até a análise. Há limite de 5 envios por hora por usuário.
+3. O admin aprova ou recusa em **Administração → Reivindicações**. Ao aprovar, o usuário vira responsável e o cadastro novo é publicado; ao recusar um cadastro novo, a empresa fica com status "recusada".
+4. O responsável aprovado edita o perfil e publica postagens em **Minhas empresas** (`/dashboard/businesses`).
+5. O admin pode editar, publicar ou despublicar qualquer empresa em **Administração → Empresas** (`/admin/businesses`).
 
 ## Estrutura inicial
 
@@ -188,7 +196,7 @@ tests/
 
 ## OpenStreetMap / ODbL
 
-Futuras funcionalidades de guia podem usar dados do OpenStreetMap. Quando isso for implementado, o projeto deverá manter a atribuição adequada e respeitar a licença **Open Database License (ODbL)** do OpenStreetMap.
+Parte dos dados do guia vem do OpenStreetMap, licenciado sob a **Open Database License (ODbL)**. O rodapé público exibe a atribuição "© colaboradores do OpenStreetMap" com link para <https://www.openstreetmap.org/copyright>, e ela deve ser mantida em qualquer página que mostre esses dados (incluindo mapas, quando forem adicionados).
 
 ## Licença
 
