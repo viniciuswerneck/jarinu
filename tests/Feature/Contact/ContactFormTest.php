@@ -112,3 +112,13 @@ it('shows Contato in the main menu on desktop and mobile', function () {
     expect(substr_count($html, 'href="'.route('contact.create').'"'))->toBeGreaterThanOrEqual(3); // desktop, mobile e rodapé
     expect($html)->toContain('>Contato</a>');
 });
+
+it('offers the subjects as clickable choices instead of a dropdown', function () {
+    $html = $this->get(route('contact.create'))->assertOk()->getContent();
+
+    expect($html)->not->toContain('<select id="subject"');
+    foreach (ContactSubject::cases() as $subject) {
+        expect($html)->toContain('type="radio" name="subject" value="'.$subject->value.'"');
+    }
+    expect($html)->toContain('value="duvida" checked');
+});

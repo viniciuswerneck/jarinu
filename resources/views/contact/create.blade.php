@@ -32,15 +32,18 @@
                         </div>
                     </div>
 
-                    <div>
-                        <label for="subject" class="block text-sm font-semibold text-brand-950">Assunto</label>
-                        <select id="subject" name="subject" required class="mt-2 block w-full rounded-xl border-slate-200 text-sm shadow-sm focus:border-brand-500 focus:ring-brand-500">
+                    <fieldset>
+                        <legend class="block text-sm font-semibold text-brand-950">Assunto</legend>
+                        <div class="mt-2 flex flex-wrap gap-2">
                             @foreach ($subjects as $subject)
-                                <option value="{{ $subject->value }}" @selected(old('subject', 'duvida') === $subject->value)>{{ $subject->label() }}</option>
+                                <label class="cursor-pointer">
+                                    <input type="radio" name="subject" value="{{ $subject->value }}" @checked(old('subject', 'duvida') === $subject->value) required class="peer sr-only">
+                                    <span class="inline-flex items-center rounded-full bg-white px-4 py-2 text-sm font-medium text-slate-700 ring-1 ring-inset ring-slate-200 transition-colors hover:bg-slate-50 peer-checked:bg-brand-700 peer-checked:text-white peer-checked:ring-brand-700 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 peer-focus-visible:ring-offset-2">{{ $subject->label() }}</span>
+                                </label>
                             @endforeach
-                        </select>
+                        </div>
                         <x-input-error :messages="$errors->get('subject')" class="mt-2" />
-                    </div>
+                    </fieldset>
 
                     <div>
                         <label for="message" class="block text-sm font-semibold text-brand-950">Mensagem</label>
