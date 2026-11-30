@@ -2,6 +2,7 @@
 
 use App\Http\Controllers\Admin\BusinessClaimController as AdminBusinessClaimController;
 use App\Http\Controllers\Admin\BusinessController as AdminBusinessController;
+use App\Http\Controllers\Admin\BusinessReviewController as AdminBusinessReviewController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ClassifiedController as AdminClassifiedController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -106,6 +107,9 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::patch('classifieds/{classified:slug}/approve', [AdminClassifiedController::class, 'approve'])->name('classifieds.approve');
     Route::patch('classifieds/{classified:slug}/reject', [AdminClassifiedController::class, 'reject'])->name('classifieds.reject');
     Route::delete('classifieds/{classified:slug}', [AdminClassifiedController::class, 'destroy'])->name('classifieds.destroy');
+    Route::get('reviews', [AdminBusinessReviewController::class, 'index'])->name('reviews.index');
+    Route::patch('reviews/{review}/approve', [AdminBusinessReviewController::class, 'approve'])->name('reviews.approve');
+    Route::patch('reviews/{review}/reject', [AdminBusinessReviewController::class, 'reject'])->name('reviews.reject');
     Route::get('claims', [AdminBusinessClaimController::class, 'index'])->name('claims.index');
     Route::patch('claims/{claim}/approve', [AdminBusinessClaimController::class, 'approve'])->name('claims.approve');
     Route::patch('claims/{claim}/reject', [AdminBusinessClaimController::class, 'reject'])->name('claims.reject');
