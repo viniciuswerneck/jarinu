@@ -203,7 +203,13 @@ Sem um worker processando a fila, os e-mails ficam parados na tabela `jobs` (o s
 php artisan queue:work --tries=3
 ```
 
-Em produção, mantenha um worker rodando (Supervisor) ou, em hospedagem compartilhada, um cron a cada minuto com `php artisan queue:work --stop-when-empty --tries=3`. Envios que falham três vezes vão para `failed_jobs` (`php artisan queue:retry all` reenvia).
+Em produção (Hostinger compartilhada) não há worker rodando o tempo todo. O agendador do Laravel (`routes/console.php`) roda `queue:work --stop-when-empty` a cada minuto; basta **um** cron no hPanel (Avançado → Cron Jobs), a cada minuto:
+
+```bash
+cd /home/USUARIO/caminho-do-projeto && php artisan schedule:run >> /dev/null 2>&1
+```
+
+Os e-mails saem com até ~1 minuto de atraso. Envios que falham três vezes vão para `failed_jobs` (`php artisan queue:retry all` reenvia).
 
 ## Fluxo de empresas no guia
 
