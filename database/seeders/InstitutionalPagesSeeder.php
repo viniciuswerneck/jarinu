@@ -156,25 +156,83 @@ MD;
     private function privacy(): string
     {
         return <<<'MD'
-> **Modelo para revisão.** Este texto é um ponto de partida e deve ser revisado (inclusive juridicamente) antes do lançamento.
+Esta política explica quais dados o **Tem em Jarinu** trata, por que, por quanto tempo e como você exerce seus direitos, conforme a Lei Geral de Proteção de Dados (**LGPD**, Lei 13.709/2018). Última atualização: novembro de 2026.
 
-## Dados que coletamos
+## Quem cuida dos seus dados
 
-- Nome, e-mail e senha (armazenada de forma criptografada) para criar a conta.
-- Telefone e WhatsApp que você decide exibir em anúncios ou no perfil da empresa.
-- Informações de comprovação enviadas em reivindicações de empresa, vistas apenas pela administração.
+O Tem em Jarinu é uma iniciativa independente, sem vínculo com a Prefeitura de Jarinu. Para qualquer assunto sobre dados pessoais, [fale com a equipe do Tem em Jarinu](/contato) escolhendo o assunto "Outro".
 
-## Como usamos
+## Dados que tratamos
 
-Os dados servem para operar o portal, moderar conteúdo e permitir que interessados entrem em contato com você. Não vendemos dados pessoais.
+**Quando você cria uma conta**
+- Nome, e-mail e senha (guardada de forma criptografada; ninguém da equipe consegue vê-la).
+- A confirmação do seu e-mail e a data de cadastro.
+
+**Quando você publica**
+- **Classificados:** título, descrição, preço, fotos, bairro e os contatos (telefone/WhatsApp) que você decide exibir. Esses dados ficam públicos enquanto o anúncio estiver no ar.
+- **Avaliações de comércios:** a nota, o comentário e o seu **primeiro nome**, que aparecem publicamente no perfil do comércio depois da moderação.
+- **Perfil de empresa e reivindicações:** os dados do negócio que você edita (públicos) e as informações de comprovação enviadas na reivindicação (vistas só pela administração).
+
+**Quando você fala com a gente**
+- **Formulário de contato:** nome, e-mail, assunto e mensagem.
+- **"Estes dados estão corretos?":** a mensagem e, se você quiser, nome e contato.
+- Nesses dois formulários registramos também o **endereço IP** de envio, para evitar spam e abuso.
+
+**Dados técnicos**
+- Cookies essenciais de sessão e de segurança, necessários para o login e os formulários funcionarem.
+- Registros técnicos de acesso e de erros mantidos pelo servidor.
+
+## Dados de comércios vindos de fontes públicas
+
+Parte dos perfis do guia foi criada automaticamente a partir de **dados públicos**: a base aberta do **Overture Maps** (que reúne informações públicas de estabelecimentos) e a página de Turismo da Prefeitura de Jarinu. São dados como nome, endereço, telefone, site e redes sociais do estabelecimento, que podem incluir o nome de profissionais autônomos.
+
+Usamos esses dados com base no **legítimo interesse** de oferecer um guia útil da cidade, sempre indicando a fonte no perfil. Se o perfil é seu, você pode **reivindicá-lo** para corrigir as informações, ou pedir a **remoção** pelo [formulário de contato](/contato) ou pelo botão "Estes dados estão corretos?" da página do comércio.
+
+## Para que usamos
+
+- Operar o site: contas, login, publicação e exibição de conteúdo.
+- Moderar o que é publicado e prevenir spam, fraude e abuso.
+- Permitir que interessados falem diretamente com anunciantes e comércios.
+- Responder suas mensagens e pedidos.
+- Enviar e-mails necessários ao serviço, como confirmação de cadastro e redefinição de senha. Não enviamos propaganda.
+
+**Não vendemos nem alugamos dados pessoais.**
 
 ## Cookies e medição de acesso
 
 Usamos cookies essenciais para manter você conectado e proteger os formulários. Com a sua permissão, usamos também o **Google Analytics** para contar visitas e entender quais páginas são mais úteis, com o IP anonimizado e sem anúncios. Você pode aceitar ou recusar no aviso de cookies e mudar de ideia quando quiser em **Preferências de cookies**, no rodapé.
 
-## Seus direitos (LGPD)
+## Com quem compartilhamos
 
-Você pode editar ou excluir sua conta a qualquer momento em **Meu perfil**. Para outras solicitações, [fale com a equipe do Tem em Jarinu](/contato).
+- **Hostinger**, que hospeda o site e envia nossos e-mails.
+- **Google**, apenas se você aceitar os cookies de medição.
+- Autoridades, quando houver obrigação legal ou ordem judicial.
+
+## Por quanto tempo guardamos
+
+- **Conta:** enquanto ela existir. Ao excluir a conta, seus classificados e avaliações são apagados.
+- **Classificados encerrados ou expirados:** saem do ar, mas continuam no seu painel até você apagá-los ou excluir a conta.
+- **Mensagens de contato e correções:** pelo tempo necessário para tratá-las.
+- **Registros técnicos:** pelo prazo exigido pela lei, como os 6 meses do Marco Civil da Internet.
+
+## Seus direitos
+
+Pela LGPD, você pode pedir a qualquer momento:
+- confirmação de que tratamos seus dados e acesso a eles;
+- correção de dados incompletos ou errados;
+- anonimização, bloqueio ou **remoção** de dados desnecessários;
+- portabilidade e informação sobre com quem compartilhamos;
+- revogação do consentimento (por exemplo, dos cookies de medição).
+
+Você mesmo pode editar ou excluir sua conta em **Meu perfil**. Para os demais pedidos, [fale com a equipe do Tem em Jarinu](/contato). Respondemos em até 15 dias.
+
+## Segurança
+
+Usamos conexão protegida (HTTPS), senhas criptografadas, moderação do conteúdo publicado e limites contra envios automáticos. Nenhum sistema é 100% seguro; se acontecer um incidente relevante, avisaremos as pessoas afetadas.
+
+## Mudanças nesta política
+
+Podemos atualizar este texto quando o site mudar. A data da última atualização fica no topo da página.
 MD;
     }
 }

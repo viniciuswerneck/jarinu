@@ -1,5 +1,6 @@
 <x-public-layout>
     <x-slot:title>{{ $event->title }} · Agenda</x-slot:title>
+    <x-slot:description>{{ $event->starts_at->format('d/m/Y') }} em Jarinu. {{ $event->summary ?? $event->description }}</x-slot:description>
 
     @php($style = $event->category?->style() ?? \App\Support\CategoryStyle::for(null))
 

@@ -1,5 +1,6 @@
 <x-public-layout>
     <x-slot:title>{{ $classified->title }} · Classificados</x-slot:title>
+    <x-slot:description>{{ $classified->formattedPrice() }} · {{ $classified->description }}</x-slot:description>
 
     @php($style = $classified->category?->style() ?? \App\Support\CategoryStyle::for(null))
 

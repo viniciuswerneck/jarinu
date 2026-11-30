@@ -17,7 +17,7 @@ it('shows the account overview inside the portal layout', function () {
         ->assertSee(route('dashboard.classifieds.index'), false)
         ->assertSee(route('dashboard.businesses.index'), false)
         ->assertSee(route('profile.edit'), false)
-        ->assertSee('colaboradores do OpenStreetMap')
+        ->assertSee('Overture Maps Foundation')
         ->assertDontSee("You're logged in!");
 });
 
