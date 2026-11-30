@@ -59,6 +59,9 @@
                 <p>
                     &copy; {{ date('Y') }} Tem em Jarinu. Desenvolvido por
                     <a href="https://lab.werneck.dev.br/" target="_blank" rel="noopener" class="font-semibold text-sun-300 underline-offset-2 hover:text-sun-200 hover:underline">WerneckLab</a>.
+                    @if (preg_match('/^G-[A-Z0-9]{4,20}$/', (string) config('services.google_analytics.id')))
+                        · <button type="button" onclick="window.dispatchEvent(new CustomEvent('open-cookie-consent'))" class="underline underline-offset-2 hover:text-white">Preferências de cookies</button>
+                    @endif
                 </p>
                 <p>
                     Dados do guia em parte &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">colaboradores do OpenStreetMap</a> (ODbL).

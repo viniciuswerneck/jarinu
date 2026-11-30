@@ -35,4 +35,9 @@ return [
         ],
     ],
 
+    'google_analytics' => [
+        // GA4 (ex.: G-ABC123XYZ). Vazio = nenhum script de medição é carregado.
+        'id' => env('GOOGLE_ANALYTICS_ID'),
+    ],
+
 ];
