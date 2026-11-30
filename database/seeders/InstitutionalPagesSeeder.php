@@ -168,6 +168,10 @@ MD;
 
 Os dados servem para operar o portal, moderar conteúdo e permitir que interessados entrem em contato com você. Não vendemos dados pessoais.
 
+## Cookies e medição de acesso
+
+Usamos cookies essenciais para manter você conectado e proteger os formulários. Com a sua permissão, usamos também o **Google Analytics** para contar visitas e entender quais páginas são mais úteis, com o IP anonimizado e sem anúncios. Você pode aceitar ou recusar no aviso de cookies e mudar de ideia quando quiser em **Preferências de cookies**, no rodapé.
+
 ## Seus direitos (LGPD)
 
 Você pode editar ou excluir sua conta a qualquer momento em **Meu perfil**. Para outras solicitações, [fale com a equipe do Tem em Jarinu](/contato).
