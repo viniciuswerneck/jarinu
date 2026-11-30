@@ -7,10 +7,10 @@
                 <label for="q" class="sr-only">Busca</label>
                 <div class="flex flex-1 items-center">
                     <x-icon name="search" class="ml-3 h-5 w-5 shrink-0 text-brand-600" />
-                    <input id="q" name="q" type="search" value="{{ $search }}" placeholder="O que você procura?" class="min-w-0 flex-1 border-0 bg-transparent py-3 text-base focus:ring-0" />
+                    <input id="q" name="q" type="search" enterkeyhint="search" value="{{ $search }}" placeholder="O que você procura?" class="min-w-0 flex-1 border-0 bg-transparent py-3 text-base focus:ring-0" />
                 </div>
                 <label for="categoria" class="sr-only">Categoria</label>
-                <select id="categoria" name="categoria" class="rounded-full border-0 bg-cream py-3 pl-4 pr-10 text-sm font-medium text-slate-700 focus:ring-2 focus:ring-brand-500">
+                <select id="categoria" name="categoria" class="rounded-full border-0 bg-cream py-3 pl-4 pr-10 text-base sm:text-sm font-medium text-slate-700 focus:ring-2 focus:ring-brand-500">
                     <option value="">Todas as categorias</option>
                     @foreach ($categories as $category)
                         <option value="{{ $category->slug }}" @selected($categorySlug === $category->slug)>{{ $category->name }}</option>
@@ -22,7 +22,7 @@
                 <a href="{{ route('classifieds.index') }}" class="mt-3 inline-flex text-sm font-semibold text-brand-700 hover:text-brand-800">Limpar filtros</a>
             @endif
             <div class="mt-6">
-                <a href="{{ route('dashboard.classifieds.create') }}" class="inline-flex items-center rounded-full bg-clay-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-clay-600">Anunciar grátis</a>
+                <a href="{{ route('dashboard.classifieds.create') }}" class="press inline-flex items-center rounded-full bg-clay-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-clay-600">Anunciar grátis</a>
             </div>
         </x-slot:actions>
     </x-public.page-hero>

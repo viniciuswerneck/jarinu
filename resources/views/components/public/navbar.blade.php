@@ -7,11 +7,11 @@
                 </a>
 
                 <div class="hidden items-center gap-1 md:flex">
-                    <a href="{{ route('home') }}" class="{{ request()->routeIs('home') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Início</a>
-                    <a href="{{ route('guide.index') }}" class="{{ request()->routeIs('guide.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Guia</a>
-                    <a href="{{ route('events.index') }}" class="{{ request()->routeIs('events.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Agenda</a>
-                    <a href="{{ route('classifieds.index') }}" class="{{ request()->routeIs('classifieds.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Classificados</a>
-                    <a href="{{ route('history.index') }}" class="{{ request()->routeIs('history.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">História</a>
+                    <a href="{{ route('home') }}" class="press {{ request()->routeIs('home') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Início</a>
+                    <a href="{{ route('guide.index') }}" class="press {{ request()->routeIs('guide.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Guia</a>
+                    <a href="{{ route('events.index') }}" class="press {{ request()->routeIs('events.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Agenda</a>
+                    <a href="{{ route('classifieds.index') }}" class="press {{ request()->routeIs('classifieds.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Classificados</a>
+                    <a href="{{ route('history.index') }}" class="press {{ request()->routeIs('history.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">História</a>
                 </div>
             </div>
 
@@ -19,10 +19,10 @@
                 @auth
                     <span class="max-w-32 truncate text-sm font-medium text-slate-600">{{ Auth::user()->name }}</span>
                     @if (Route::has('dashboard'))
-                        <a href="{{ route('dashboard') }}" class="{{ request()->routeIs('dashboard') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Meu painel</a>
+                        <a href="{{ route('dashboard') }}" class="press {{ request()->routeIs('dashboard') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Meu painel</a>
                     @endif
                     @if (Route::has('admin.dashboard') && Auth::user()->isAdmin())
-                        <a href="{{ route('admin.dashboard') }}" class="{{ request()->routeIs('admin.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Administração</a>
+                        <a href="{{ route('admin.dashboard') }}" class="press {{ request()->routeIs('admin.*') ? 'text-brand-800 bg-brand-100/70' : 'text-slate-600 hover:text-brand-800 hover:bg-white/70' }} rounded-full px-4 py-2 text-sm font-semibold transition-colors">Administração</a>
                     @endif
                     <form method="POST" action="{{ route('logout') }}">
                         @csrf
@@ -31,7 +31,7 @@
                 @else
                     <a href="{{ route('login') }}" class="rounded-md px-3 py-2 text-sm font-semibold text-slate-700 transition-colors hover:bg-slate-50 hover:text-slate-900">Entrar</a>
                     @if (Route::has('register'))
-                        <a href="{{ route('register') }}" class="inline-flex items-center rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-brand-900/20 transition-colors hover:bg-brand-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700">Cadastrar</a>
+                        <a href="{{ route('register') }}" class="press inline-flex items-center rounded-full bg-brand-700 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-brand-900/20 transition-colors hover:bg-brand-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700">Cadastrar</a>
                     @endif
                 @endauth
             </div>

@@ -1,8 +1,8 @@
 @props(['eyebrow', 'title', 'description' => null, 'icon' => null])
 
 <section class="relative overflow-hidden bg-gradient-to-b from-sun-50 via-cream to-brand-50">
-    <div class="pointer-events-none absolute -right-16 -top-16 h-64 w-64 rounded-full bg-sun-300/40 blur-2xl" aria-hidden="true"></div>
-    <div class="pointer-events-none absolute right-24 top-10 h-24 w-24 rounded-full bg-sun-400/70" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute -right-16 -top-16 hidden h-64 w-64 rounded-full bg-sun-300/40 blur-2xl md:block" aria-hidden="true"></div>
+    <div class="pointer-events-none absolute right-24 top-10 hidden h-24 w-24 rounded-full bg-sun-400/70 md:block" aria-hidden="true"></div>
     <div class="relative mx-auto max-w-7xl px-4 pb-24 pt-12 sm:px-6 sm:pb-28 sm:pt-16 lg:px-8">
         <div class="max-w-3xl">
             <p class="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-clay-600 shadow-sm ring-1 ring-clay-100">

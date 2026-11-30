@@ -3,6 +3,8 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
+        <meta name="theme-color" content="#fbf8f1">
+        <meta name="color-scheme" content="light">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
         <title>{{ isset($title) ? $title.' · Portal de Jarinu' : 'Portal de Jarinu' }}</title>
@@ -18,7 +20,7 @@
             Ir para o conteúdo principal
         </a>
 
-        <div class="flex min-h-screen flex-col bg-cream">
+        <div class="flex min-h-svh flex-col bg-cream">
             <x-public.navbar />
 
             <main id="conteudo-principal" class="flex-1">

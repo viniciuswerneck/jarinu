@@ -3,6 +3,10 @@ import forms from '@tailwindcss/forms';
 
 /** @type {import('tailwindcss').Config} */
 export default {
+    future: {
+        hoverOnlyWhenSupported: true,
+    },
+
     content: [
         './vendor/laravel/framework/src/Illuminate/Pagination/resources/views/*.blade.php',
         './storage/framework/views/*.php',
@@ -55,6 +59,9 @@ export default {
                     100: '#f6f0e2',
                     200: '#ede3cc',
                 },
+            },
+            transitionTimingFunction: {
+                'out-strong': 'cubic-bezier(0.23, 1, 0.32, 1)',
             },
             fontFamily: {
                 sans: ['"Plus Jakarta Sans"', ...defaultTheme.fontFamily.sans],

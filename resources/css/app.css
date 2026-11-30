@@ -7,8 +7,40 @@
 }
 
 @layer base {
+    :root {
+        --ease-out: cubic-bezier(0.23, 1, 0.32, 1);
+    }
+
     html {
         scroll-behavior: smooth;
+        -webkit-tap-highlight-color: transparent;
+        -webkit-text-size-adjust: 100%;
+    }
+
+    a,
+    button,
+    [role='button'],
+    summary,
+    label[for] {
+        touch-action: manipulation;
+    }
+
+    button,
+    [role='button'] {
+        -webkit-user-select: none;
+        user-select: none;
+    }
+
+    .site button:not(:disabled),
+    .press {
+        transition-property: transform, background-color, color, box-shadow;
+        transition-duration: 160ms;
+        transition-timing-function: var(--ease-out);
+    }
+
+    .site button:not(:disabled):active,
+    .press:active {
+        transform: scale(0.97);
     }
 
     body {
@@ -78,5 +110,79 @@
     .content th,
     .content td {
         @apply border-b border-slate-200 px-3 py-2;
+    }
+}
+
+@layer utilities {
+    .flash-in {
+        transition: opacity 250ms var(--ease-out), transform 250ms var(--ease-out);
+    }
+
+    .hero-rise > * {
+        animation: hero-rise 400ms var(--ease-out) both;
+    }
+
+    .hero-rise > :nth-child(2) {
+        animation-delay: 40ms;
+    }
+
+    .hero-rise > :nth-child(3) {
+        animation-delay: 90ms;
+    }
+
+    .hero-rise > :nth-child(4) {
+        animation-delay: 130ms;
+    }
+
+    .hero-rise > :nth-child(n + 5) {
+        animation-delay: 170ms;
+    }
+}
+
+@starting-style {
+    .flash-in {
+        opacity: 0;
+        transform: translateY(-6px);
+    }
+}
+
+@keyframes hero-rise {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+}
+
+@keyframes fade-in {
+    from {
+        opacity: 0;
+    }
+}
+
+@media (prefers-reduced-motion: reduce) {
+    html {
+        scroll-behavior: auto;
+    }
+
+    .site * {
+        --tw-translate-x: 0 !important;
+        --tw-translate-y: 0 !important;
+        --tw-scale-x: 1 !important;
+        --tw-scale-y: 1 !important;
+    }
+
+    .site button:not(:disabled):active,
+    .press:active {
+        transform: none;
+    }
+
+    @starting-style {
+        .flash-in {
+            transform: none;
+        }
+    }
+
+    .hero-rise > * {
+        animation: fade-in 200ms ease both;
     }
 }

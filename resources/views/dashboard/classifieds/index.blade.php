@@ -9,7 +9,7 @@
     <div class="py-12">
         <div class="max-w-5xl mx-auto sm:px-6 lg:px-8 space-y-6">
             @if (session('status'))
-                <div class="rounded-md bg-green-50 p-4 text-sm text-green-700">{{ session('status') }}</div>
+                <div class="flash-in rounded-md bg-green-50 p-4 text-sm text-green-700">{{ session('status') }}</div>
             @endif
             @if (session('error'))
                 <div class="rounded-md bg-red-50 p-4 text-sm text-red-700">{{ session('error') }}</div>

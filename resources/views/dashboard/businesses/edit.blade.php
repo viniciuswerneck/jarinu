@@ -14,7 +14,7 @@
     <div class="py-12">
         <div class="max-w-3xl mx-auto sm:px-6 lg:px-8 space-y-6">
             @if (session('status'))
-                <div class="rounded-md bg-green-50 p-4 text-sm text-green-700">
+                <div class="flash-in rounded-md bg-green-50 p-4 text-sm text-green-700">
                     {{ session('status') }}
                 </div>
             @endif
@@ -52,12 +52,12 @@
                     <div class="grid gap-6 sm:grid-cols-2">
                         <div>
                             <x-input-label for="phone" value="Telefone" />
-                            <x-text-input id="phone" name="phone" type="text" class="mt-1 block w-full" :value="old('phone', $business->phone)" />
+                            <x-text-input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" class="mt-1 block w-full" :value="old('phone', $business->phone)" />
                             <x-input-error :messages="$errors->get('phone')" class="mt-2" />
                         </div>
                         <div>
                             <x-input-label for="whatsapp" value="WhatsApp" />
-                            <x-text-input id="whatsapp" name="whatsapp" type="text" class="mt-1 block w-full" :value="old('whatsapp', $business->whatsapp)" />
+                            <x-text-input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" class="mt-1 block w-full" :value="old('whatsapp', $business->whatsapp)" />
                             <x-input-error :messages="$errors->get('whatsapp')" class="mt-2" />
                         </div>
                     </div>
@@ -65,7 +65,7 @@
                     <div class="grid gap-6 sm:grid-cols-2">
                         <div>
                             <x-input-label for="email" value="E-mail" />
-                            <x-text-input id="email" name="email" type="email" class="mt-1 block w-full" :value="old('email', $business->email)" />
+                            <x-text-input id="email" name="email" type="email" autocomplete="email" autocapitalize="none" class="mt-1 block w-full" :value="old('email', $business->email)" />
                             <x-input-error :messages="$errors->get('email')" class="mt-2" />
                         </div>
                         <div>

@@ -7,10 +7,10 @@
                 <label for="q" class="sr-only">Busca</label>
                 <div class="flex flex-1 items-center">
                     <x-icon name="search" class="ml-3 h-5 w-5 shrink-0 text-brand-600" />
-                    <input id="q" name="q" type="search" value="{{ $search }}" placeholder="Nome, serviço ou bairro" class="min-w-0 flex-1 border-0 bg-transparent py-3 text-base focus:ring-0" />
+                    <input id="q" name="q" type="search" enterkeyhint="search" value="{{ $search }}" placeholder="Nome, serviço ou bairro" class="min-w-0 flex-1 border-0 bg-transparent py-3 text-base focus:ring-0" />
                 </div>
                 <label for="categoria" class="sr-only">Categoria</label>
-                <select id="categoria" name="categoria" class="rounded-full border-0 bg-cream py-3 pl-4 pr-10 text-sm font-medium text-slate-700 focus:ring-2 focus:ring-brand-500">
+                <select id="categoria" name="categoria" class="rounded-full border-0 bg-cream py-3 pl-4 pr-10 text-base sm:text-sm font-medium text-slate-700 focus:ring-2 focus:ring-brand-500">
                     <option value="">Todas as categorias</option>
                     @foreach ($categories as $category)
                         <option value="{{ $category->slug }}" @selected($categorySlug === $category->slug)>{{ $category->name }}</option>
@@ -26,7 +26,7 @@
                     @php($style = $category->style())
                     <a href="{{ route('guide.index', ['categoria' => $category->slug]) }}" class="{{ $categorySlug === $category->slug ? $style['bg'].' text-white' : 'bg-white/90 text-slate-700 ring-1 ring-black/5 hover:bg-white' }} inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition"><x-icon :name="$style['icon']" class="h-3.5 w-3.5" />{{ $category->name }}</a>
                 @endforeach
-                <a href="{{ route('businesses.register.create') }}" class="inline-flex items-center gap-1.5 rounded-full bg-sun-400 px-3.5 py-1.5 text-xs font-bold text-brand-950 transition hover:bg-sun-300">+ Cadastrar minha empresa</a>
+                <a href="{{ route('businesses.register.create') }}" class="press inline-flex items-center gap-1.5 rounded-full bg-sun-400 px-3.5 py-1.5 text-xs font-bold text-brand-950 transition hover:bg-sun-300">+ Cadastrar minha empresa</a>
             </div>
         </x-slot:actions>
     </x-public.page-hero>
@@ -34,7 +34,7 @@
     <section class="py-12 sm:py-14">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             @if (session('status'))
-                <div class="mb-8 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
+                <div class="flash-in mb-8 rounded-xl border border-green-200 bg-green-50 px-4 py-3 text-sm text-green-800">
                     {{ session('status') }}
                 </div>
             @endif
@@ -47,7 +47,7 @@
                 <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                     @foreach ($businesses as $business)
                         @php($style = $business->category?->style() ?? \App\Support\CategoryStyle::for(null))
-                        <article class="group relative flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-xl">
+                        <article class="group relative flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5 transition-[transform,box-shadow] duration-200 ease-out-strong hover:-translate-y-1 hover:shadow-xl active:scale-[0.98]">
                             <div class="h-2 bg-gradient-to-r {{ $style['bar'] }}"></div>
                             <div class="flex flex-1 flex-col p-6">
                                 <div class="flex items-start gap-4">

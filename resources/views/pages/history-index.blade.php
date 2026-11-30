@@ -6,21 +6,21 @@
     <section class="py-12 sm:py-16">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
             @if ($pages->isEmpty())
-                <div class="rounded-2xl border border-dashed border-slate-300 bg-white p-10 text-center">
-                    <h2 class="text-lg font-semibold text-slate-900">Conteúdo em preparação</h2>
+                <div class="rounded-3xl border-2 border-dashed border-clay-200 bg-white/70 p-10 text-center">
+                    <h2 class="font-display text-xl font-semibold text-brand-950">Conteúdo em preparação</h2>
                     <p class="mt-2 text-sm text-slate-600">As páginas sobre a história da cidade serão publicadas em breve.</p>
                 </div>
             @else
                 <div class="grid gap-6 md:grid-cols-2 lg:grid-cols-3">
                     @foreach ($pages as $page)
-                        <article class="group flex flex-col overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm transition hover:border-slate-300 hover:shadow-md">
-                            <a href="{{ $page->url() }}" class="block aspect-[16/9] bg-brand-100">
+                        <article class="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5 transition-[transform,box-shadow] duration-200 ease-out-strong hover:-translate-y-1 hover:shadow-xl active:scale-[0.98]">
+                            <a href="{{ $page->url() }}" class="block aspect-[16/9] overflow-hidden bg-clay-100">
                                 @if ($page->coverImageUrl())
-                                    <img src="{{ $page->coverImageUrl() }}" alt="" loading="lazy" class="h-full w-full object-cover">
+                                    <img src="{{ $page->coverImageUrl() }}" alt="" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 ease-out-strong group-hover:scale-[1.03]">
                                 @endif
                             </a>
                             <div class="flex flex-1 flex-col p-6">
-                                <h2 class="text-lg font-semibold text-slate-900">
+                                <h2 class="font-display text-xl font-semibold text-brand-950">
                                     <a href="{{ $page->url() }}" class="hover:text-brand-800">{{ $page->title }}</a>
                                 </h2>
                                 @if ($page->summary)

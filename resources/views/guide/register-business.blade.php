@@ -59,12 +59,12 @@
                         <div class="grid gap-6 sm:grid-cols-2">
                             <div>
                                 <label for="phone" class="block text-sm font-medium text-slate-700">Telefone</label>
-                                <input id="phone" name="phone" type="text" value="{{ old('phone') }}" class="mt-2 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 sm:text-sm">
+                                <input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" value="{{ old('phone') }}" class="mt-2 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 sm:text-sm">
                                 @error('phone')<p class="mt-2 text-sm text-red-600">{{ $message }}</p>@enderror
                             </div>
                             <div>
                                 <label for="whatsapp" class="block text-sm font-medium text-slate-700">WhatsApp</label>
-                                <input id="whatsapp" name="whatsapp" type="text" value="{{ old('whatsapp') }}" class="mt-2 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 sm:text-sm">
+                                <input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" value="{{ old('whatsapp') }}" class="mt-2 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 sm:text-sm">
                                 @error('whatsapp')<p class="mt-2 text-sm text-red-600">{{ $message }}</p>@enderror
                             </div>
                         </div>
@@ -72,7 +72,7 @@
                         <div class="grid gap-6 sm:grid-cols-2">
                             <div>
                                 <label for="email" class="block text-sm font-medium text-slate-700">E-mail da empresa</label>
-                                <input id="email" name="email" type="email" value="{{ old('email') }}" class="mt-2 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 sm:text-sm">
+                                <input id="email" name="email" type="email" autocomplete="email" autocapitalize="none" value="{{ old('email') }}" class="mt-2 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 sm:text-sm">
                                 @error('email')<p class="mt-2 text-sm text-red-600">{{ $message }}</p>@enderror
                             </div>
                             <div>
@@ -95,12 +95,12 @@
                         <div class="grid gap-6 sm:grid-cols-2">
                             <div>
                                 <label for="responsible_email" class="block text-sm font-medium text-slate-700">E-mail do responsável</label>
-                                <input id="responsible_email" name="responsible_email" type="email" value="{{ old('responsible_email', auth()->user()->email) }}" required class="mt-2 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 sm:text-sm">
+                                <input id="responsible_email" name="responsible_email" type="email" autocomplete="email" autocapitalize="none" value="{{ old('responsible_email', auth()->user()->email) }}" required class="mt-2 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 sm:text-sm">
                                 @error('responsible_email')<p class="mt-2 text-sm text-red-600">{{ $message }}</p>@enderror
                             </div>
                             <div>
                                 <label for="responsible_phone" class="block text-sm font-medium text-slate-700">Telefone do responsável</label>
-                                <input id="responsible_phone" name="responsible_phone" type="text" value="{{ old('responsible_phone') }}" required class="mt-2 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 sm:text-sm">
+                                <input id="responsible_phone" name="responsible_phone" type="tel" inputmode="tel" autocomplete="tel" value="{{ old('responsible_phone') }}" required class="mt-2 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 sm:text-sm">
                                 @error('responsible_phone')<p class="mt-2 text-sm text-red-600">{{ $message }}</p>@enderror
                             </div>
                         </div>

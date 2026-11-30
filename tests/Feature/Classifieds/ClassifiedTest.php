@@ -231,3 +231,9 @@ it('lets an admin edit any classified', function () {
 it('requires login to create a classified', function () {
     $this->get(route('dashboard.classifieds.create'))->assertRedirect(route('login'));
 });
+
+it('shows validation errors in Portuguese', function () {
+    $this->actingAs(User::factory()->create())
+        ->post(route('dashboard.classifieds.store'), classifiedPayload(['title' => '']))
+        ->assertSessionHasErrors(['title' => 'O campo título é obrigatório.']);
+});

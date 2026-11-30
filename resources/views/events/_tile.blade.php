@@ -1,9 +1,9 @@
 @php($style = $event->category?->style() ?? \App\Support\CategoryStyle::for(null))
 
-<a href="{{ route('events.show', $event) }}" class="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-xl">
+<a href="{{ route('events.show', $event) }}" class="group flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5 transition-[transform,box-shadow] duration-200 ease-out-strong hover:-translate-y-1 hover:shadow-xl active:scale-[0.98]">
     <div class="relative aspect-[16/10] overflow-hidden bg-gradient-to-br {{ $style['bar'] }}">
         @if ($event->imageUrl())
-            <img src="{{ $event->imageUrl() }}" alt="" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+            <img src="{{ $event->imageUrl() }}" alt="" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 ease-out-strong group-hover:scale-[1.03]">
         @else
             <x-icon :name="$style['icon']" class="absolute bottom-4 right-4 h-16 w-16 text-white/40" />
         @endif
@@ -21,11 +21,11 @@
                 <x-icon :name="$style['icon']" class="h-3.5 w-3.5" />{{ $event->category->name }}
             </span>
         @endif
-        <h3 class="mt-3 font-display text-xl font-semibold leading-snug text-brand-950 group-hover:text-brand-700">{{ $event->title }}</h3>
+        <h3 class="mt-3 line-clamp-3 font-display text-xl font-semibold leading-snug text-brand-950 group-hover:text-brand-700" title="{{ $event->title }}">{{ $event->title }}</h3>
         <p class="mt-3 flex items-start gap-2 text-sm text-slate-600"><x-icon name="clock" class="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />{{ $event->dateLabel() }}</p>
-        <p class="mt-1.5 flex items-start gap-2 text-sm text-slate-600"><x-icon name="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-slate-400" />{{ collect([$event->location_name, $event->neighborhood])->filter()->implode(' · ') }}</p>
+        <p class="mt-1.5 flex min-w-0 items-start gap-2 text-sm text-slate-600"><x-icon name="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-slate-400" /><span class="line-clamp-2 min-w-0">{{ collect([$event->location_name, $event->neighborhood])->filter()->implode(' · ') }}</span></p>
         @if ($event->price_info)
-            <p class="mt-auto pt-4 text-sm font-semibold text-brand-700">{{ $event->price_info }}</p>
+            <p class="mt-auto line-clamp-2 pt-4 text-sm font-semibold text-brand-700">{{ $event->price_info }}</p>
         @endif
     </div>
 </a>

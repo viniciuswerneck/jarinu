@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\ClassifiedStatus;
+use App\Support\WhatsApp;
 use Database\Factories\ClassifiedFactory;
 use Illuminate\Database\Eloquent\Builder;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
@@ -138,17 +139,7 @@ class Classified extends Model
 
     public function whatsappUrl(): ?string
     {
-        $digits = preg_replace('/\D/', '', (string) $this->whatsapp);
-
-        if ($digits === '') {
-            return null;
-        }
-
-        if (strlen($digits) <= 11) {
-            $digits = '55'.$digits;
-        }
-
-        return 'https://wa.me/'.$digits.'?text='.rawurlencode("Olá! Vi seu anúncio \"{$this->title}\" no Portal de Jarinu.");
+        return WhatsApp::url($this->whatsapp, "Olá! Vi seu anúncio \"{$this->title}\" no Portal de Jarinu.");
     }
 
     public function getRouteKeyName(): string

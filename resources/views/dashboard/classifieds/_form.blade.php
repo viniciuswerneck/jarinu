@@ -44,12 +44,12 @@
     </div>
     <div>
         <x-input-label for="whatsapp" value="WhatsApp" />
-        <x-text-input id="whatsapp" name="whatsapp" type="tel" class="mt-1 block w-full" :value="old('whatsapp', $current?->whatsapp)" placeholder="(11) 90000-0000" />
+        <x-text-input id="whatsapp" name="whatsapp" type="tel" inputmode="tel" autocomplete="tel" class="mt-1 block w-full" :value="old('whatsapp', $current?->whatsapp)" placeholder="(11) 90000-0000" />
         <x-input-error :messages="$errors->get('whatsapp')" class="mt-2" />
     </div>
     <div>
         <x-input-label for="phone" value="Telefone" />
-        <x-text-input id="phone" name="phone" type="tel" class="mt-1 block w-full" :value="old('phone', $current?->phone)" />
+        <x-text-input id="phone" name="phone" type="tel" inputmode="tel" autocomplete="tel" class="mt-1 block w-full" :value="old('phone', $current?->phone)" />
         <x-input-error :messages="$errors->get('phone')" class="mt-2" />
     </div>
 </div>

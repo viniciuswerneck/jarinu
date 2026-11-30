@@ -5,7 +5,7 @@
         <div class="pointer-events-none absolute right-[12%] top-16 hidden h-40 w-40 rounded-full bg-gradient-to-br from-sun-300 to-sun-500 shadow-[0_0_120px_40px_rgba(242,179,61,0.35)] lg:block" aria-hidden="true"></div>
 
         <div class="relative mx-auto max-w-7xl px-4 pb-40 pt-14 sm:px-6 sm:pb-48 sm:pt-20 lg:px-8">
-            <div class="max-w-3xl">
+            <div class="hero-rise max-w-3xl">
                 <p class="inline-flex items-center gap-2 rounded-full bg-white/80 px-3 py-1 text-xs font-semibold uppercase tracking-[0.2em] text-clay-600 shadow-sm ring-1 ring-clay-100">
                     <x-icon name="sun" class="h-4 w-4" />
                     Bem-vindo a Jarinu
@@ -25,7 +25,7 @@
                     <label for="busca-portal" class="sr-only">O que você procura em Jarinu?</label>
                     <div class="flex items-center gap-2 rounded-full bg-white p-2 shadow-xl shadow-brand-900/10 ring-1 ring-brand-100">
                         <x-icon name="search" class="ml-3 h-5 w-5 shrink-0 text-brand-600" />
-                        <input id="busca-portal" name="q" type="search" placeholder="Padaria, eletricista, pet shop..." class="min-w-0 flex-1 border-0 bg-transparent py-3 text-base text-slate-900 placeholder:text-slate-400 focus:ring-0" />
+                        <input id="busca-portal" name="q" type="search" enterkeyhint="search" placeholder="Padaria, eletricista, pet shop..." class="min-w-0 flex-1 border-0 bg-transparent py-3 text-base text-slate-900 placeholder:text-slate-400 focus:ring-0" />
                         <button type="submit" class="shrink-0 rounded-full bg-brand-700 px-6 py-3 text-sm font-semibold text-white transition hover:bg-brand-800 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700">Buscar</button>
                     </div>
                 </form>
@@ -34,7 +34,7 @@
                     <div class="mt-6 flex flex-wrap gap-2" aria-label="Atalhos do guia">
                         @foreach ($guideCategories as $category)
                             @php($style = $category->style())
-                            <a href="{{ route('guide.index', ['categoria' => $category->slug]) }}" class="group inline-flex items-center gap-2 rounded-full bg-white/90 py-1.5 pl-1.5 pr-4 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-black/5 transition hover:-translate-y-0.5 hover:shadow-md">
+                            <a href="{{ route('guide.index', ['categoria' => $category->slug]) }}" class="group inline-flex items-center gap-2 rounded-full bg-white/90 py-1.5 pl-1.5 pr-4 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-black/5 transition-[transform,box-shadow] duration-200 ease-out-strong hover:-translate-y-0.5 hover:shadow-md active:scale-[0.98]">
                                 <span class="flex h-7 w-7 items-center justify-center rounded-full {{ $style['bg'] }} text-white"><x-icon :name="$style['icon']" class="h-4 w-4" /></span>
                                 {{ $category->name }}
                             </a>
@@ -56,7 +56,7 @@
                     ['route' => 'events.index', 'value' => $stats['events'], 'label' => $stats['events'] === 1 ? 'evento programado' : 'eventos programados', 'icon' => 'calendar', 'tone' => 'bg-clay-500'],
                     ['route' => 'classifieds.index', 'value' => $stats['classifieds'], 'label' => $stats['classifieds'] === 1 ? 'anúncio nos classificados' : 'anúncios nos classificados', 'icon' => 'tag', 'tone' => 'bg-sun-500'],
                 ] as $stat)
-                    <a href="{{ route($stat['route']) }}" class="group flex items-center gap-4 rounded-3xl bg-white p-5 shadow-lg shadow-brand-900/5 ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-xl">
+                    <a href="{{ route($stat['route']) }}" class="group flex items-center gap-4 rounded-3xl bg-white p-5 shadow-lg shadow-brand-900/5 ring-1 ring-black/5 transition-[transform,box-shadow] duration-200 ease-out-strong hover:-translate-y-1 hover:shadow-xl active:scale-[0.98]">
                         <span class="flex h-14 w-14 shrink-0 items-center justify-center rounded-2xl {{ $stat['tone'] }} text-white"><x-icon :name="$stat['icon']" class="h-7 w-7" /></span>
                         <span>
                             <dt class="sr-only">{{ $stat['label'] }}</dt>
@@ -97,7 +97,7 @@
             <x-public.section-heading eyebrow="Classificados" title="Achados da vizinhança" :href="route('classifieds.index')">
                 Compre e venda direto com quem mora aqui.
                 <x-slot:actions>
-                    <a href="{{ route('dashboard.classifieds.create') }}" class="inline-flex items-center rounded-full bg-clay-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-clay-700/20 transition hover:bg-clay-600">Anunciar grátis</a>
+                    <a href="{{ route('dashboard.classifieds.create') }}" class="press inline-flex items-center rounded-full bg-clay-500 px-5 py-2.5 text-sm font-semibold text-white shadow-sm shadow-clay-700/20 transition hover:bg-clay-600">Anunciar grátis</a>
                 </x-slot:actions>
             </x-public.section-heading>
 
@@ -124,7 +124,7 @@
                 <div class="mt-10 grid gap-6 lg:grid-cols-3">
                     @foreach ($posts as $post)
                         @php($typeTone = ['promotion' => 'bg-clay-500', 'news' => 'bg-brand-600', 'notice' => 'bg-sun-500'][$post->type->value] ?? 'bg-brand-600')
-                        <article class="relative flex flex-col overflow-hidden rounded-3xl bg-white p-7 shadow-sm ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-lg">
+                        <article class="relative flex flex-col overflow-hidden rounded-3xl bg-white p-7 shadow-sm ring-1 ring-black/5 transition-[transform,box-shadow] duration-200 ease-out-strong hover:-translate-y-1 hover:shadow-lg active:scale-[0.98]">
                             <div class="flex items-center justify-between gap-3">
                                 <span class="rounded-full {{ $typeTone }} px-3 py-1 text-xs font-bold uppercase tracking-wide text-white">{{ $post->type->label() }}</span>
                                 <span class="text-xs text-slate-500">{{ $post->published_at?->diffForHumans() }}</span>
@@ -148,7 +148,7 @@
                         <h2 class="text-3xl font-semibold text-white">Tem um negócio em Jarinu?</h2>
                         <p class="mt-3 text-brand-50">Reivindique o perfil da sua empresa no guia: atualize horários e contatos e publique promoções para toda a cidade.</p>
                     </div>
-                    <a href="{{ route('guide.index') }}" class="inline-flex shrink-0 items-center justify-center rounded-full bg-sun-400 px-6 py-3 text-sm font-bold text-brand-950 shadow-lg transition hover:bg-sun-300">Encontrar minha empresa</a>
+                    <a href="{{ route('guide.index') }}" class="press inline-flex shrink-0 items-center justify-center rounded-full bg-sun-400 px-6 py-3 text-sm font-bold text-brand-950 shadow-lg transition hover:bg-sun-300">Encontrar minha empresa</a>
                 </div>
             </div>
         </div>
@@ -164,10 +164,10 @@
 
                 <div class="mt-10 grid gap-6 md:grid-cols-3">
                     @foreach ($historyPages as $page)
-                        <a href="{{ $page->url() }}" class="group overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5 transition hover:-translate-y-1 hover:shadow-lg">
+                        <a href="{{ $page->url() }}" class="group overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5 transition-[transform,box-shadow] duration-200 ease-out-strong hover:-translate-y-1 hover:shadow-lg active:scale-[0.98]">
                             <div class="aspect-[16/10] overflow-hidden bg-clay-100">
                                 @if ($page->coverImageUrl())
-                                    <img src="{{ $page->coverImageUrl() }}" alt="" loading="lazy" class="h-full w-full object-cover transition duration-500 group-hover:scale-105">
+                                    <img src="{{ $page->coverImageUrl() }}" alt="" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 ease-out-strong group-hover:scale-[1.03]">
                                 @endif
                             </div>
                             <div class="p-6">

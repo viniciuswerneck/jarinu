@@ -44,6 +44,7 @@ class EventController extends Controller
             'event' => $event,
             'related' => Event::query()
                 ->published()
+                ->with('category')
                 ->upcoming()
                 ->whereKeyNot($event->id)
                 ->orderBy('starts_at')

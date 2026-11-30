@@ -3,6 +3,7 @@
 namespace App\Models;
 
 use App\Enums\BusinessStatus;
+use App\Support\WhatsApp;
 use Database\Factories\BusinessFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -100,6 +101,26 @@ class Business extends Model
         }
 
         return $slug;
+    }
+
+    public function whatsappUrl(): ?string
+    {
+        return WhatsApp::url($this->whatsapp, "Olá! Encontrei a {$this->name} no Portal de Jarinu.");
+    }
+
+    public static function safeUrl(?string $url): ?string
+    {
+        return $url && Str::startsWith($url, ['http://', 'https://']) ? $url : null;
+    }
+
+    public static function urlLabel(string $url): string
+    {
+        $host = Str::of((string) parse_url($url, PHP_URL_HOST))->replaceStart('www.', '');
+        $path = trim((string) parse_url($url, PHP_URL_PATH), '/');
+
+        return in_array((string) $host, ['instagram.com', 'facebook.com'], true) && $path !== ''
+            ? '@'.Str::before($path, '/')
+            : (string) $host;
     }
 
     public function getRouteKeyName(): string

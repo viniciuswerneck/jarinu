@@ -11,7 +11,7 @@
     <div class="flex shrink-0 items-center gap-3">
         {{ $actions ?? '' }}
         @if ($href)
-            <a href="{{ $href }}" class="group inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition {{ $dark ? 'text-white hover:bg-white/10' : 'text-brand-700 hover:bg-brand-50' }}">
+            <a href="{{ $href }}" class="press group inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-sm font-semibold transition {{ $dark ? 'text-white hover:bg-white/10' : 'text-brand-700 hover:bg-brand-50' }}">
                 {{ $linkLabel }}
                 <x-icon name="arrow-right" class="h-4 w-4 transition group-hover:translate-x-0.5" />
             </a>

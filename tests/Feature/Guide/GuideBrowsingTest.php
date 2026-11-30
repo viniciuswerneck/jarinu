@@ -63,3 +63,28 @@ it('shows unclaimed seal on public business profile', function () {
         ->assertOk()
         ->assertSee('Não reivindicado');
 });
+
+it('links business WhatsApp with the Brazilian country code and shows short link labels', function () {
+    $business = Business::factory()->create([
+        'status' => BusinessStatus::PUBLISHED,
+        'whatsapp' => '(11) 98765-4321',
+        'website' => 'https://www.padariaexemplo.com.br/institucional/quem-somos',
+        'instagram' => 'https://www.instagram.com/padaria.exemplo/',
+    ]);
+
+    $this->get(route('guide.show', $business))
+        ->assertOk()
+        ->assertSee('https://wa.me/5511987654321', false)
+        ->assertSee('padariaexemplo.com.br')
+        ->assertSee('@padaria.exemplo')
+        ->assertDontSee('>https://www.padariaexemplo.com.br/institucional/quem-somos<', false);
+});
+
+it('renders pagination labels in Portuguese', function () {
+    Business::factory()->count(13)->create(['status' => BusinessStatus::PUBLISHED]);
+
+    $this->get(route('guide.index'))
+        ->assertOk()
+        ->assertSee('Próxima')
+        ->assertDontSee('pagination.next');
+});
