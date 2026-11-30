@@ -60,3 +60,15 @@ it('ships a complete privacy policy', function () {
         expect($html)->toContain($text);
     }
 });
+
+it('says the portal is an independent project by a local resident', function () {
+    $this->seed(InstitutionalPagesSeeder::class);
+
+    $this->get(route('home'))
+        ->assertSee('Projeto independente, feito por um morador de Jarinu')
+        ->assertSee('Sem ligação com a Prefeitura, órgãos públicos ou empresas de Jarinu');
+
+    $this->get(route('pages.show', 'sobre'))
+        ->assertSee('criado por um morador de Jarinu')
+        ->assertSee('nem com empresas da cidade');
+});

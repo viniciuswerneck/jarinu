@@ -10,6 +10,9 @@
                     <p class="mt-5 max-w-md text-sm leading-6 text-brand-100/80">
                         Comércios, serviços, eventos, classificados e a história de Jarinu em um só lugar. Feito para quem vive e visita a cidade.
                     </p>
+                    <p class="mt-3 max-w-md text-xs leading-5 text-brand-100/70">
+                        Projeto independente, feito por um morador de Jarinu que gosta da cidade. Sem ligação com a Prefeitura, órgãos públicos ou empresas de Jarinu. <a href="{{ route('pages.show', 'sobre') }}" class="underline underline-offset-2 hover:text-white">Saiba mais</a>.
+                    </p>
                     @if ($socialLinks = \App\Models\Setting::socialLinks())
                         <ul class="mt-5 flex flex-wrap gap-2 text-sm">
                             @foreach ($socialLinks as $label => $url)

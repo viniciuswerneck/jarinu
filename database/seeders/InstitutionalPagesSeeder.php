@@ -41,7 +41,11 @@ class InstitutionalPagesSeeder extends Seeder
         return <<<'MD'
 O **Tem em Jarinu** reúne em um só lugar o guia de comércios e serviços, a agenda de eventos, os classificados da comunidade e a história da cidade.
 
-É uma **iniciativa independente**: não é o site oficial da Prefeitura de Jarinu nem tem vínculo com órgãos públicos. Para serviços oficiais, veja a página [Serviços da Prefeitura](/pagina/servicos).
+## Quem faz
+
+O Tem em Jarinu é um **projeto independente**, criado por um morador de Jarinu que gosta da cidade e quer ajudar quem mora aqui e quem vem visitar.
+
+O portal **não tem ligação** com a Prefeitura de Jarinu, com outros órgãos públicos nem com empresas da cidade. Para serviços oficiais, veja a página [Serviços da Prefeitura](/pagina/servicos).
 
 ## Como funciona
 
@@ -65,7 +69,7 @@ Estes Termos de uso explicam as regras para usar o **Tem em Jarinu** — o guia 
 
 ## 1. Sobre o portal
 
-O Tem em Jarinu é uma **iniciativa independente**. Ele **não é o site oficial da Prefeitura de Jarinu** e não representa nenhum órgão público. Informações oficiais devem ser confirmadas nos canais da Prefeitura, reunidos em [Serviços da Prefeitura](/pagina/servicos).
+O Tem em Jarinu é um **projeto independente**, feito por um morador de Jarinu. Ele **não é o site oficial da Prefeitura de Jarinu**, não representa nenhum órgão público e não tem ligação com empresas da cidade. Informações oficiais devem ser confirmadas nos canais da Prefeitura, reunidos em [Serviços da Prefeitura](/pagina/servicos).
 
 O portal apenas **divulga** informações e anúncios. Ele não vende produtos, não presta os serviços anunciados, não intermedeia negociações e não recebe pagamentos.
 
@@ -160,7 +164,7 @@ Esta política explica quais dados o **Tem em Jarinu** trata, por que, por quant
 
 ## Quem cuida dos seus dados
 
-O Tem em Jarinu é uma iniciativa independente, sem vínculo com a Prefeitura de Jarinu. Para qualquer assunto sobre dados pessoais, [fale com a equipe do Tem em Jarinu](/contato) escolhendo o assunto "Outro".
+O Tem em Jarinu é um projeto independente, feito por um morador de Jarinu, sem vínculo com a Prefeitura, com outros órgãos públicos ou com empresas da cidade. Para qualquer assunto sobre dados pessoais, [fale com a equipe do Tem em Jarinu](/contato) escolhendo o assunto "Outro".
 
 ## Dados que tratamos
 
