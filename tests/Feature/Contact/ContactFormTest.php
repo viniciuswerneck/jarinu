@@ -29,7 +29,8 @@ it('shows the contact form', function () {
         ->assertSee(route('contact.store'), false);
 });
 
-it('stores the message and emails admins with reply-to the sender', function () {
+it('stores the message and emails the contact inbox with reply-to the sender', function () {
+    config(['mail.contact_address' => 'send@werneck.dev.br']);
     $admin = User::factory()->create(['role' => UserRole::SUPER_ADMIN]);
 
     $this->post(route('contact.store'), contactData())
@@ -43,12 +44,22 @@ it('stores the message and emails admins with reply-to the sender', function () 
         ->and($message->status)->toBe(ContactMessageStatus::NEW)
         ->and($message->ip_address)->toBe('127.0.0.1');
 
-    Notification::assertSentTo($admin, NewContactMessage::class, function (NewContactMessage $notification) use ($admin) {
-        $mail = $notification->toMail($admin);
+    Notification::assertSentOnDemand(NewContactMessage::class, function (NewContactMessage $notification, array $channels, object $notifiable) {
+        $mail = $notification->toMail($notifiable);
 
-        return $mail->replyTo === [['ana@example.com', 'Ana Lima']]
+        return $notifiable->routes['mail'] === 'send@werneck.dev.br'
+            && $mail->replyTo === [['ana@example.com', 'Ana Lima']]
             && $mail->subject === 'Contato: Sugestão — Ana Lima';
     });
+    Notification::assertNotSentTo($admin, NewContactMessage::class);
+});
+
+it('falls back to the sender address when no contact inbox is configured', function () {
+    config(['mail.contact_address' => null, 'mail.from.address' => 'send@werneck.dev.br']);
+
+    $this->post(route('contact.store'), contactData());
+
+    Notification::assertSentOnDemand(NewContactMessage::class, fn ($notification, $channels, $notifiable) => $notifiable->routes['mail'] === 'send@werneck.dev.br');
 });
 
 it('queues the admin email with retries', function () {

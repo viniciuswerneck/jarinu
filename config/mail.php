@@ -113,4 +113,16 @@ return [
         'name' => env('MAIL_FROM_NAME', 'Example'),
     ],
 
+    /*
+    |--------------------------------------------------------------------------
+    | Caixa de contato
+    |--------------------------------------------------------------------------
+    |
+    | Para onde vão as mensagens do formulário /contato. Vazio = o endereço de
+    | envio (MAIL_FROM_ADDRESS).
+    |
+    */
+
+    'contact_address' => env('CONTACT_EMAIL'),
+
 ];

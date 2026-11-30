@@ -6,9 +6,9 @@ use App\Enums\ContactMessageStatus;
 use App\Enums\ContactSubject;
 use App\Models\ContactMessage;
 use App\Notifications\NewContactMessage;
-use App\Support\AdminNotifier;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\Notification;
 use Illuminate\Validation\Rule;
 use Illuminate\View\View;
 
@@ -51,7 +51,8 @@ class ContactController extends Controller
             'status' => ContactMessageStatus::NEW,
         ]);
 
-        AdminNotifier::notify(new NewContactMessage($contact));
+        Notification::route('mail', config('mail.contact_address') ?: config('mail.from.address'))
+            ->notify(new NewContactMessage($contact));
 
         return redirect()->route('contact.create')->with('status', self::SUCCESS);
     }
