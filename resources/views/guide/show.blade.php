@@ -53,7 +53,7 @@
 
     @if ($business->status !== \App\Enums\BusinessStatus::PUBLISHED)
         <div class="bg-amber-100 px-4 py-3 text-center text-sm font-semibold text-amber-900" role="status">
-            Esta empresa não está publicada ({{ ['draft' => 'rascunho', 'rejected' => 'recusada'][$business->status->value] ?? $business->status->value }}). Só administradores veem esta página.
+            Esta empresa não está publicada ({{ mb_strtolower($business->status->label()) }}). Só administradores veem esta página.
             <a href="{{ route('admin.businesses.index', ['status' => $business->status->value]) }}" class="underline">Voltar para a moderação</a>
         </div>
     @endif

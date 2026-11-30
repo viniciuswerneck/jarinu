@@ -89,7 +89,7 @@ class BusinessController extends Controller
     public function destroy(Business $business): RedirectResponse
     {
         if ($business->is_claimed) {
-            return back()->with('error', "{$business->name} é reivindicada e tem responsável: para tirá-la do ar, mude o status na edição.");
+            return back()->with('error', "{$business->name} é reivindicada e tem responsável: para tirá-la do ar, mude o status para Inativa na edição.");
         }
 
         $business->delete();

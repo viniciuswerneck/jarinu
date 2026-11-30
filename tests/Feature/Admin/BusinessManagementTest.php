@@ -41,6 +41,24 @@ it('allows super admin to unpublish a business', function () {
     $this->get(route('guide.show', $business))->assertNotFound();
 });
 
+it('allows super admin to inactivate a business, hiding it from the guide', function () {
+    $business = Business::factory()->create(['status' => BusinessStatus::PUBLISHED, 'is_claimed' => true]);
+    $admin = businessAdmin();
+
+    $this->actingAs($admin)->put(route('admin.businesses.update', $business), [
+        'name' => $business->name,
+        'status' => BusinessStatus::INACTIVE->value,
+    ])->assertSessionHasNoErrors();
+
+    expect($business->fresh()->status)->toBe(BusinessStatus::INACTIVE);
+    $this->get(route('admin.businesses.index', ['status' => 'inactive']))->assertOk()->assertSee($business->name)->assertSee('Inativa');
+    $this->get(route('guide.show', $business))->assertOk()->assertSee('não está publicada (inativa)');
+
+    auth()->logout();
+    $this->get(route('guide.show', $business))->assertNotFound();
+    $this->get(route('guide.index'))->assertDontSee($business->name);
+});
+
 it('keeps an inactive category when admin saves the business', function () {
     $category = Category::factory()->create(['type' => 'guide', 'is_active' => false]);
     $business = Business::factory()->create(['category_id' => $category->id]);

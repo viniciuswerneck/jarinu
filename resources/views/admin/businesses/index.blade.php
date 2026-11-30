@@ -2,11 +2,11 @@
     <x-slot name="title">Empresas do Guia · Tem em Jarinu</x-slot>
 
     @php
-        $statusLabels = ['published' => 'Publicada', 'draft' => 'Rascunho', 'rejected' => 'Recusada'];
         $statusStyles = [
             'published' => 'bg-green-50 text-green-700 ring-green-200',
             'draft' => 'bg-amber-50 text-amber-700 ring-amber-200',
             'rejected' => 'bg-slate-100 text-slate-600 ring-slate-200',
+            'inactive' => 'bg-red-50 text-red-700 ring-red-200',
         ];
         $inputClass = 'mt-2 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 sm:text-sm';
     @endphp
@@ -45,7 +45,7 @@
                 <select id="status" name="status" class="{{ $inputClass }}">
                     <option value="">Todos</option>
                     @foreach ($statuses as $status)
-                        <option value="{{ $status->value }}" @selected(($filters['status'] ?? null) === $status->value)>{{ $statusLabels[$status->value] }}</option>
+                        <option value="{{ $status->value }}" @selected(($filters['status'] ?? null) === $status->value)>{{ $status->label() }}</option>
                     @endforeach
                 </select>
             </div>
@@ -113,7 +113,7 @@
                                 </td>
                                 <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-600">{{ $business->category?->name ?? '—' }}</td>
                                 <td class="whitespace-nowrap px-6 py-4 text-sm">
-                                    <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset {{ $statusStyles[$business->status->value] }}">{{ $statusLabels[$business->status->value] }}</span>
+                                    <span class="inline-flex items-center rounded-full px-2.5 py-1 text-xs font-semibold ring-1 ring-inset {{ $statusStyles[$business->status->value] }}">{{ $business->status->label() }}</span>
                                 </td>
                                 <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-600">
                                     @if ($business->is_claimed)

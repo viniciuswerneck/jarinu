@@ -2,7 +2,6 @@
     <x-slot name="title">Editar Empresa · Tem em Jarinu</x-slot>
 
     @php
-        $statusLabels = ['published' => 'Publicada', 'draft' => 'Rascunho', 'rejected' => 'Recusada'];
         $claimLabels = ['pending' => 'Pendente', 'approved' => 'Aprovada', 'rejected' => 'Recusada'];
         $inputClass = 'mt-2 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 sm:text-sm';
         $textFields = [
@@ -52,7 +51,7 @@
                             <label for="status" class="block text-sm font-medium text-slate-700">Status</label>
                             <select id="status" name="status" class="{{ $inputClass }}">
                                 @foreach ($statuses as $status)
-                                    <option value="{{ $status->value }}" @selected(old('status', $business->status->value) === $status->value)>{{ $statusLabels[$status->value] }}</option>
+                                    <option value="{{ $status->value }}" @selected(old('status', $business->status->value) === $status->value)>{{ $status->label() }}</option>
                                 @endforeach
                             </select>
                             <p class="mt-2 text-xs text-slate-500">Só empresas publicadas aparecem no guia.</p>

@@ -36,6 +36,8 @@
                                             <td class="px-4 py-4 text-sm text-slate-600">
                                                 @if ($business->status === \App\Enums\BusinessStatus::PUBLISHED)
                                                     <span class="inline-flex items-center rounded-full bg-green-50 px-2.5 py-1 text-xs font-semibold text-green-700 ring-1 ring-inset ring-green-200">Publicada</span>
+                                                @elseif ($business->status === \App\Enums\BusinessStatus::INACTIVE)
+                                                    <span class="inline-flex items-center rounded-full bg-red-50 px-2.5 py-1 text-xs font-semibold text-red-700 ring-1 ring-inset ring-red-200">Inativa</span>
                                                 @else
                                                     <span class="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 ring-1 ring-inset ring-amber-200">Rascunho</span>
                                                 @endif
