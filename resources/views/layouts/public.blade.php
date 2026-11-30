@@ -36,6 +36,7 @@
 
         @vite(['resources/css/app.css', 'resources/js/app.js'])
         <x-public.analytics />
+        <x-public.pwa />
     </head>
     <body class="site font-sans text-slate-900 antialiased">
         <a href="#conteudo-principal" class="sr-only focus:not-sr-only focus:fixed focus:left-4 focus:top-4 focus:z-[100] focus:rounded-md focus:bg-brand-700 focus:px-4 focus:py-2 focus:text-sm focus:font-semibold focus:text-white">

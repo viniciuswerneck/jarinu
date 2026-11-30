@@ -34,6 +34,7 @@ use Illuminate\Support\Facades\Route;
 Route::get('/', HomeController::class)->name('home');
 Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
 Route::get('/feed.xml', RssFeedController::class)->name('feed');
+Route::view('/offline', 'offline')->name('offline');
 
 Route::get('/guia', [GuideController::class, 'index'])->name('guide.index');
 Route::middleware(['auth', 'verified'])->group(function () {
