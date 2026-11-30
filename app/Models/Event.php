@@ -140,16 +140,21 @@ class Event extends Model
         $start = $this->starts_at->locale('pt_BR');
 
         if (! $this->ends_at) {
-            return $start->translatedFormat('l, j \\d\\e F \\à\\s H\\hi');
+            return $start->translatedFormat('l, j \\d\\e F').', às '.self::hourLabel($start);
         }
 
         $end = $this->ends_at->locale('pt_BR');
 
         if ($start->isSameDay($end)) {
-            return $start->translatedFormat('l, j \\d\\e F').', das '.$start->format('H\\hi').' às '.$end->format('H\\hi');
+            return $start->translatedFormat('l, j \\d\\e F').', das '.self::hourLabel($start).' às '.self::hourLabel($end);
         }
 
         return $start->translatedFormat('j \\d\\e F').' a '.$end->translatedFormat('j \\d\\e F');
+    }
+
+    private static function hourLabel(Carbon $time): string
+    {
+        return $time->minute === 0 ? $time->format('G\\h') : $time->format('G\\hi');
     }
 
     public function mapUrl(): string

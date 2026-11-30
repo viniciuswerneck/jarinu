@@ -173,3 +173,13 @@ it('does not render unsafe event links', function () {
 
     $this->get(route('events.show', $event))->assertDontSee('javascript:alert(1)', false);
 });
+
+it('formats event times the Brazilian way', function () {
+    $day = now()->addDays(3)->startOfDay();
+
+    $sameDay = Event::factory()->make(['starts_at' => $day->copy()->setTime(7, 0), 'ends_at' => $day->copy()->setTime(12, 30)]);
+    $openEnded = Event::factory()->make(['starts_at' => $day->copy()->setTime(19, 0), 'ends_at' => null]);
+
+    expect($sameDay->dateLabel())->toEndWith('das 7h às 12h30');
+    expect($openEnded->dateLabel())->toEndWith('às 19h');
+});
