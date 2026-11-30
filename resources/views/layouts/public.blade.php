@@ -9,6 +9,7 @@
 
         <title>{{ isset($title) ? $title.' · Tem em Jarinu' : 'Tem em Jarinu' }}</title>
         <meta name="description" content="Tem em Jarinu — guia de comércios, agenda, classificados e história da cidade em um só lugar.">
+        <link rel="alternate" type="application/rss+xml" title="{{ config('app.name', 'Tem em Jarinu') }}" href="{{ route('feed') }}">
 
         <link rel="preconnect" href="https://fonts.bunny.net">
         <link href="https://fonts.bunny.net/css?family=fraunces:500,600,700|plus-jakarta-sans:400,500,600,700,800&display=swap" rel="stylesheet" />

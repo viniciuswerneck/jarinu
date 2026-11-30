@@ -19,9 +19,13 @@ use App\Http\Controllers\GuideController;
 use App\Http\Controllers\HomeController;
 use App\Http\Controllers\PageController;
 use App\Http\Controllers\ProfileController;
+use App\Http\Controllers\RssFeedController;
+use App\Http\Controllers\SitemapController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', HomeController::class)->name('home');
+Route::get('/sitemap.xml', SitemapController::class)->name('sitemap');
+Route::get('/feed.xml', RssFeedController::class)->name('feed');
 
 Route::get('/guia', [GuideController::class, 'index'])->name('guide.index');
 Route::middleware('auth')->group(function () {
@@ -38,12 +42,12 @@ Route::get('/guia/{business:slug}', [BusinessController::class, 'show'])->name('
 
 Route::get('/historia', [PageController::class, 'historyIndex'])->name('history.index');
 Route::get('/historia/{slug}', [PageController::class, 'history'])->name('history.show');
+Route::get('/turismo', [PageController::class, 'tourismIndex'])->name('tourism.index');
+Route::get('/turismo/{slug}', [PageController::class, 'tourism'])->name('tourism.show');
 Route::get('/pagina/{slug}', [PageController::class, 'show'])->name('pages.show');
 
 Route::get('/agenda', [EventController::class, 'index'])->name('events.index');
 Route::get('/agenda/{event:slug}/calendario.ics', [EventController::class, 'ics'])->name('events.ics');
-Route::get('/turismo', [PageController::class, 'tourismIndex'])->name('tourism.index');
-Route::get('/turismo/{slug}', [PageController::class, 'tourism'])->name('tourism.show');
 Route::get('/agenda/{event:slug}', [EventController::class, 'show'])->name('events.show');
 
 Route::get('/classificados', [ClassifiedController::class, 'index'])->name('classifieds.index');
@@ -57,14 +61,14 @@ Route::middleware('auth')->prefix('dashboard/classifieds')->name('dashboard.clas
     Route::put('/{classified:slug}', [DashboardClassifiedController::class, 'update'])->middleware('throttle:classified-submissions')->name('update');
     Route::patch('/{classified:slug}/renew', [DashboardClassifiedController::class, 'renew'])->name('renew');
     Route::patch('/{classified:slug}/close', [DashboardClassifiedController::class, 'close'])->name('close');
+    Route::patch('/{classified:slug}/pause', [DashboardClassifiedController::class, 'pause'])->name('pause');
+    Route::patch('/{classified:slug}/unpause', [DashboardClassifiedController::class, 'unpause'])->name('unpause');
     Route::delete('/{classified:slug}', [DashboardClassifiedController::class, 'destroy'])->name('destroy');
 });
 
 Route::get('/dashboard', OverviewController::class)->middleware(['auth', 'verified'])->name('dashboard');
 
 Route::middleware('auth')->group(function () {
-    Route::patch('/{classified:slug}/pause', [DashboardClassifiedController::class, 'pause'])->name('pause');
-    Route::patch('/{classified:slug}/unpause', [DashboardClassifiedController::class, 'unpause'])->name('unpause');
     Route::get('/profile', [ProfileController::class, 'edit'])->name('profile.edit');
     Route::patch('/profile', [ProfileController::class, 'update'])->name('profile.update');
     Route::delete('/profile', [ProfileController::class, 'destroy'])->name('profile.destroy');
