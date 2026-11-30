@@ -40,7 +40,7 @@ class NewContactMessage extends Notification implements ShouldQueue
             ->line("De: {$this->contact->name} <{$this->contact->email}>")
             ->line("Assunto: {$this->contact->subject->label()}")
             ->line(new HtmlString(nl2br(e($this->contact->message))))
-            ->action('Ver no admin', url('/admin/contatos'))
+            ->action('Ver no admin', route('admin.contacts.index'))
             ->line('Para responder, use "Responder" no seu e-mail: a resposta vai direto para quem escreveu.');
     }
 }

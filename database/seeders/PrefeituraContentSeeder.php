@@ -118,7 +118,7 @@ Dois dos destaques do turismo local apontados pela Prefeitura.
 
 Uma das festas mais tradicionais da cidade, divulgada pela Prefeitura entre os destaques do turismo de Jarinu. Acompanhe as datas na [Agenda](/agenda).
 
-> Conhece a história de algum desses lugares ou tem fotos antigas de Jarinu? Ajude a contar essa história — fale com a equipe do Tem em Jarinu.
+> Conhece a história de algum desses lugares ou tem fotos antigas de Jarinu? Ajude a contar essa história — [fale com a equipe do Tem em Jarinu](/contato).
 MD,
             ],
         ];

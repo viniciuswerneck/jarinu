@@ -43,16 +43,15 @@
                         </ul>
                     </div>
                     @php($institutionalPages = \App\Models\Page::query()->published()->section(\App\Models\Page::SECTION_INSTITUTIONAL)->get(['id', 'section', 'title', 'slug']))
-                    @if ($institutionalPages->isNotEmpty())
-                        <div>
-                            <h3 class="text-sm font-semibold text-sun-300">Tem em Jarinu</h3>
-                            <ul class="mt-4 space-y-3 text-sm">
-                                @foreach ($institutionalPages as $institutionalPage)
-                                    <li><a href="{{ $institutionalPage->url() }}" class="transition hover:text-white">{{ $institutionalPage->title }}</a></li>
-                                @endforeach
-                            </ul>
-                        </div>
-                    @endif
+                    <div>
+                        <h3 class="text-sm font-semibold text-sun-300">Tem em Jarinu</h3>
+                        <ul class="mt-4 space-y-3 text-sm">
+                            @foreach ($institutionalPages as $institutionalPage)
+                                <li><a href="{{ $institutionalPage->url() }}" class="transition hover:text-white">{{ $institutionalPage->title }}</a></li>
+                            @endforeach
+                            <li><a href="{{ route('contact.create') }}" class="transition hover:text-white">Fale com a gente</a></li>
+                        </ul>
+                    </div>
                 </div>
             </div>
 

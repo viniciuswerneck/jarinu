@@ -6,6 +6,7 @@ use App\Http\Controllers\Admin\BusinessCorrectionController as AdminBusinessCorr
 use App\Http\Controllers\Admin\BusinessReviewController as AdminBusinessReviewController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ClassifiedController as AdminClassifiedController;
+use App\Http\Controllers\Admin\ContactMessageController as AdminContactMessageController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
@@ -122,6 +123,8 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::patch('reviews/{review}/reject', [AdminBusinessReviewController::class, 'reject'])->name('reviews.reject');
     Route::get('corrections', [AdminBusinessCorrectionController::class, 'index'])->name('corrections.index');
     Route::patch('corrections/{correction}/resolve', [AdminBusinessCorrectionController::class, 'resolve'])->name('corrections.resolve');
+    Route::get('contatos', [AdminContactMessageController::class, 'index'])->name('contacts.index');
+    Route::patch('contatos/{message}/respondida', [AdminContactMessageController::class, 'answer'])->name('contacts.answer');
     Route::get('claims', [AdminBusinessClaimController::class, 'index'])->name('claims.index');
     Route::patch('claims/{claim}/approve', [AdminBusinessClaimController::class, 'approve'])->name('claims.approve');
     Route::patch('claims/{claim}/reject', [AdminBusinessClaimController::class, 'reject'])->name('claims.reject');
