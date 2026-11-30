@@ -57,7 +57,7 @@
                                     <p class="truncate text-sm text-slate-500">{{ $item['detail'] }}</p>
                                 @endif
                             </div>
-                            <time datetime="{{ $item['waiting_since']->toIso8601String() }}" class="hidden shrink-0 text-xs text-slate-500 sm:block">
+                            <time datetime="{{ $item['waiting_since']->toIso8601String() }}" class="shrink-0 text-xs text-slate-500">
                                 {{ $item['waiting_since']->locale('pt_BR')->diffForHumans() }}
                             </time>
                             <x-admin.action-button type="view" :href="$item['url']" :label="'Ver: '.$item['title']" class="shrink-0" />

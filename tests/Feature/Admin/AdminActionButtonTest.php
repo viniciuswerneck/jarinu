@@ -17,7 +17,7 @@ it('renders view, edit and delete as labelled icon buttons', function () {
     expect($html)->toContain('aria-label="Ver Padaria Sol"')
         ->and($html)->toContain('aria-label="Editar Padaria Sol"')
         ->and($html)->toContain('aria-label="Apagar Padaria Sol"')
-        ->and($html)->toContain("return confirm('Apagar esta empresa? Não dá para desfazer.')")
+        ->and($html)->toContain('return confirm('.\Illuminate\Support\Js::from('Apagar esta empresa? Não dá para desfazer.').')')
         ->and($html)->not->toContain('>Editar</a>');
 });
 
@@ -37,4 +37,23 @@ it('still deletes through the icon button', function () {
     $business = Business::factory()->create(['is_claimed' => false]);
     $this->actingAs(actionAdmin())->delete(route('admin.businesses.destroy', $business))->assertRedirect();
     expect(Business::find($business->id))->toBeNull();
+});
+
+it('keeps the delete confirmation working when the message has an apostrophe', function () {
+    $html = \Illuminate\Support\Facades\Blade::render(
+        '<x-admin.action-button type="delete" action="/x" label="Apagar" :confirm="$msg" />',
+        ['msg' => "Apagar a 'Loja'?"]
+    );
+
+    expect($html)->toContain('return confirm('.\Illuminate\Support\Js::from("Apagar a 'Loja'?").')')
+        ->and(html_entity_decode($html, ENT_QUOTES))->not->toContain("confirm('Apagar a 'Loja'?')");
+});
+
+it('keeps the text next to the icon on the classified delete button', function () {
+    \App\Models\Classified::factory()->create(['title' => 'Bicicleta aro 29']);
+
+    $html = $this->actingAs(actionAdmin())->get(route('admin.classifieds.index'))->getContent();
+
+    expect($html)->toContain('aria-label="Excluir definitivamente Bicicleta aro 29"')
+        ->and($html)->toMatch('/<svg[^>]*>.*?<\/svg>\s*Excluir definitivamente\s*<\/button>/s');
 });

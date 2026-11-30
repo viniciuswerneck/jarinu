@@ -74,3 +74,12 @@ it('shows pending counts in the sidebar on any admin page', function () {
 it('shows no badge when nothing is pending', function () {
     $this->actingAs(dashboardAdmin())->get('/admin')->assertDontSee('pendentes"', false)->assertDontSee('data-pending-dot', false);
 });
+
+it('shows how long each item has waited on phones too', function () {
+    \App\Models\ContactMessage::factory()->create(['status' => \App\Enums\ContactMessageStatus::NEW]);
+
+    $html = $this->actingAs(dashboardAdmin())->get('/admin')->getContent();
+
+    expect($html)->toMatch('/<time [^>]*class="[^"]*"/')
+        ->and($html)->not->toMatch('/<time [^>]*class="[^"]*\bhidden\b[^"]*"/');
+});
