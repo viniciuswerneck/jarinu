@@ -120,3 +120,20 @@ it('rejects unknown category types', function () {
         'slug' => 'noticias',
     ])->assertSessionHasErrors('type');
 });
+
+it('allows super admin to manage event categories', function () {
+    $admin = User::factory()->create();
+    $admin->forceFill(['role' => UserRole::SUPER_ADMIN])->save();
+
+    $this->actingAs($admin)->post(route('admin.categories.store'), [
+        'type' => 'event',
+        'name' => 'Festas',
+        'slug' => 'festas',
+        'is_active' => true,
+    ])->assertRedirect(route('admin.categories.index', ['tipo' => 'event']));
+
+    $this->actingAs($admin)->get(route('admin.categories.index', ['tipo' => 'event']))
+        ->assertOk()
+        ->assertSee('Festas')
+        ->assertSee('tipos de evento');
+});

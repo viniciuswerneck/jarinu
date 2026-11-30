@@ -14,6 +14,7 @@ class Category extends Model
     public const TYPES = [
         'guide' => 'Guia',
         'classified' => 'Classificados',
+        'event' => 'Agenda',
     ];
 
     /**

@@ -8,6 +8,7 @@ use App\Models\BusinessClaim;
 use App\Models\BusinessPost;
 use App\Models\Classified;
 use App\Models\ClassifiedImage;
+use App\Models\Event;
 use Database\Seeders\DemoSeeder;
 use Illuminate\Support\Facades\Storage;
 
@@ -28,6 +29,10 @@ it('seeds demo data idempotently', function () {
     expect(Classified::query()->whereNull('category_id')->count())->toBe(0);
     expect(ClassifiedImage::query()->count())->toBe(23);
     Storage::disk('public')->assertExists(ClassifiedImage::query()->firstOrFail()->path);
+
+    expect(Event::query()->published()->upcoming()->count())->toBe(8);
+    expect(Event::query()->past()->count())->toBe(2);
+    expect(Event::query()->whereNull('category_id')->count())->toBe(0);
 });
 
 it('refuses to run in production', function () {

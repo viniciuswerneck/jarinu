@@ -44,7 +44,17 @@ class CategorySeeder extends Seeder
             'Outros',
         ];
 
-        foreach (['guide' => $categories, 'classified' => $classifiedCategories] as $type => $names) {
+        $eventCategories = [
+            'Festas',
+            'Cultura',
+            'Esportes',
+            'Comunidade',
+            'Religioso',
+            'Feiras',
+            'Outros',
+        ];
+
+        foreach (['guide' => $categories, 'classified' => $classifiedCategories, 'event' => $eventCategories] as $type => $names) {
             foreach ($names as $name) {
                 Category::query()->updateOrCreate(
                     ['slug' => str($name)->slug()->toString(), 'type' => $type],

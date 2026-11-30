@@ -6,7 +6,7 @@
             <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-700">{{ \App\Models\Category::TYPES[$type] }}</p>
             <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-950">Nova categoria</h1>
             <p class="mt-2 max-w-2xl text-sm leading-6 text-slate-600">
-                {{ $type === 'guide' ? 'Cadastre uma categoria para organizar os comércios e serviços do guia.' : 'Cadastre uma categoria para os anúncios de classificados.' }}
+                {{ ['guide' => 'Cadastre uma categoria para organizar os comércios e serviços do guia.', 'classified' => 'Cadastre uma categoria para os anúncios de classificados.', 'event' => 'Cadastre um tipo de evento para a agenda.'][$type] }}
             </p>
         </div>
 

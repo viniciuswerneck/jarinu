@@ -12,6 +12,7 @@ use App\Models\Business;
 use App\Models\BusinessClaim;
 use App\Models\Category;
 use App\Models\Classified;
+use App\Models\Event;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
@@ -41,6 +42,7 @@ class DemoSeeder extends Seeder
         $this->seedPendingClaims($businesses, $users);
         $this->seedRegistrations($users);
         $this->seedClassifieds($users);
+        $this->seedEvents();
     }
 
     /**
@@ -339,6 +341,50 @@ class DemoSeeder extends Seeder
                         'position' => $position,
                     ]);
                 }
+            }
+        }
+    }
+
+    private function seedEvents(): void
+    {
+        $rows = [
+            ['festa-do-morango', 'Festa do Morango de Jarinu', 'festas', 12, 10, 22, 2, 'Recinto de Exposições', 'Av. Antônio Nicolau, s/n', 'Vila Primavera', 'Entrada gratuita', 'Associação dos Produtores Rurais', 'Barracas com doces e pratos de morango, feira de produtores, shows regionais à noite e parque para as crianças. Estacionamento no local.', true],
+            ['feira-do-produtor', 'Feira do Produtor Rural', 'feiras', 2, 7, 12, 0, 'Praça da Matriz', null, 'Centro', 'Gratuito', 'Secretaria de Agricultura', 'Frutas, verduras, queijos, mel e artesanato direto de quem produz em Jarinu. Toda primeira quinta do mês.', false],
+            ['corrida-rustica', 'Corrida Rústica 5K e 10K', 'esportes', 20, 7, 11, 0, 'Estrada do Campo Largo', 'Largada em frente à escola municipal', 'Campo Largo', 'Inscrição R$ 60', 'Clube de Corredores de Jarinu', 'Percursos de 5 e 10 km em estrada de terra com muito verde. Kit com camiseta e medalha para todos os concluintes.', true],
+            ['concerto-de-natal', 'Concerto de Natal da Banda Municipal', 'cultura', 25, 20, 22, 0, 'Igreja Matriz', 'Praça da Matriz', 'Centro', 'Gratuito', 'Banda Municipal', 'Repertório natalino com a Banda Municipal e o coral infantil. Chegue cedo para garantir lugar.', false],
+            ['mutirao-limpeza-rio', 'Mutirão de limpeza do Ribeirão', 'comunidade', 9, 8, 12, 0, 'Ponte do Pitangal', 'Estrada do Pitangal, km 2', 'Pitangal', 'Participação livre', 'Coletivo Jarinu Verde', 'Traga luvas, boné e garrafa de água. Os sacos e o café da manhã são por conta da organização.', false],
+            ['quermesse-santo-antonio', 'Quermesse de Santo Antônio', 'religioso', 33, 18, 23, 2, 'Salão Paroquial', 'Rua Santo Antônio, 300', 'Centro', 'Entrada gratuita', 'Paróquia Nossa Senhora do Carmo', 'Comidas típicas, bingo, correio elegante e quadrilha. Renda revertida para as obras sociais da paróquia.', false],
+            ['oficina-de-ceramica', 'Oficina de cerâmica para iniciantes', 'cultura', 5, 14, 17, 0, 'Casa de Cultura', 'Rua XV de Novembro, 410', 'Centro', 'R$ 40 (material incluso)', 'Ateliê Barro Bom', 'Aprenda as técnicas básicas de modelagem e leve sua peça para casa. Vagas limitadas, inscrição pelo telefone.', false],
+            ['torneio-de-futsal', 'Torneio de Futsal dos Bairros', 'esportes', 45, 9, 18, 6, 'Ginásio Municipal', 'Rua dos Esportes, 50', 'Jardim Sabiá', 'Gratuito para o público', 'Secretaria de Esportes', 'Times de todos os bairros disputam o troféu. Jogos aos sábados e domingos ao longo de uma semana.', false],
+            ['festa-junina-escola', 'Festa Junina da Escola Pequeno Saber', 'festas', -20, 15, 21, 0, 'Escola Pequeno Saber', 'Rua dos Ipês, 400', 'Jardim Sabiá', 'Entrada gratuita', 'Escola Pequeno Saber', 'Apresentações das turmas, barracas e muita pipoca. Evento aberto à comunidade.', false],
+            ['encontro-de-carros-antigos', 'Encontro de Carros Antigos', 'outros', -45, 9, 16, 0, 'Praça da Matriz', null, 'Centro', 'Gratuito', 'Clube do Fusca de Jarinu', 'Exposição de carros clássicos, food trucks e música dos anos 60.', false],
+        ];
+
+        foreach ($rows as $index => [$slug, $title, $categorySlug, $inDays, $startHour, $endHour, $extraDays, $location, $address, $neighborhood, $price, $organizer, $description, $featured]) {
+            $startsAt = now()->startOfDay()->addDays($inDays)->setTime($startHour, 0);
+
+            $event = Event::query()->updateOrCreate(
+                ['slug' => "demo-{$slug}"],
+                [
+                    'category_id' => Category::query()->where('type', 'event')->where('slug', $categorySlug)->value('id'),
+                    'created_by' => $this->reviewerId(),
+                    'title' => $title,
+                    'description' => $description,
+                    'starts_at' => $startsAt,
+                    'ends_at' => $startsAt->copy()->addDays($extraDays)->setTime($endHour, 0),
+                    'location_name' => $location,
+                    'address' => $address,
+                    'neighborhood' => $neighborhood,
+                    'price_info' => $price,
+                    'organizer' => $organizer,
+                    'contact' => sprintf('(11) 4000-%04d', 5000 + $index),
+                    'is_published' => true,
+                    'is_featured' => $featured,
+                ],
+            );
+
+            if (! $event->image_path) {
+                $event->update(['image_path' => $this->placeholderImage("events/{$event->id}/demo.jpg", $title, $index + 2)]);
             }
         }
     }

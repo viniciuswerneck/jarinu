@@ -92,7 +92,7 @@ Para ver o portal "cheio" no ambiente local:
 php artisan db:seed --class=DemoSeeder
 ```
 
-Cria 28 empresas fictícias publicadas em vários bairros e categorias, 7 delas já reivindicadas e com postagens, além de reivindicações e cadastros pendentes para testar a moderação no admin. Também cria 14 classificados com fotos ilustrativas (10 publicados, 2 em análise, 1 recusado e 1 encerrado). Os usuários de exemplo usam e-mails `@exemplo.com` (`ana@`, `carlos@`, `mariana@`, `juliana@`, `roberto@`, `pedro@`, `fernanda@`, `lucas@`) com a senha `password`. Pode rodar mais de uma vez sem duplicar; o seeder se recusa a rodar em produção.
+Cria 28 empresas fictícias publicadas em vários bairros e categorias, 7 delas já reivindicadas e com postagens, além de reivindicações e cadastros pendentes para testar a moderação no admin. Também cria 14 classificados com fotos ilustrativas (10 publicados, 2 em análise, 1 recusado e 1 encerrado) e 10 eventos na agenda (8 próximos, 2 já realizados). Os usuários de exemplo usam e-mails `@exemplo.com` (`ana@`, `carlos@`, `mariana@`, `juliana@`, `roberto@`, `pedro@`, `fernanda@`, `lucas@`) com a senha `password`. Pode rodar mais de uma vez sem duplicar; o seeder se recusa a rodar em produção.
 
 ### 4. Iniciar a aplicação
 
@@ -173,6 +173,12 @@ OSM_JARINU_RADIUS=5000
 2. Todo anúncio novo ou editado entra **em análise** e só aparece em `/classificados` depois de aprovado em **Administração → Classificados**. A recusa exige um motivo, que aparece para quem anunciou.
 3. Publicado, o anúncio fica no ar por 30 dias. Nos últimos 7 dias (ou depois de expirar) pode ser renovado por mais 30. A pessoa pode marcá-lo como vendido ou excluí-lo a qualquer momento.
 4. As categorias de classificados são gerenciadas em **Administração → Categorias → Classificados**.
+
+## Agenda
+
+- Eventos são cadastrados só pelo admin em **Administração → Agenda** (`/admin/events`): título, início/término, local, categoria, entrada, organizador/contato, link e imagem de capa. Podem ficar como rascunho e ser marcados como destaque.
+- O público vê `/agenda` com os próximos eventos agrupados por mês (eventos em andamento continuam aparecendo até o término) e a aba de eventos anteriores. Cada evento tem link "Ver no mapa" (OpenStreetMap) e "Adicionar ao calendário" (arquivo `.ics`).
+- Os tipos de evento ficam em **Administração → Categorias → Agenda**.
 
 ## Estrutura inicial
 

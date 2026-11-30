@@ -5,12 +5,14 @@ use App\Http\Controllers\Admin\BusinessController as AdminBusinessController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ClassifiedController as AdminClassifiedController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\BusinessClaimController;
 use App\Http\Controllers\BusinessController;
 use App\Http\Controllers\ClassifiedController;
 use App\Http\Controllers\Dashboard\BusinessPostController;
 use App\Http\Controllers\Dashboard\BusinessProfileController;
 use App\Http\Controllers\Dashboard\ClassifiedController as DashboardClassifiedController;
+use App\Http\Controllers\EventController;
 use App\Http\Controllers\GuideController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -31,6 +33,10 @@ Route::middleware('auth')->group(function () {
         ->name('businesses.claims.store');
 });
 Route::get('/guia/{business:slug}', [BusinessController::class, 'show'])->name('guide.show');
+
+Route::get('/agenda', [EventController::class, 'index'])->name('events.index');
+Route::get('/agenda/{event:slug}/calendario.ics', [EventController::class, 'ics'])->name('events.ics');
+Route::get('/agenda/{event:slug}', [EventController::class, 'show'])->name('events.show');
 
 Route::get('/classificados', [ClassifiedController::class, 'index'])->name('classifieds.index');
 Route::get('/classificados/{classified:slug}', [ClassifiedController::class, 'show'])->name('classifieds.show');
@@ -74,6 +80,7 @@ Route::get('/admin', DashboardController::class)
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('categories', CategoryController::class)->except('show');
     Route::resource('businesses', AdminBusinessController::class)->only(['index', 'edit', 'update']);
+    Route::resource('events', AdminEventController::class)->except('show');
     Route::get('classifieds', [AdminClassifiedController::class, 'index'])->name('classifieds.index');
     Route::patch('classifieds/{classified:slug}/approve', [AdminClassifiedController::class, 'approve'])->name('classifieds.approve');
     Route::patch('classifieds/{classified:slug}/reject', [AdminClassifiedController::class, 'reject'])->name('classifieds.reject');
