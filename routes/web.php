@@ -2,12 +2,17 @@
 
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
+use App\Http\Controllers\BusinessController;
+use App\Http\Controllers\GuideController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
 
 Route::get('/', function () {
     return view('home');
 })->name('home');
+
+Route::get('/guia', [GuideController::class, 'index'])->name('guide.index');
+Route::get('/guia/{business:slug}', [BusinessController::class, 'show'])->name('guide.show');
 
 Route::get('/dashboard', function () {
     return view('dashboard');

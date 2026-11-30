@@ -18,7 +18,7 @@
                 <div>
                     <h3 class="text-sm font-semibold text-slate-900">Navegação</h3>
                     <ul class="mt-4 space-y-3 text-sm text-slate-600">
-                        <li><a href="#guia" class="transition hover:text-brand-800">Guia</a></li>
+                        <li><a href="{{ route('guide.index') }}" class="transition hover:text-brand-800">Guia</a></li>
                         <li><a href="#agenda" class="transition hover:text-brand-800">Agenda</a></li>
                         <li><a href="#classificados" class="transition hover:text-brand-800">Classificados</a></li>
                         <li><a href="#historia" class="transition hover:text-brand-800">História</a></li>

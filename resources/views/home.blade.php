@@ -14,7 +14,7 @@
                     Encontre comércios e serviços, acompanhe a agenda da cidade, descubra classificados e conheça a história de Jarinu com a confiança de um portal feito para a comunidade.
                 </p>
 
-                <form action="#" method="GET" role="search" class="mt-10 max-w-2xl">
+                <form action="{{ route('guide.index') }}" method="GET" role="search" class="mt-10 max-w-2xl">
                     <label for="busca-portal" class="sr-only">O que você procura em Jarinu?</label>
                     <div class="flex flex-col gap-3 sm:flex-row">
                         <div class="relative flex-1">
@@ -53,37 +53,43 @@
     {{-- Guia --}}
     <section id="guia" class="py-20 sm:py-24">
         <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-            <div class="max-w-2xl">
-                <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-700">Guia</p>
-                <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Comércios e serviços de Jarinu</h2>
-                <p class="mt-4 text-base leading-7 text-slate-600">Um guia prático para encontrar empresas, profissionais e serviços perto de você.</p>
+            <div class="flex flex-col gap-4 sm:flex-row sm:items-end sm:justify-between">
+                <div class="max-w-2xl">
+                    <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-700">Guia</p>
+                    <h2 class="mt-3 text-3xl font-bold tracking-tight text-slate-950 sm:text-4xl">Comércios e serviços de Jarinu</h2>
+                    <p class="mt-4 text-base leading-7 text-slate-600">Um guia prático para encontrar empresas, profissionais e serviços perto de você.</p>
+                </div>
+                <a href="{{ route('guide.index') }}" class="inline-flex items-center text-sm font-semibold text-brand-700 hover:text-brand-800">
+                    Ver guia completo
+                    <svg class="ml-1.5 h-4 w-4" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 4.5 21 12m0 0-7.5 7.5M21 12H3" /></svg>
+                </a>
             </div>
 
             <div class="mt-10 grid gap-6 md:grid-cols-3">
-                <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <a href="{{ route('guide.index') }}" class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-brand-200 hover:shadow-md">
                     <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
                         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M13.5 21v-7.5a.75.75 0 0 1 .75-.75h3a.75.75 0 0 1 .75.75V21m-4.5 0H2.36m11.14 0H18m0 0h3.64m-1.39 0V9.349M3.75 21V9.349m0 0a3.001 3.001 0 0 0 3.75-.615A2.993 2.993 0 0 0 9.75 9.75c.896 0 1.7-.393 2.25-1.016a2.993 2.993 0 0 0 2.25 1.016c.896 0 1.7-.393 2.25-1.015a3.001 3.001 0 0 0 3.75.614m-16.5 0a3.004 3.004 0 0 1-.621-4.72l1.189-1.19A1.5 1.5 0 0 1 5.378 3h13.243a1.5 1.5 0 0 1 1.06.44l1.19 1.189a3 3 0 0 1-.621 4.72M6.75 18h3.75a.75.75 0 0 0 .75-.75V13.5a.75.75 0 0 0-.75-.75H6.75a.75.75 0 0 0-.75.75v3.75c0 .414.336.75.75.75Z" /></svg>
                     </div>
-                    <h3 class="mt-5 text-lg font-semibold text-slate-900">Comércio local</h3>
+                    <h3 class="mt-5 text-lg font-semibold text-slate-900 group-hover:text-brand-800">Comércio local</h3>
                     <p class="mt-2 text-sm leading-6 text-slate-600">Mercados, farmácias, lojas e estabelecimentos essenciais da cidade.</p>
-                    <p class="mt-4 text-sm font-medium text-brand-700">Em breve</p>
-                </article>
-                <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <p class="mt-4 text-sm font-medium text-brand-700">Explorar guia</p>
+                </a>
+                <a href="{{ route('guide.index') }}" class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-brand-200 hover:shadow-md">
                     <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
                         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M11.42 15.17 17.25 21A2.652 2.652 0 0 0 21 17.25l-5.877-5.877M11.42 15.17l2.496-3.03c.317-.384.74-.626 1.208-.766M11.42 15.17l-4.655 5.653a2.548 2.548 0 1 1-3.586-3.586l6.837-5.63m5.108-.233c.55-.164 1.163-.188 1.743-.14a4.5 4.5 0 0 0 4.486-6.336l-3.276 3.277a3.004 3.004 0 0 1-2.25-2.25l3.276-3.276a4.5 4.5 0 0 0-6.336 4.486c.049.58.025 1.194-.14 1.743" /></svg>
                     </div>
-                    <h3 class="mt-5 text-lg font-semibold text-slate-900">Serviços</h3>
+                    <h3 class="mt-5 text-lg font-semibold text-slate-900 group-hover:text-brand-800">Serviços</h3>
                     <p class="mt-2 text-sm leading-6 text-slate-600">Profissionais e prestadores de serviço para o dia a dia.</p>
-                    <p class="mt-4 text-sm font-medium text-brand-700">Em breve</p>
-                </article>
-                <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                    <p class="mt-4 text-sm font-medium text-brand-700">Explorar guia</p>
+                </a>
+                <a href="{{ route('guide.index') }}" class="group rounded-2xl border border-slate-200 bg-white p-6 shadow-sm transition hover:border-brand-200 hover:shadow-md">
                     <div class="flex h-11 w-11 items-center justify-center rounded-lg bg-brand-50 text-brand-700">
                         <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" d="M15 10.5a3 3 0 1 1-6 0 3 3 0 0 1 6 0Z" /><path stroke-linecap="round" stroke-linejoin="round" d="M19.5 10.5c0 7.142-7.5 11.25-7.5 11.25S4.5 17.642 4.5 10.5a7.5 7.5 0 1 1 15 0Z" /></svg>
                     </div>
-                    <h3 class="mt-5 text-lg font-semibold text-slate-900">Endereços e contato</h3>
+                    <h3 class="mt-5 text-lg font-semibold text-slate-900 group-hover:text-brand-800">Endereços e contato</h3>
                     <p class="mt-2 text-sm leading-6 text-slate-600">Informações úteis para você chegar rápido e falar com a empresa.</p>
-                    <p class="mt-4 text-sm font-medium text-brand-700">Em breve</p>
-                </article>
+                    <p class="mt-4 text-sm font-medium text-brand-700">Explorar guia</p>
+                </a>
             </div>
         </div>
     </section>
