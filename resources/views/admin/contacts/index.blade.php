@@ -29,7 +29,7 @@
         <section class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-sm">
             <ul class="divide-y divide-slate-100">
                 @forelse ($messages as $message)
-                    <li class="flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-start sm:justify-between">
+                    <li id="contact-{{ $message->id }}" class="scroll-mt-24 flex flex-col gap-4 px-6 py-5 sm:flex-row sm:items-start sm:justify-between">
                         <div class="min-w-0 text-sm">
                             <div class="flex flex-wrap items-center gap-x-3 gap-y-1">
                                 <span class="font-semibold text-slate-900">{{ $message->name }}</span>

@@ -41,7 +41,7 @@
                     </thead>
                     <tbody class="divide-y divide-slate-100 bg-white">
                         @forelse ($claims as $claim)
-                            <tr class="align-top">
+                            <tr id="claim-{{ $claim->id }}" class="scroll-mt-24 align-top">
                                 <td class="px-6 py-4 text-sm">
                                     <div class="font-medium text-slate-900">{{ $claim->business->name }}</div>
                                     <div class="mt-1 text-slate-500">{{ $claim->business->category?->name ?? 'Sem categoria' }}</div>

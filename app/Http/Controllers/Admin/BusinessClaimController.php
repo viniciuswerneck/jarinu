@@ -18,6 +18,9 @@ class BusinessClaimController extends Controller
     {
         $claims = BusinessClaim::query()
             ->with(['business.category', 'user', 'reviewer'])
+            // Pendentes primeiro (das mais antigas), para o link da fila do painel cair na primeira página.
+            ->orderByRaw('case when status = ? then 0 else 1 end', [BusinessClaimStatus::PENDING->value])
+            ->orderByRaw('case when status = ? then created_at end asc', [BusinessClaimStatus::PENDING->value])
             ->latest()
             ->paginate(20);
 

@@ -36,7 +36,7 @@
 
         <div class="space-y-4">
             @forelse ($classifieds as $classified)
-                <article class="rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
+                <article id="classified-{{ $classified->id }}" class="scroll-mt-24 rounded-2xl border border-slate-200 bg-white p-6 shadow-sm">
                     <div class="flex flex-col gap-6 lg:flex-row">
                         <div class="min-w-0 flex-1">
                             <div class="flex flex-wrap items-center gap-2 text-xs text-slate-500">
