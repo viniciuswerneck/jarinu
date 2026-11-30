@@ -96,7 +96,7 @@
                     <div class="flex items-center gap-3">
                         <button type="submit" class="inline-flex items-center justify-center rounded-md bg-brand-700 px-4 py-2.5 text-sm font-semibold text-white shadow-sm transition hover:bg-brand-800">Salvar alterações</button>
                         @if ($business->status === \App\Enums\BusinessStatus::PUBLISHED)
-                            <a href="{{ route('guide.show', $business) }}" class="inline-flex items-center justify-center rounded-md px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100">Ver no guia</a>
+                            <a href="{{ route('guide.show', $business) }}" class="inline-flex items-center justify-center gap-2 rounded-md px-4 py-2.5 text-sm font-semibold text-slate-700 transition hover:bg-slate-100"><x-admin.icon name="eye" class="h-5 w-5" />Ver no guia</a>
                         @endif
                     </div>
                 </form>
@@ -144,7 +144,7 @@
                             @csrf
                             @method('DELETE')
                             <input type="hidden" name="from" value="edit">
-                            <button type="submit" class="inline-flex items-center justify-center rounded-md bg-white px-4 py-2.5 text-sm font-semibold text-red-600 ring-1 ring-inset ring-red-200 transition hover:bg-red-50">Apagar empresa</button>
+                            <button type="submit" class="inline-flex items-center justify-center gap-2 rounded-md bg-white px-4 py-2.5 text-sm font-semibold text-red-600 ring-1 ring-inset ring-red-200 transition hover:bg-red-50"><x-admin.icon name="trash" class="h-5 w-5" />Apagar empresa</button>
                         </form>
                     @endif
                 </section>

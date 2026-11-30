@@ -60,7 +60,7 @@
                             <time datetime="{{ $item['waiting_since']->toIso8601String() }}" class="hidden shrink-0 text-xs text-slate-500 sm:block">
                                 {{ $item['waiting_since']->locale('pt_BR')->diffForHumans() }}
                             </time>
-                            <a href="{{ $item['url'] }}" class="shrink-0 text-sm font-semibold text-brand-700 hover:text-brand-800">Ver</a>
+                            <x-admin.action-button type="view" :href="$item['url']" :label="'Ver: '.$item['title']" class="shrink-0" />
                         </li>
                     @endforeach
                 </ul>

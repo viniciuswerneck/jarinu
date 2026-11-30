@@ -96,11 +96,7 @@
                                 </form>
                             @endif
 
-                            <form method="POST" action="{{ route('admin.classifieds.destroy', $classified) }}" onsubmit="return confirm('Excluir definitivamente este anúncio e suas fotos?')">
-                                @csrf
-                                @method('DELETE')
-                                <button type="submit" class="text-sm font-semibold text-red-600 hover:text-red-700">Excluir definitivamente</button>
-                            </form>
+                            <x-admin.action-button type="delete" :action="route('admin.classifieds.destroy', $classified)" :label="'Apagar '.$classified->title" confirm="Excluir definitivamente este anúncio e suas fotos?" />
                         </div>
                     </div>
                 </article>

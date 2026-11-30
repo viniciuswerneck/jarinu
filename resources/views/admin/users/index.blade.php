@@ -71,13 +71,9 @@
                                 <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-500">{{ $user->created_at->format('d/m/Y') }}</td>
                                 <td class="px-6 py-4 text-right text-sm">
                                     <div class="flex justify-end gap-3">
-                                        <a href="{{ route('admin.users.edit', $user) }}" class="font-semibold text-brand-700 hover:text-brand-800">Editar</a>
+                                        <x-admin.action-button type="edit" :href="route('admin.users.edit', $user)" :label="'Editar '.$user->name" />
                                         @unless ($user->is(auth()->user()))
-                                            <form method="POST" action="{{ route('admin.users.destroy', $user) }}" onsubmit="return confirm('Apagar esta conta? Os classificados e avaliações dela também serão apagados. Não dá para desfazer.')">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="font-semibold text-red-600 hover:text-red-700">Apagar</button>
-                                            </form>
+                                            <x-admin.action-button type="delete" :action="route('admin.users.destroy', $user)" :label="'Apagar '.$user->name" confirm="Apagar esta conta? Os classificados e avaliações dela também serão apagados. Não dá para desfazer." />
                                         @endunless
                                     </div>
                                 </td>

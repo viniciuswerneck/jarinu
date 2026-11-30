@@ -51,13 +51,9 @@
                                 <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-600">{{ $page->updated_at->format('d/m/Y') }}{{ $page->editor ? ' · '.$page->editor->name : '' }}</td>
                                 <td class="whitespace-nowrap px-6 py-4 text-right text-sm">
                                     <div class="flex items-center justify-end gap-3">
-                                        <a href="{{ $page->url() }}" class="font-semibold text-slate-600 hover:text-slate-900">Ver</a>
-                                        <a href="{{ route('admin.pages.edit', $page) }}" class="font-semibold text-brand-700 hover:text-brand-800">Editar</a>
-                                        <form method="POST" action="{{ route('admin.pages.destroy', $page) }}" onsubmit="return confirm('Remover esta página?')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="font-semibold text-red-600 hover:text-red-700">Remover</button>
-                                        </form>
+                                        <x-admin.action-button type="view" :href="$page->url()" :label="'Ver '.$page->title" />
+                                        <x-admin.action-button type="edit" :href="route('admin.pages.edit', $page)" :label="'Editar '.$page->title" />
+                                        <x-admin.action-button type="delete" :action="route('admin.pages.destroy', $page)" :label="'Apagar '.$page->title" confirm="Remover esta página?" />
                                     </div>
                                 </td>
                             </tr>

@@ -52,13 +52,9 @@
                                 </td>
                                 <td class="whitespace-nowrap px-6 py-4 text-right text-sm">
                                     <div class="flex items-center justify-end gap-3">
-                                        <a href="{{ route('events.show', $event) }}" class="font-semibold text-slate-600 hover:text-slate-900">Ver</a>
-                                        <a href="{{ route('admin.events.edit', $event) }}" class="font-semibold text-brand-700 hover:text-brand-800">Editar</a>
-                                        <form method="POST" action="{{ route('admin.events.destroy', $event) }}" onsubmit="return confirm('Remover este evento?')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="font-semibold text-red-600 hover:text-red-700">Remover</button>
-                                        </form>
+                                        <x-admin.action-button type="view" :href="route('events.show', $event)" :label="'Ver '.$event->title" />
+                                        <x-admin.action-button type="edit" :href="route('admin.events.edit', $event)" :label="'Editar '.$event->title" />
+                                        <x-admin.action-button type="delete" :action="route('admin.events.destroy', $event)" :label="'Apagar '.$event->title" confirm="Remover este evento?" />
                                     </div>
                                 </td>
                             </tr>

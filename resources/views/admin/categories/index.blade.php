@@ -59,12 +59,8 @@
                                 </td>
                                 <td class="whitespace-nowrap px-6 py-4 text-right text-sm">
                                     <div class="flex items-center justify-end gap-3">
-                                        <a href="{{ route('admin.categories.edit', $category) }}" class="font-semibold text-brand-700 hover:text-brand-800">Editar</a>
-                                        <form method="POST" action="{{ route('admin.categories.destroy', $category) }}" onsubmit="return confirm('Remover esta categoria?')">
-                                            @csrf
-                                            @method('DELETE')
-                                            <button type="submit" class="font-semibold text-red-600 hover:text-red-700">Remover</button>
-                                        </form>
+                                        <x-admin.action-button type="edit" :href="route('admin.categories.edit', $category)" :label="'Editar '.$category->name" />
+                                        <x-admin.action-button type="delete" :action="route('admin.categories.destroy', $category)" :label="'Apagar '.$category->name" confirm="Remover esta categoria?" />
                                     </div>
                                 </td>
                             </tr>

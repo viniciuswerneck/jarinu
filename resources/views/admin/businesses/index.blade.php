@@ -125,7 +125,7 @@
                                 <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-600">{{ ($business->source || $business->osm_id) ? 'Importado' : 'Cadastro' }}</td>
                                 <td class="whitespace-nowrap px-6 py-4 text-right text-sm">
                                     <div class="flex items-center justify-end gap-3">
-                                        <a href="{{ route('guide.show', $business) }}" target="_blank" class="font-semibold text-slate-600 hover:text-slate-900">Ver</a>
+                                        <x-admin.action-button type="view" :href="route('guide.show', $business)" :label="'Ver '.$business->name" target="_blank" />
                                         @if ($business->status !== \App\Enums\BusinessStatus::PUBLISHED)
                                             <form method="POST" action="{{ route('admin.businesses.publish', $business) }}">
                                                 @csrf
@@ -133,13 +133,9 @@
                                                 <button type="submit" class="font-semibold text-green-700 hover:text-green-800">Publicar</button>
                                             </form>
                                         @endif
-                                        <a href="{{ route('admin.businesses.edit', $business) }}" class="font-semibold text-brand-700 hover:text-brand-800">Editar</a>
+                                        <x-admin.action-button type="edit" :href="route('admin.businesses.edit', $business)" :label="'Editar '.$business->name" />
                                         @unless ($business->is_claimed)
-                                            <form method="POST" action="{{ route('admin.businesses.destroy', $business) }}" onsubmit="return confirm('Apagar esta empresa? Não dá para desfazer.')">
-                                                @csrf
-                                                @method('DELETE')
-                                                <button type="submit" class="font-semibold text-red-600 hover:text-red-700">Apagar</button>
-                                            </form>
+                                            <x-admin.action-button type="delete" :action="route('admin.businesses.destroy', $business)" :label="'Apagar '.$business->name" confirm="Apagar esta empresa? Não dá para desfazer." />
                                         @endunless
                                     </div>
                                 </td>
