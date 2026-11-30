@@ -1,0 +1,17 @@
+# Reserva para hospedagem compartilhada (Hostinger): se o projeto inteiro for
+# enviado para dentro de public_html, isto manda tudo para public/ e bloqueia
+# o acesso direto a arquivos internos (.env, composer.json, storage...).
+# O jeito recomendado é public_html ser um link para public/ (deploy/hostinger.sh);
+# nesse caso este arquivo fica fora do alcance da web e não faz nada.
+
+Options -Indexes
+
+<FilesMatch "^\.|\.(env|log|sql|sqlite|json|lock|md|xml|yml|yaml|neon|dist|sh)$|^(artisan|composer\.(json|lock)|package(-lock)?\.json|phpunit\.xml)$">
+    Require all denied
+</FilesMatch>
+
+<IfModule mod_rewrite.c>
+    RewriteEngine On
+    RewriteCond %{REQUEST_URI} !^/public/
+    RewriteRule ^(.*)$ public/$1 [L]
+</IfModule>
