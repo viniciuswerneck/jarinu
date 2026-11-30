@@ -81,6 +81,16 @@ Crie o banco `portal_jarinu` no MySQL e depois execute:
 php artisan migrate --seed
 ```
 
+### 3.1 (Opcional) Dados fictícios de demonstração
+
+Para ver o portal "cheio" no ambiente local:
+
+```bash
+php artisan db:seed --class=DemoSeeder
+```
+
+Cria 28 empresas fictícias publicadas em vários bairros e categorias, 7 delas já reivindicadas e com postagens, além de reivindicações e cadastros pendentes para testar a moderação no admin. Os usuários de exemplo usam e-mails `@exemplo.com` (`ana@`, `carlos@`, `mariana@`, `juliana@`, `roberto@`, `pedro@`, `fernanda@`, `lucas@`) com a senha `password`. Pode rodar mais de uma vez sem duplicar; o seeder se recusa a rodar em produção.
+
 ### 4. Iniciar a aplicação
 
 Em um terminal:
