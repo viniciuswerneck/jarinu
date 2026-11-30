@@ -51,6 +51,13 @@
         <x-public.hills tone="blend" class="absolute inset-x-0 bottom-0 h-14 sm:h-20" />
     </section>
 
+    @if ($business->status !== \App\Enums\BusinessStatus::PUBLISHED)
+        <div class="bg-amber-100 px-4 py-3 text-center text-sm font-semibold text-amber-900" role="status">
+            Esta empresa não está publicada ({{ ['draft' => 'rascunho', 'rejected' => 'recusada'][$business->status->value] ?? $business->status->value }}). Só administradores veem esta página.
+            <a href="{{ route('admin.businesses.index', ['status' => $business->status->value]) }}" class="underline">Voltar para a moderação</a>
+        </div>
+    @endif
+
     <section class="pb-16">
         @if (! $business->is_claimed && ($business->source || $business->osm_id))
             <div class="relative z-10 mx-auto max-w-7xl px-4 pb-6 sm:px-6 lg:-mt-6 lg:px-8">

@@ -113,7 +113,9 @@ Route::get('/admin', DashboardController::class)
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('categories', CategoryController::class)->except('show');
-    Route::resource('businesses', AdminBusinessController::class)->only(['index', 'edit', 'update']);
+    Route::post('businesses/lote', [AdminBusinessController::class, 'bulk'])->name('businesses.bulk');
+    Route::patch('businesses/{business}/publicar', [AdminBusinessController::class, 'publish'])->name('businesses.publish');
+    Route::resource('businesses', AdminBusinessController::class)->only(['index', 'edit', 'update', 'destroy']);
     Route::resource('events', AdminEventController::class)->except('show');
     Route::resource('pages', AdminPageController::class)->except('show');
     Route::get('classifieds', [AdminClassifiedController::class, 'index'])->name('classifieds.index');
