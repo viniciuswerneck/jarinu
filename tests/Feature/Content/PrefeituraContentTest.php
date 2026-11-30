@@ -37,8 +37,9 @@ it('shows the data source and the services page publicly', function () {
 
     $this->get(route('guide.show', $business))
         ->assertOk()
-        ->assertSee('Prefeitura de Jarinu (Turismo)')
-        ->assertSee('https://www.jarinu.sp.gov.br/turismo/gastronomia', false);
+        ->assertSee('Perfil criado automaticamente a partir de dados públicos da internet')
+        ->assertDontSee('Prefeitura de Jarinu (Turismo)')
+        ->assertDontSee('https://www.jarinu.sp.gov.br/turismo/gastronomia', false);
 
     $this->get(route('pages.show', 'servicos'))
         ->assertOk()
