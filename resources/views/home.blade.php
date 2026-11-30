@@ -35,7 +35,7 @@
                         @foreach ($guideCategories as $category)
                             @php($style = $category->style())
                             <a href="{{ route('guide.index', ['categoria' => $category->slug]) }}" class="group inline-flex items-center gap-2 rounded-full bg-white/90 py-1.5 pl-1.5 pr-4 text-sm font-semibold text-slate-700 shadow-sm ring-1 ring-black/5 transition-[transform,box-shadow] duration-200 ease-out-strong hover:-translate-y-0.5 hover:shadow-md active:scale-[0.98]">
-                                <span class="flex h-7 w-7 items-center justify-center rounded-full {{ $style['bg'] }} text-white"><x-icon :name="$style['icon']" class="h-4 w-4" /></span>
+                                <span class="flex h-7 w-7 items-center justify-center rounded-full {{ $style['bg'] }} text-white"><x-fa :name="$style['icon']" class="h-4 w-4" /></span>
                                 {{ $category->name }}
                             </a>
                         @endforeach

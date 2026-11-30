@@ -9,7 +9,7 @@
     <div class="min-w-0 flex-1 p-5 sm:p-6">
         <div class="flex flex-wrap items-center gap-2">
             @if ($event->category)
-                <span class="inline-flex items-center gap-1.5 rounded-full {{ $style['soft'] }} px-2.5 py-1 text-xs font-semibold {{ $style['text'] }}"><x-icon :name="$style['icon']" class="h-3.5 w-3.5" />{{ $event->category->name }}</span>
+                <span class="inline-flex items-center gap-1.5 rounded-full {{ $style['soft'] }} px-2.5 py-1 text-xs font-semibold {{ $style['text'] }}"><x-fa :name="$style['icon']" class="h-3.5 w-3.5" />{{ $event->category->name }}</span>
             @endif
             @if ($event->is_featured)
                 <span class="rounded-full bg-sun-400 px-2.5 py-1 text-xs font-bold text-brand-950">Destaque</span>

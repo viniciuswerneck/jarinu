@@ -26,7 +26,7 @@
                 <div class="min-w-0">
                     <div class="flex flex-wrap gap-2">
                         @if ($event->category)
-                            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-semibold text-white"><x-icon :name="$style['icon']" class="h-3.5 w-3.5" />{{ $event->category->name }}</span>
+                            <span class="inline-flex items-center gap-1.5 rounded-full bg-white/20 px-3 py-1 text-xs font-semibold text-white"><x-fa :name="$style['icon']" class="h-3.5 w-3.5" />{{ $event->category->name }}</span>
                         @endif
                         @if ($event->is_featured)
                             <span class="rounded-full bg-sun-400 px-3 py-1 text-xs font-bold text-brand-950">Destaque</span>

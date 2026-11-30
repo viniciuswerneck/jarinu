@@ -24,7 +24,7 @@
             <div class="mt-6 flex flex-wrap gap-2">
                 @foreach ($categories->take(10) as $category)
                     @php($style = $category->style())
-                    <a href="{{ route('guide.index', ['categoria' => $category->slug]) }}" class="{{ $categorySlug === $category->slug ? $style['bg'].' text-white' : 'bg-white/90 text-slate-700 ring-1 ring-black/5 hover:bg-white' }} inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition"><x-icon :name="$style['icon']" class="h-3.5 w-3.5" />{{ $category->name }}</a>
+                    <a href="{{ route('guide.index', ['categoria' => $category->slug]) }}" class="{{ $categorySlug === $category->slug ? $style['bg'].' text-white' : 'bg-white/90 text-slate-700 ring-1 ring-black/5 hover:bg-white' }} inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition"><x-fa :name="$style['icon']" class="h-3.5 w-3.5" />{{ $category->name }}</a>
                 @endforeach
                 <a href="{{ route('businesses.register.create') }}" class="press inline-flex items-center gap-1.5 rounded-full bg-sun-400 px-3.5 py-1.5 text-xs font-bold text-brand-950 transition hover:bg-sun-300">+ Cadastrar minha empresa grátis</a>
             </div>
@@ -51,7 +51,7 @@
                             <div class="h-2 bg-gradient-to-r {{ $style['bar'] }}"></div>
                             <div class="flex flex-1 flex-col p-6">
                                 <div class="flex items-start gap-4">
-                                    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl {{ $style['soft'] }} {{ $style['text'] }}"><x-icon :name="$style['icon']" class="h-6 w-6" /></span>
+                                    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl {{ $style['soft'] }} {{ $style['text'] }}"><x-fa :name="$style['icon']" class="h-6 w-6" /></span>
                                     <div class="min-w-0">
                                         @if ($business->category)
                                             <p class="text-xs font-semibold uppercase tracking-[0.14em] {{ $style['text'] }}">{{ $business->category->name }}</p>

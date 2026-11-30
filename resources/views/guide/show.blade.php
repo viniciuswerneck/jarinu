@@ -12,7 +12,7 @@
 
     <section class="relative overflow-hidden bg-gradient-to-br {{ $style['bar'] }}">
         <div class="pointer-events-none absolute -right-10 -top-10 hidden h-48 w-48 rounded-full bg-white/20 sm:block" aria-hidden="true"></div>
-        <x-icon :name="$style['icon']" class="pointer-events-none absolute right-8 top-8 hidden h-32 w-32 text-white/15 lg:block" />
+        <x-fa :name="$style['icon']" class="pointer-events-none absolute right-8 top-8 hidden h-32 w-32 text-white/15 lg:block" />
         <div class="relative mx-auto max-w-7xl px-4 pb-24 pt-8 sm:px-6 sm:pb-28 lg:px-8">
             <nav aria-label="Navegação estrutural" class="text-sm text-white/80">
                 <ol class="flex min-w-0 items-center gap-2">
@@ -28,7 +28,7 @@
 
             <div class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end">
                 <span class="flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-white {{ $style['text'] }} shadow-xl">
-                    <x-icon :name="$style['icon']" class="h-10 w-10" />
+                    <x-fa :name="$style['icon']" class="h-10 w-10" />
                 </span>
                 <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-2">

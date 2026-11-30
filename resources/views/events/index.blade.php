@@ -14,7 +14,7 @@
                     <a href="{{ route('events.index', array_filter(['periodo' => $past ? 'anteriores' : null])) }}" class="{{ $categorySlug === '' ? 'bg-brand-950 text-white' : 'bg-white/90 text-slate-700 ring-1 ring-black/5 hover:bg-white' }} rounded-full px-4 py-2 text-xs font-semibold transition">Todas</a>
                     @foreach ($categories as $category)
                         @php($style = $category->style())
-                        <a href="{{ route('events.index', array_filter(['periodo' => $past ? 'anteriores' : null, 'categoria' => $category->slug])) }}" class="{{ $categorySlug === $category->slug ? $style['bg'].' text-white' : 'bg-white/90 text-slate-700 ring-1 ring-black/5 hover:bg-white' }} inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition"><x-icon :name="$style['icon']" class="h-3.5 w-3.5" />{{ $category->name }}</a>
+                        <a href="{{ route('events.index', array_filter(['periodo' => $past ? 'anteriores' : null, 'categoria' => $category->slug])) }}" class="{{ $categorySlug === $category->slug ? $style['bg'].' text-white' : 'bg-white/90 text-slate-700 ring-1 ring-black/5 hover:bg-white' }} inline-flex items-center gap-1.5 rounded-full px-4 py-2 text-xs font-semibold transition"><x-fa :name="$style['icon']" class="h-3.5 w-3.5" />{{ $category->name }}</a>
                     @endforeach
                 </nav>
             </div>

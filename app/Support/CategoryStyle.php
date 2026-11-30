@@ -21,47 +21,47 @@ class CategoryStyle
     ];
 
     /**
-     * @var array<string, array{0: string, 1: string}>
+     * @var array<string, string> slug => tom de cor (o ícone vem de CategoryIcon)
      */
     private const SLUGS = [
-        'alimentacao' => ['clay', 'food'],
-        'restaurantes' => ['clay', 'food'],
-        'padarias' => ['sun', 'cake'],
-        'mercados' => ['green', 'cart'],
-        'farmacias' => ['rose', 'pill'],
-        'saude' => ['rose', 'heart'],
-        'servicos' => ['sky', 'briefcase'],
-        'construcao-e-reforma' => ['sun', 'wrench'],
-        'automotivo' => ['stone', 'car'],
-        'educacao' => ['violet', 'school'],
-        'beleza-e-estetica' => ['rose', 'sparkles'],
-        'moda-e-acessorios' => ['violet', 'bag'],
-        'pet-shop' => ['teal', 'heart'],
-        'imobiliarias' => ['green', 'home'],
-        'profissionais' => ['sky', 'briefcase'],
-        'lazer' => ['teal', 'sun'],
-        'hospedagem' => ['violet', 'home'],
-        'industria' => ['stone', 'wrench'],
-        'lojas-e-presentes' => ['clay', 'store'],
-        'sitios-e-chacaras' => ['green', 'leaf'],
-        'associacoes-e-entidades' => ['sky', 'users'],
-        'eletronicos' => ['sky', 'computer'],
-        'celulares' => ['sky', 'phone'],
-        'moveis' => ['clay', 'home'],
-        'eletrodomesticos' => ['stone', 'home'],
-        'veiculos' => ['stone', 'car'],
-        'roupas-e-calcados' => ['violet', 'bag'],
-        'infantil' => ['sun', 'sparkles'],
-        'esporte-e-lazer' => ['teal', 'trophy'],
-        'ferramentas' => ['sun', 'wrench'],
-        'animais-e-acessorios' => ['teal', 'heart'],
-        'casa-e-jardim' => ['green', 'leaf'],
-        'festas' => ['clay', 'sparkles'],
-        'cultura' => ['violet', 'music'],
-        'esportes' => ['teal', 'trophy'],
-        'comunidade' => ['green', 'users'],
-        'religioso' => ['sky', 'church'],
-        'feiras' => ['sun', 'cart'],
+        'alimentacao' => 'clay',
+        'restaurantes' => 'clay',
+        'padarias' => 'sun',
+        'mercados' => 'green',
+        'farmacias' => 'rose',
+        'saude' => 'rose',
+        'servicos' => 'sky',
+        'construcao-e-reforma' => 'sun',
+        'automotivo' => 'stone',
+        'educacao' => 'violet',
+        'beleza-e-estetica' => 'rose',
+        'moda-e-acessorios' => 'violet',
+        'pet-shop' => 'teal',
+        'imobiliarias' => 'green',
+        'profissionais' => 'sky',
+        'lazer' => 'teal',
+        'hospedagem' => 'violet',
+        'industria' => 'stone',
+        'lojas-e-presentes' => 'clay',
+        'sitios-e-chacaras' => 'green',
+        'associacoes-e-entidades' => 'sky',
+        'eletronicos' => 'sky',
+        'celulares' => 'sky',
+        'moveis' => 'clay',
+        'eletrodomesticos' => 'stone',
+        'veiculos' => 'stone',
+        'roupas-e-calcados' => 'violet',
+        'infantil' => 'sun',
+        'esporte-e-lazer' => 'teal',
+        'ferramentas' => 'sun',
+        'animais-e-acessorios' => 'teal',
+        'casa-e-jardim' => 'green',
+        'festas' => 'clay',
+        'cultura' => 'violet',
+        'esportes' => 'teal',
+        'comunidade' => 'green',
+        'religioso' => 'sky',
+        'feiras' => 'sun',
     ];
 
     private const FALLBACK_TONES = ['green', 'sun', 'clay', 'sky', 'violet', 'teal', 'rose'];
@@ -72,12 +72,12 @@ class CategoryStyle
     public static function for(?Category $category): array
     {
         if ($category === null) {
-            return [...self::TONES['stone'], 'icon' => 'tag'];
+            return [...self::TONES['stone'], 'icon' => CategoryIcon::FALLBACK];
         }
 
-        [$tone, $icon] = self::SLUGS[$category->slug]
-            ?? [self::FALLBACK_TONES[crc32($category->slug) % count(self::FALLBACK_TONES)], 'tag'];
+        $tone = self::SLUGS[$category->slug]
+            ?? self::FALLBACK_TONES[crc32($category->slug) % count(self::FALLBACK_TONES)];
 
-        return [...self::TONES[$tone], 'icon' => $icon];
+        return [...self::TONES[$tone], 'icon' => CategoryIcon::for($category)];
     }
 }

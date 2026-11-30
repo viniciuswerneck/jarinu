@@ -48,7 +48,7 @@
                     <tbody class="divide-y divide-slate-100 bg-white">
                         @forelse ($categories as $category)
                             <tr>
-                                <td class="whitespace-nowrap px-6 py-4 text-sm font-medium text-slate-900">{{ $category->name }}</td>
+                                <td class="whitespace-nowrap px-6 py-4 text-sm font-medium text-slate-900"><span class="inline-flex items-center gap-2"><span class="flex h-8 w-8 items-center justify-center rounded-lg {{ $category->style()['soft'] }} {{ $category->style()['text'] }}"><x-fa :name="$category->style()['icon']" class="h-4 w-4" /></span>{{ $category->name }}</span></td>
                                 <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-600">{{ $category->slug }}</td>
                                 <td class="whitespace-nowrap px-6 py-4 text-sm">
                                     @if ($category->is_active)

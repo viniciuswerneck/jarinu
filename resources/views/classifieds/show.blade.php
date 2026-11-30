@@ -41,7 +41,7 @@
                         </div>
                     @else
                         <div class="flex aspect-[16/9] items-center justify-center rounded-3xl {{ $style['soft'] }} {{ $style['text'] }}">
-                            <x-icon :name="$style['icon']" class="h-20 w-20 opacity-50" />
+                            <x-fa :name="$style['icon']" class="h-20 w-20 opacity-50" />
                         </div>
                     @endif
 
@@ -54,7 +54,7 @@
                 <aside class="min-w-0 space-y-6">
                     <div class="rounded-3xl bg-white p-6 shadow-lg shadow-brand-900/5 ring-1 ring-black/5 lg:sticky lg:top-36">
                         @if ($classified->category)
-                            <span class="inline-flex items-center gap-1.5 rounded-full {{ $style['soft'] }} px-3 py-1 text-xs font-semibold {{ $style['text'] }}"><x-icon :name="$style['icon']" class="h-3.5 w-3.5" />{{ $classified->category->name }}</span>
+                            <span class="inline-flex items-center gap-1.5 rounded-full {{ $style['soft'] }} px-3 py-1 text-xs font-semibold {{ $style['text'] }}"><x-fa :name="$style['icon']" class="h-3.5 w-3.5" />{{ $classified->category->name }}</span>
                         @endif
                         <h1 class="mt-3 text-3xl font-semibold leading-tight text-brand-950 [overflow-wrap:anywhere]">{{ $classified->title }}</h1>
                         <p class="mt-4 font-display text-4xl font-semibold text-brand-700">{{ $classified->formattedPrice() }}</p>

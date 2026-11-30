@@ -5,7 +5,7 @@
         @if ($event->imageUrl())
             <img src="{{ $event->imageUrl() }}" alt="" loading="lazy" class="h-full w-full object-cover transition-transform duration-300 ease-out-strong group-hover:scale-[1.03]">
         @else
-            <x-icon :name="$style['icon']" class="absolute bottom-4 right-4 h-16 w-16 text-white/40" />
+            <x-fa :name="$style['icon']" class="absolute bottom-4 right-4 h-16 w-16 text-white/40" />
         @endif
         <div class="absolute left-4 top-4 flex flex-col items-center rounded-2xl bg-white px-3 py-2 text-center shadow-lg">
             <span class="text-[0.65rem] font-bold uppercase tracking-wider {{ $style['text'] }}">{{ $event->starts_at->locale('pt_BR')->translatedFormat('M') }}</span>
@@ -18,7 +18,7 @@
     <div class="flex flex-1 flex-col p-6">
         @if ($event->category)
             <span class="inline-flex w-fit items-center gap-1.5 rounded-full {{ $style['soft'] }} px-2.5 py-1 text-xs font-semibold {{ $style['text'] }}">
-                <x-icon :name="$style['icon']" class="h-3.5 w-3.5" />{{ $event->category->name }}
+                <x-fa :name="$style['icon']" class="h-3.5 w-3.5" />{{ $event->category->name }}
             </span>
         @endif
         <h3 class="mt-3 line-clamp-3 font-display text-xl font-semibold leading-snug text-brand-950 group-hover:text-brand-700" title="{{ $event->title }}">{{ $event->title }}</h3>

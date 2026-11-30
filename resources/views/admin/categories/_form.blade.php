@@ -32,6 +32,51 @@
         @enderror
     </div>
 
+    @php
+        $selectedIcon = old('icon', $category->icon ?? '');
+        $defaultIcon = \App\Support\CategoryIcon::DEFAULTS[old('slug', $category->slug ?? '')] ?? \App\Support\CategoryIcon::FALLBACK;
+    @endphp
+    <fieldset
+        x-data="{
+            q: '',
+            plain(text) { return text.toLowerCase().normalize('NFD').replace(/[̀-ͯ]/g, ''); },
+            matches(words) { return this.q.trim() === '' || words.includes(this.plain(this.q.trim())); },
+        }"
+    >
+        <legend class="block text-sm font-medium text-slate-700">Ícone</legend>
+        <p class="mt-1 text-xs text-slate-500">Desenho mostrado no guia, nos classificados e na agenda. Sem escolha, usa o ícone padrão da categoria.</p>
+        <input
+            type="search"
+            data-icon-search
+            x-model="q"
+            placeholder="Buscar ícone: pet, cama, pão, carro…"
+            aria-label="Buscar ícone"
+            class="mt-3 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500 sm:max-w-sm sm:text-sm"
+        >
+        <div class="mt-3 grid max-h-80 grid-cols-3 gap-2 overflow-y-auto rounded-lg border border-slate-200 p-2 sm:grid-cols-5 lg:grid-cols-6">
+            <label class="flex cursor-pointer flex-col items-center gap-1.5 rounded-md p-2 text-center text-[11px] leading-tight text-slate-600 ring-1 ring-inset ring-slate-200 hover:bg-slate-50 has-[:checked]:bg-brand-50 has-[:checked]:text-brand-800 has-[:checked]:ring-2 has-[:checked]:ring-brand-500">
+                <input type="radio" name="icon" value="" class="sr-only" @checked($selectedIcon === '' || $selectedIcon === null)>
+                <x-fa :name="$defaultIcon" class="h-6 w-6" />
+                Padrão
+            </label>
+            @foreach (\App\Support\CategoryIcon::OPTIONS as $name => $words)
+                <label
+                    x-show="matches($el.dataset.words)"
+                    data-words="{{ \Illuminate\Support\Str::lower(\Illuminate\Support\Str::ascii($words.' '.$name)) }}"
+                    title="{{ $words }}"
+                    class="flex cursor-pointer flex-col items-center gap-1.5 rounded-md p-2 text-center text-[11px] leading-tight text-slate-600 ring-1 ring-inset ring-slate-200 hover:bg-slate-50 has-[:checked]:bg-brand-50 has-[:checked]:text-brand-800 has-[:checked]:ring-2 has-[:checked]:ring-brand-500"
+                >
+                    <input type="radio" name="icon" value="{{ $name }}" @checked($selectedIcon === $name) class="sr-only">
+                    <x-fa :name="$name" class="h-6 w-6" />
+                    {{ \Illuminate\Support\Str::before($words, ',') }}
+                </label>
+            @endforeach
+        </div>
+        @error('icon')
+            <p class="mt-2 text-sm text-red-600">{{ $message }}</p>
+        @enderror
+    </fieldset>
+
     <div class="flex items-start gap-3">
         <input
             id="is_active"
