@@ -108,25 +108,43 @@ it('forbids regular users from managing events', function () {
     expect(Event::query()->count())->toBe(0);
 });
 
-it('lists published events from the current month forward and hides drafts and older events', function () {
-    Event::factory()->create(['title' => 'Show na praça', 'starts_at' => now()->endOfMonth()->addDay()->setTime(19, 0), 'ends_at' => now()->endOfMonth()->addDay()->setTime(22, 0)]);
-    Event::factory()->draft()->create(['title' => 'Evento rascunho']);
-    Event::factory()->create(['title' => 'Quermesse passada', 'starts_at' => now()->subMonthNoOverflow()->startOfMonth()->addDays(5)->setTime(10, 0), 'ends_at' => now()->subMonthNoOverflow()->startOfMonth()->addDays(5)->setTime(14, 0)]);
-    Event::factory()->create(['title' => 'Exposição em andamento', 'starts_at' => now()->subDays(2), 'ends_at' => now()->addDays(3)]);
-    Event::factory()->create(['title' => 'Feira do começo do mês', 'starts_at' => now()->startOfMonth()->setTime(9, 0), 'ends_at' => now()->startOfMonth()->setTime(12, 0)]);
+it('lists published events from today forward in date order and hides drafts and finished ones', function () {
+    $this->travelTo(\Illuminate\Support\Carbon::parse('2026-11-15 12:00'));
+
+    Event::factory()->create(['title' => 'Show na praça', 'starts_at' => '2026-11-20 19:00', 'ends_at' => '2026-11-20 22:00']);
+    Event::factory()->draft()->create(['title' => 'Evento rascunho', 'starts_at' => '2026-11-21 10:00']);
+    Event::factory()->create(['title' => 'Quermesse passada', 'starts_at' => '2026-10-05 10:00', 'ends_at' => '2026-10-05 14:00']);
+    Event::factory()->create(['title' => 'Exposição em andamento', 'starts_at' => '2026-11-13 09:00', 'ends_at' => '2026-11-18 18:00']);
+    Event::factory()->create(['title' => 'Feira do começo do mês', 'starts_at' => '2026-11-02 09:00', 'ends_at' => '2026-11-02 12:00']);
+    Event::factory()->create(['title' => 'Palestra de hoje cedo', 'starts_at' => '2026-11-15 08:00', 'ends_at' => null]);
 
     $this->get(route('events.index'))
         ->assertOk()
-        ->assertSee('Show na praça')
-        ->assertSee('Exposição em andamento')
-        ->assertSee('Feira do começo do mês')
+        ->assertSeeInOrder(['Exposição em andamento', 'Palestra de hoje cedo', 'Show na praça'])
         ->assertDontSee('Evento rascunho')
+        ->assertDontSee('Feira do começo do mês')
         ->assertDontSee('Quermesse passada');
 
     $this->get(route('events.index', ['periodo' => 'anteriores']))
         ->assertSee('Quermesse passada')
+        ->assertSee('Feira do começo do mês')
         ->assertDontSee('Show na praça')
-        ->assertDontSee('Feira do começo do mês');
+        ->assertDontSee('Palestra de hoje cedo');
+});
+
+it('shows the next three events on the home page in date order', function () {
+    $this->travelTo(\Illuminate\Support\Carbon::parse('2026-11-15 12:00'));
+
+    Event::factory()->create(['title' => 'Destaque distante', 'is_featured' => true, 'starts_at' => '2026-12-20 19:00', 'ends_at' => null]);
+    Event::factory()->create(['title' => 'Terceiro evento', 'starts_at' => '2026-11-18 19:00', 'ends_at' => null]);
+    Event::factory()->create(['title' => 'Primeiro evento', 'starts_at' => '2026-11-16 19:00', 'ends_at' => null]);
+    Event::factory()->create(['title' => 'Segundo evento', 'starts_at' => '2026-11-17 19:00', 'ends_at' => null]);
+    Event::factory()->create(['title' => 'Evento de ontem', 'starts_at' => '2026-11-14 19:00', 'ends_at' => null]);
+
+    $this->get(route('home'))
+        ->assertSeeInOrder(['Primeiro evento', 'Segundo evento', 'Terceiro evento'])
+        ->assertDontSee('Destaque distante')
+        ->assertDontSee('Evento de ontem');
 });
 
 it('filters events by category', function () {

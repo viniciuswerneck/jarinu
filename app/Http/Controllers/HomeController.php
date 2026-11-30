@@ -32,12 +32,9 @@ class HomeController extends Controller
                 ->published()
                 ->upcoming()
                 ->with('category')
-                ->orderByDesc('is_featured')
                 ->orderBy('starts_at')
                 ->limit(3)
-                ->get()
-                ->sortBy('starts_at')
-                ->values(),
+                ->get(),
             'classifieds' => Classified::query()
                 ->visible()
                 ->with(['category', 'coverImage'])
