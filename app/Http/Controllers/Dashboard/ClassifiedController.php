@@ -7,14 +7,12 @@ use App\Http\Controllers\Controller;
 use App\Http\Requests\ClassifiedRequest;
 use App\Models\Category;
 use App\Models\Classified;
-use App\Models\ClassifiedImage;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
 use Illuminate\Http\UploadedFile;
 use Illuminate\Support\Facades\DB;
 use Illuminate\Support\Facades\Gate;
-use Illuminate\Support\Facades\Storage;
 use Illuminate\View\View;
 
 class ClassifiedController extends Controller
@@ -85,8 +83,7 @@ class ClassifiedController extends Controller
                 'review_notes' => null,
             ]);
 
-            $removed = $classified->images()->whereIn('id', $request->validated('remove_images', []))->get();
-            $this->deleteImages($removed);
+            $classified->images()->whereIn('id', $request->validated('remove_images', []))->get()->each->delete();
 
             $this->storeImages($classified, $request->file('images', []));
         });
@@ -122,7 +119,6 @@ class ClassifiedController extends Controller
     {
         Gate::authorize('delete', $classified);
 
-        $this->deleteImages($classified->images);
         $classified->delete();
 
         return redirect()
@@ -155,14 +151,5 @@ class ClassifiedController extends Controller
                 'position' => ++$position,
             ]);
         }
-    }
-
-    /**
-     * @param  Collection<int, ClassifiedImage>  $images
-     */
-    private function deleteImages(Collection $images): void
-    {
-        Storage::disk('public')->delete($images->pluck('path')->all());
-        $images->each->delete();
     }
 }

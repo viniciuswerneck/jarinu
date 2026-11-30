@@ -42,7 +42,7 @@
                 @foreach ([
                     ['name' => 'Guia', 'description' => 'Comércios, serviços, categorias e informações do guia da cidade.', 'status' => 'Disponível'],
                     ['name' => 'Empresas', 'description' => 'Perfis empresariais, reivindicações e responsáveis.', 'status' => 'Disponível'],
-                    ['name' => 'Classificados', 'description' => 'Anúncios da comunidade, moderação e denúncias.', 'status' => 'Em breve'],
+                    ['name' => 'Classificados', 'description' => 'Anúncios da comunidade, moderação e denúncias.', 'status' => 'Disponível'],
                     ['name' => 'Agenda', 'description' => 'Eventos, programação e calendário da cidade.', 'status' => 'Em breve'],
                     ['name' => 'História', 'description' => 'Conteúdo institucional e marcos históricos de Jarinu.', 'status' => 'Em breve'],
                     ['name' => 'Usuários', 'description' => 'Contas, permissões e acesso administrativo.', 'status' => 'Em breve'],

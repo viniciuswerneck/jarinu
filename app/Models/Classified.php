@@ -59,6 +59,13 @@ class Classified extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        static::deleting(function (Classified $classified) {
+            $classified->images()->get()->each->delete();
+        });
+    }
+
     public static function uniqueSlug(string $title): string
     {
         $base = Str::slug(Str::limit($title, 60, '')) ?: 'anuncio';

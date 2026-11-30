@@ -6,13 +6,17 @@ use App\Enums\BusinessClaimStatus;
 use App\Enums\BusinessPostStatus;
 use App\Enums\BusinessPostType;
 use App\Enums\BusinessStatus;
+use App\Enums\ClassifiedStatus;
 use App\Enums\UserRole;
 use App\Models\Business;
 use App\Models\BusinessClaim;
 use App\Models\Category;
+use App\Models\Classified;
 use App\Models\User;
 use Illuminate\Database\Seeder;
 use Illuminate\Support\Facades\Hash;
+use Illuminate\Support\Facades\Storage;
+use Illuminate\Support\Str;
 use RuntimeException;
 
 class DemoSeeder extends Seeder
@@ -36,6 +40,7 @@ class DemoSeeder extends Seeder
         $this->seedPosts($businesses);
         $this->seedPendingClaims($businesses, $users);
         $this->seedRegistrations($users);
+        $this->seedClassifieds($users);
     }
 
     /**
@@ -279,6 +284,85 @@ class DemoSeeder extends Seeder
                 ],
             );
         }
+    }
+
+    /**
+     * @param  array<string, User>  $users
+     */
+    private function seedClassifieds(array $users): void
+    {
+        $rows = [
+            ['bicicleta-aro-29', 'Bicicleta aro 29 Shimano 21 marchas', 'esporte-e-lazer', 1350.00, 'mariana', 'Centro', 'Bicicleta com quadro de alumínio, freio a disco e pneus novos. Pouco uso, revisada no mês passado.', ClassifiedStatus::PUBLISHED, 1, 2],
+            ['sofa-retratil-3-lugares', 'Sofá retrátil e reclinável 3 lugares', 'moveis', 1800.00, 'ana', 'Jardim Sabiá', 'Sofá cinza em suede, 2,10 m, retrátil e reclinável. Sem rasgos nem manchas. Retirar no local.', ClassifiedStatus::PUBLISHED, 3, 3],
+            ['iphone-12-128gb', 'iPhone 12 128 GB azul', 'celulares', 2400.00, 'lucas', 'Vila Primavera', 'Bateria em 86%, sem trincos, acompanha capinha e película. Motivo: troquei de aparelho.', ClassifiedStatus::PUBLISHED, 2, 1],
+            ['geladeira-frost-free', 'Geladeira frost free 375 litros', 'eletrodomesticos', 1500.00, 'roberto', 'Maracanã', 'Funcionando perfeitamente, cor branca, 6 anos de uso. Ajudo a carregar.', ClassifiedStatus::PUBLISHED, 5, 2],
+            ['gol-2012-completo', 'VW Gol 1.0 2012 completo', 'veiculos', 28900.00, 'carlos', 'Centro', 'Ar, direção, vidros e travas elétricas. IPVA 2026 pago, pneus em bom estado, 142 mil km.', ClassifiedStatus::PUBLISHED, 4, 3],
+            ['carrinho-de-bebe', 'Carrinho de bebê com bebê conforto', 'infantil', 450.00, 'juliana', 'Campo Largo', 'Travel system completo, dobrável, com capa de chuva. Usado por um ano.', ClassifiedStatus::PUBLISHED, 6, 2],
+            ['furadeira-de-impacto', 'Furadeira de impacto 650W com maleta', 'ferramentas', 180.00, 'pedro', 'Pitangal', 'Acompanha jogo de brocas para madeira, metal e concreto. 220V.', ClassifiedStatus::PUBLISHED, 8, 1],
+            ['filhotes-de-calopsita', 'Filhotes de calopsita mansos', 'animais-e-acessorios', null, 'fernanda', 'Jardim Sabiá', 'Filhotes criados no papinha, já comendo sozinhos. Valor a combinar conforme a mutação.', ClassifiedStatus::PUBLISHED, 2, 1],
+            ['mesa-de-jantar-6-cadeiras', 'Mesa de jantar com 6 cadeiras', 'moveis', 950.00, 'mariana', 'Centro', 'Mesa de madeira maciça 1,60 m com tampo de vidro e seis cadeiras estofadas.', ClassifiedStatus::PUBLISHED, 27, 2],
+            ['vestido-de-festa', 'Vestidos de festa tamanho M', 'roupas-e-calcados', 120.00, 'juliana', 'Vila Primavera', 'Três vestidos usados uma vez cada. Preço por unidade. Fotos de todos no anúncio.', ClassifiedStatus::PUBLISHED, 10, 2],
+            ['notebook-i5', 'Notebook Core i5 8 GB SSD 256', 'eletronicos', 1900.00, 'lucas', 'Centro', 'Ótimo para estudo e trabalho. Bateria segura umas 4 horas. Acompanha carregador original.', ClassifiedStatus::PENDING, null, 2],
+            ['mudas-de-jabuticaba', 'Mudas de jabuticaba e pitanga', 'casa-e-jardim', 35.00, 'pedro', 'Pitangal', 'Mudas com 60 cm, prontas para o plantio. Preço por muda.', ClassifiedStatus::PENDING, null, 1],
+            ['tenis-replica', 'Tênis de marca primeira linha', 'roupas-e-calcados', 99.00, 'roberto', 'Centro', 'Tênis importados, vários números.', ClassifiedStatus::REJECTED, null, 0],
+            ['videogame-ps4', 'PlayStation 4 com dois controles', 'eletronicos', 1300.00, 'carlos', 'Maracanã', 'Console com HD de 1 TB, dois controles e três jogos.', ClassifiedStatus::CLOSED, 15, 1],
+        ];
+
+        foreach ($rows as $index => [$slug, $title, $categorySlug, $price, $userKey, $neighborhood, $description, $status, $daysAgo, $imageCount]) {
+            $published = $daysAgo !== null;
+
+            $classified = Classified::query()->updateOrCreate(
+                ['slug' => "demo-{$slug}"],
+                [
+                    'user_id' => $users[$userKey]->id,
+                    'category_id' => Category::query()->where('type', 'classified')->where('slug', $categorySlug)->value('id'),
+                    'title' => $title,
+                    'description' => $description,
+                    'price' => $price,
+                    'neighborhood' => $neighborhood,
+                    'city' => 'Jarinu',
+                    'whatsapp' => sprintf('(11) 90000-%04d', 3000 + $index),
+                    'phone' => $index % 3 === 0 ? sprintf('(11) 4000-%04d', 3000 + $index) : null,
+                    'status' => $status,
+                    'reviewed_by' => $status === ClassifiedStatus::PENDING ? null : $this->reviewerId(),
+                    'reviewed_at' => $status === ClassifiedStatus::PENDING ? null : now()->subDays($daysAgo ?? 1),
+                    'review_notes' => $status === ClassifiedStatus::REJECTED ? 'Anúncios de réplicas ou produtos falsificados não são permitidos.' : null,
+                    'published_at' => $published ? now()->subDays($daysAgo) : null,
+                    'expires_at' => $published ? now()->subDays($daysAgo)->addDays(Classified::LIFETIME_DAYS) : null,
+                ],
+            );
+
+            if ($imageCount > 0 && $classified->images()->doesntExist()) {
+                foreach (range(1, $imageCount) as $position) {
+                    $classified->images()->create([
+                        'path' => $this->placeholderImage("classifieds/{$classified->id}/demo-{$position}.jpg", $title, $index + $position),
+                        'position' => $position,
+                    ]);
+                }
+            }
+        }
+    }
+
+    private function placeholderImage(string $path, string $label, int $seed): string
+    {
+        $palette = [[14, 116, 144], [21, 128, 61], [180, 83, 9], [109, 40, 217], [190, 18, 60], [30, 64, 175]];
+        [$r, $g, $b] = $palette[$seed % count($palette)];
+
+        $image = imagecreatetruecolor(800, 600);
+        imagefill($image, 0, 0, imagecolorallocate($image, $r, $g, $b));
+        imagefilledrectangle($image, 0, 470, 800, 600, imagecolorallocate($image, (int) ($r * 0.7), (int) ($g * 0.7), (int) ($b * 0.7)));
+
+        $white = imagecolorallocate($image, 255, 255, 255);
+        $text = mb_strimwidth(Str::ascii($label), 0, 70, '...');
+        imagestring($image, 5, 40, 520, $text, $white);
+        imagestring($image, 3, 40, 550, 'Foto ilustrativa - dados ficticios', $white);
+
+        ob_start();
+        imagejpeg($image, null, 80);
+        Storage::disk('public')->put($path, (string) ob_get_clean());
+        imagedestroy($image);
+
+        return $path;
     }
 
     private function reviewerId(): ?int

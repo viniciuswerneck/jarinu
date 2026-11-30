@@ -2,12 +2,18 @@
 
 use App\Enums\BusinessClaimStatus;
 use App\Enums\BusinessStatus;
+use App\Enums\ClassifiedStatus;
 use App\Models\Business;
 use App\Models\BusinessClaim;
 use App\Models\BusinessPost;
+use App\Models\Classified;
+use App\Models\ClassifiedImage;
 use Database\Seeders\DemoSeeder;
+use Illuminate\Support\Facades\Storage;
 
 it('seeds demo data idempotently', function () {
+    Storage::fake('public');
+
     $this->seed(DemoSeeder::class);
     $this->seed(DemoSeeder::class);
 
@@ -16,6 +22,12 @@ it('seeds demo data idempotently', function () {
     expect(BusinessPost::query()->count())->toBe(9);
     expect(BusinessClaim::query()->where('status', BusinessClaimStatus::PENDING)->count())->toBe(5);
     expect(Business::query()->whereNull('category_id')->where('status', BusinessStatus::PUBLISHED)->count())->toBe(0);
+
+    expect(Classified::query()->visible()->count())->toBe(10);
+    expect(Classified::query()->where('status', ClassifiedStatus::PENDING)->count())->toBe(2);
+    expect(Classified::query()->whereNull('category_id')->count())->toBe(0);
+    expect(ClassifiedImage::query()->count())->toBe(23);
+    Storage::disk('public')->assertExists(ClassifiedImage::query()->firstOrFail()->path);
 });
 
 it('refuses to run in production', function () {

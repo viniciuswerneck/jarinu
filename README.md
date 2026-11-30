@@ -79,7 +79,10 @@ Crie o banco `portal_jarinu` no MySQL e depois execute:
 
 ```bash
 php artisan migrate --seed
+php artisan storage:link
 ```
+
+O `storage:link` publica as fotos enviadas (classificados) em `public/storage`. Para elas aparecerem, o `APP_URL` do `.env` precisa ter a mesma porta usada no navegador (ex.: `APP_URL=http://localhost:8000` com `php artisan serve`).
 
 ### 3.1 (Opcional) Dados fictícios de demonstração
 
@@ -89,7 +92,7 @@ Para ver o portal "cheio" no ambiente local:
 php artisan db:seed --class=DemoSeeder
 ```
 
-Cria 28 empresas fictícias publicadas em vários bairros e categorias, 7 delas já reivindicadas e com postagens, além de reivindicações e cadastros pendentes para testar a moderação no admin. Os usuários de exemplo usam e-mails `@exemplo.com` (`ana@`, `carlos@`, `mariana@`, `juliana@`, `roberto@`, `pedro@`, `fernanda@`, `lucas@`) com a senha `password`. Pode rodar mais de uma vez sem duplicar; o seeder se recusa a rodar em produção.
+Cria 28 empresas fictícias publicadas em vários bairros e categorias, 7 delas já reivindicadas e com postagens, além de reivindicações e cadastros pendentes para testar a moderação no admin. Também cria 14 classificados com fotos ilustrativas (10 publicados, 2 em análise, 1 recusado e 1 encerrado). Os usuários de exemplo usam e-mails `@exemplo.com` (`ana@`, `carlos@`, `mariana@`, `juliana@`, `roberto@`, `pedro@`, `fernanda@`, `lucas@`) com a senha `password`. Pode rodar mais de uma vez sem duplicar; o seeder se recusa a rodar em produção.
 
 ### 4. Iniciar a aplicação
 
@@ -163,6 +166,13 @@ OSM_JARINU_RADIUS=5000
 3. O admin aprova ou recusa em **Administração → Reivindicações**. Ao aprovar, o usuário vira responsável e o cadastro novo é publicado; ao recusar um cadastro novo, a empresa fica com status "recusada".
 4. O responsável aprovado edita o perfil e publica postagens em **Minhas empresas** (`/dashboard/businesses`).
 5. O admin pode editar, publicar ou despublicar qualquer empresa em **Administração → Empresas** (`/admin/businesses`).
+
+## Classificados
+
+1. Usuário logado cria o anúncio em **Meus anúncios** (`/dashboard/classifieds`): título, categoria, descrição, preço (vazio = "A combinar"), bairro, WhatsApp e/ou telefone e até 5 fotos (JPG/PNG/WEBP, até 4 MB cada). Limite de 10 envios por hora.
+2. Todo anúncio novo ou editado entra **em análise** e só aparece em `/classificados` depois de aprovado em **Administração → Classificados**. A recusa exige um motivo, que aparece para quem anunciou.
+3. Publicado, o anúncio fica no ar por 30 dias. Nos últimos 7 dias (ou depois de expirar) pode ser renovado por mais 30. A pessoa pode marcá-lo como vendido ou excluí-lo a qualquer momento.
+4. As categorias de classificados são gerenciadas em **Administração → Categorias → Classificados**.
 
 ## Estrutura inicial
 

@@ -17,6 +17,13 @@ class ClassifiedImage extends Model
         'position',
     ];
 
+    protected static function booted(): void
+    {
+        static::deleted(function (ClassifiedImage $image) {
+            Storage::disk('public')->delete($image->path);
+        });
+    }
+
     public function classified(): BelongsTo
     {
         return $this->belongsTo(Classified::class);

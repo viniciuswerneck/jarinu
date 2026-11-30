@@ -4,7 +4,7 @@
         ['label' => 'Categorias', 'route' => 'admin.categories.index', 'active' => request()->routeIs('admin.categories.*'), 'icon' => 'guide'],
         ['label' => 'Empresas', 'route' => 'admin.businesses.index', 'active' => request()->routeIs('admin.businesses.*'), 'icon' => 'business'],
         ['label' => 'Reivindicações', 'route' => 'admin.claims.index', 'active' => request()->routeIs('admin.claims.*'), 'icon' => 'business'],
-        ['label' => 'Classificados', 'active' => false, 'icon' => 'classifieds', 'soon' => true],
+        ['label' => 'Classificados', 'route' => 'admin.classifieds.index', 'active' => request()->routeIs('admin.classifieds.*'), 'icon' => 'classifieds'],
         ['label' => 'Agenda', 'active' => false, 'icon' => 'calendar', 'soon' => true],
         ['label' => 'História', 'active' => false, 'icon' => 'history', 'soon' => true],
         ['label' => 'Usuários', 'active' => false, 'icon' => 'users', 'soon' => true],
