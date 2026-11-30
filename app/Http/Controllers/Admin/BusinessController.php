@@ -86,7 +86,7 @@ class BusinessController extends Controller
         return back()->with('status', "{$business->name} publicada no guia.");
     }
 
-    public function destroy(Business $business): RedirectResponse
+    public function destroy(Request $request, Business $business): RedirectResponse
     {
         if ($business->is_claimed) {
             return back()->with('error', "{$business->name} é reivindicada e tem responsável: para tirá-la do ar, mude o status para Inativa na edição.");
@@ -94,7 +94,10 @@ class BusinessController extends Controller
 
         $business->delete();
 
-        return back()->with('status', "{$business->name} apagada.");
+        // Vindo da edição, "voltar" cairia na página da empresa que acabou de ser apagada.
+        $redirect = $request->input('from') === 'edit' ? to_route('admin.businesses.index') : back();
+
+        return $redirect->with('status', "{$business->name} apagada.");
     }
 
     public function bulk(Request $request): RedirectResponse

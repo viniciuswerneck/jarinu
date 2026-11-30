@@ -133,6 +133,21 @@
                         @endforelse
                     </ul>
                 </section>
+
+                <section class="rounded-2xl border border-red-200 bg-white p-6 shadow-sm">
+                    <h2 class="text-base font-semibold text-slate-900">Apagar empresa</h2>
+                    @if ($business->is_claimed)
+                        <p class="mt-2 text-sm text-slate-600">Esta empresa é reivindicada e tem responsável, por isso não pode ser apagada. Para tirá-la do ar, mude o status para Inativa.</p>
+                    @else
+                        <p class="mt-2 text-sm text-slate-600">Remove a empresa do guia de vez. Não dá para desfazer.</p>
+                        <form method="POST" action="{{ route('admin.businesses.destroy', $business) }}" onsubmit="return confirm('Apagar esta empresa? Não dá para desfazer.')" class="mt-4">
+                            @csrf
+                            @method('DELETE')
+                            <input type="hidden" name="from" value="edit">
+                            <button type="submit" class="inline-flex items-center justify-center rounded-md bg-white px-4 py-2.5 text-sm font-semibold text-red-600 ring-1 ring-inset ring-red-200 transition hover:bg-red-50">Apagar empresa</button>
+                        </form>
+                    @endif
+                </section>
             </div>
         </div>
     </div>

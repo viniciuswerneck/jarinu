@@ -31,6 +31,30 @@ it('deletes an unclaimed business', function () {
     expect(Business::query()->find($business->id))->toBeNull();
 });
 
+it('deletes from the edit page and goes back to the list', function () {
+    $business = Business::factory()->create(['is_claimed' => false]);
+    $admin = businessModerator();
+
+    $this->actingAs($admin)->get(route('admin.businesses.edit', $business))
+        ->assertOk()
+        ->assertSee(route('admin.businesses.destroy', $business), false)
+        ->assertSee('Apagar empresa');
+
+    $this->actingAs($admin)->delete(route('admin.businesses.destroy', $business), ['from' => 'edit'])
+        ->assertRedirect(route('admin.businesses.index'));
+
+    expect(Business::query()->find($business->id))->toBeNull();
+});
+
+it('explains on the edit page why a claimed business cannot be deleted', function () {
+    $business = Business::factory()->create(['is_claimed' => true]);
+
+    $this->actingAs(businessModerator())->get(route('admin.businesses.edit', $business))
+        ->assertOk()
+        ->assertDontSee('name="from" value="edit"', false)
+        ->assertSee('não pode ser apagada');
+});
+
 it('refuses to delete a claimed business', function () {
     $business = Business::factory()->create(['is_claimed' => true]);
 
