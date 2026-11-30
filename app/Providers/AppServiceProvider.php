@@ -40,6 +40,10 @@ class AppServiceProvider extends ServiceProvider
             return Limit::perHour(10)->by($request->user()?->id ?: $request->ip());
         });
 
+        RateLimiter::for('contact-messages', function (Request $request) {
+            return Limit::perHour(5)->by($request->ip());
+        });
+
         RateLimiter::for('business-corrections', function (Request $request) {
             return Limit::perHour(5)->by($request->user()?->id ?: $request->ip());
         });

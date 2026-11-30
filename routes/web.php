@@ -14,6 +14,7 @@ use App\Http\Controllers\BusinessController;
 use App\Http\Controllers\BusinessCorrectionController;
 use App\Http\Controllers\BusinessReviewController;
 use App\Http\Controllers\ClassifiedController;
+use App\Http\Controllers\ContactController;
 use App\Http\Controllers\Dashboard\BusinessPostController;
 use App\Http\Controllers\Dashboard\BusinessProfileController;
 use App\Http\Controllers\Dashboard\ClassifiedController as DashboardClassifiedController;
@@ -55,6 +56,11 @@ Route::get('/historia/{slug}', [PageController::class, 'history'])->name('histor
 Route::get('/turismo', [PageController::class, 'tourismIndex'])->name('tourism.index');
 Route::get('/turismo/{slug}', [PageController::class, 'tourism'])->name('tourism.show');
 Route::get('/pagina/{slug}', [PageController::class, 'show'])->name('pages.show');
+
+Route::get('/contato', [ContactController::class, 'create'])->name('contact.create');
+Route::post('/contato', [ContactController::class, 'store'])
+    ->middleware('throttle:contact-messages')
+    ->name('contact.store');
 
 Route::get('/agenda', [EventController::class, 'index'])->name('events.index');
 Route::get('/agenda/{event:slug}/calendario.ics', [EventController::class, 'ics'])->name('events.ics');
