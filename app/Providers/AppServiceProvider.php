@@ -2,6 +2,7 @@
 
 namespace App\Providers;
 
+use App\Support\AdminPendingQueue;
 use Illuminate\Auth\Notifications\VerifyEmail;
 use Illuminate\Cache\RateLimiting\Limit;
 use Illuminate\Http\Request;
@@ -16,7 +17,7 @@ class AppServiceProvider extends ServiceProvider
      */
     public function register(): void
     {
-        //
+        $this->app->scoped(AdminPendingQueue::class);
     }
 
     /**
