@@ -8,6 +8,7 @@ use App\Http\Controllers\Controller;
 use App\Models\BusinessClaim;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
+use Illuminate\Support\Facades\DB;
 use Illuminate\View\View;
 
 class BusinessClaimController extends Controller
@@ -32,22 +33,61 @@ class BusinessClaimController extends Controller
                 ->with('status', 'Esta solicitação já foi analisada.');
         }
 
-        $claim->update([
-            'status' => BusinessClaimStatus::APPROVED,
-            'reviewed_by' => $request->user()->id,
-            'reviewed_at' => now(),
-        ]);
-
         $business = $claim->business;
-        $business->is_claimed = true;
-        if ($claim->is_new_business) {
-            $business->status = BusinessStatus::PUBLISHED;
-        }
-        $business->save();
 
-        $business->responsibles()->syncWithoutDetaching([
-            $claim->user_id => ['role' => 'owner'],
-        ]);
+        if ($business->is_claimed) {
+            return redirect()
+                ->route('admin.claims.index')
+                ->with('error', 'Esta empresa já foi reivindicada.');
+        }
+
+        try {
+            DB::transaction(function () use ($request, $claim, $business): void {
+                $lockedBusiness = $business->newQuery()
+                    ->whereKey($business->getKey())
+                    ->lockForUpdate()
+                    ->firstOrFail();
+
+                if ($lockedBusiness->is_claimed) {
+                    throw new \RuntimeException('Business already claimed.');
+                }
+
+                $claim->update([
+                    'status' => BusinessClaimStatus::APPROVED,
+                    'reviewed_by' => $request->user()->id,
+                    'reviewed_at' => now(),
+                ]);
+
+                $lockedBusiness->is_claimed = true;
+                if ($claim->is_new_business) {
+                    $lockedBusiness->status = BusinessStatus::PUBLISHED;
+                }
+                $lockedBusiness->save();
+
+                $lockedBusiness->responsibles()->syncWithoutDetaching([
+                    $claim->user_id => ['role' => 'owner'],
+                ]);
+
+                BusinessClaim::query()
+                    ->where('business_id', $lockedBusiness->id)
+                    ->whereKeyNot($claim->id)
+                    ->where('status', BusinessClaimStatus::PENDING)
+                    ->update([
+                        'status' => BusinessClaimStatus::REJECTED,
+                        'reviewed_by' => $request->user()->id,
+                        'reviewed_at' => now(),
+                        'review_notes' => 'Outra reivindicação foi aprovada.',
+                    ]);
+            });
+        } catch (\RuntimeException $exception) {
+            if ($exception->getMessage() === 'Business already claimed.') {
+                return redirect()
+                    ->route('admin.claims.index')
+                    ->with('error', 'Esta empresa já foi reivindicada.');
+            }
+
+            throw $exception;
+        }
 
         return redirect()
             ->route('admin.claims.index')

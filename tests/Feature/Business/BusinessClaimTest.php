@@ -156,3 +156,129 @@ it('does not allow regular users to access admin claims', function () {
 
     $this->actingAs($user)->get(route('admin.claims.index'))->assertForbidden();
 });
+
+it('rejects approval when business is already claimed', function () {
+    $admin = User::factory()->create();
+    $admin->forceFill(['role' => UserRole::SUPER_ADMIN])->save();
+
+    $user = User::factory()->create();
+    $business = Business::factory()->create(['is_claimed' => true]);
+    $claim = BusinessClaim::factory()->create([
+        'business_id' => $business->id,
+        'user_id' => $user->id,
+        'status' => BusinessClaimStatus::PENDING,
+    ]);
+
+    $response = $this->actingAs($admin)->patch(route('admin.claims.approve', $claim));
+
+    $response->assertRedirect(route('admin.claims.index'));
+    $response->assertSessionHas('error');
+    $this->assertDatabaseHas('business_claims', [
+        'id' => $claim->id,
+        'status' => BusinessClaimStatus::PENDING->value,
+        'reviewed_by' => null,
+    ]);
+    $this->assertDatabaseMissing('business_user', [
+        'business_id' => $business->id,
+        'user_id' => $user->id,
+    ]);
+});
+
+it('auto-rejects other pending claims for the same business on approval', function () {
+    $admin = User::factory()->create();
+    $admin->forceFill(['role' => UserRole::SUPER_ADMIN])->save();
+
+    $business = Business::factory()->create(['is_claimed' => false]);
+    $approvedUser = User::factory()->create();
+    $otherUser = User::factory()->create();
+
+    $claim = BusinessClaim::factory()->create([
+        'business_id' => $business->id,
+        'user_id' => $approvedUser->id,
+        'status' => BusinessClaimStatus::PENDING,
+    ]);
+    $otherClaim = BusinessClaim::factory()->create([
+        'business_id' => $business->id,
+        'user_id' => $otherUser->id,
+        'status' => BusinessClaimStatus::PENDING,
+    ]);
+
+    $this->actingAs($admin)->patch(route('admin.claims.approve', $claim))->assertRedirect(route('admin.claims.index'));
+
+    $this->assertDatabaseHas('business_claims', [
+        'id' => $claim->id,
+        'status' => BusinessClaimStatus::APPROVED->value,
+    ]);
+    $this->assertDatabaseHas('business_claims', [
+        'id' => $otherClaim->id,
+        'status' => BusinessClaimStatus::REJECTED->value,
+        'reviewed_by' => $admin->id,
+        'review_notes' => 'Outra reivindicação foi aprovada.',
+    ]);
+});
+
+it('rejects new business registration with inactive or non-guide category', function () {
+    $user = User::factory()->create();
+    $inactive = Category::factory()->create(['type' => 'guide', 'is_active' => false]);
+    $nonGuide = Category::factory()->create(['type' => 'news', 'is_active' => true]);
+
+    $payload = [
+        'name' => 'Nova Empresa',
+        'description' => 'Descrição',
+        'responsible_name' => 'João',
+        'responsible_email' => 'joao@empresa.com',
+        'responsible_phone' => '11999990000',
+        'proof' => 'CNPJ 00.000.000/0001-00',
+    ];
+
+    $this->actingAs($user)
+        ->from(route('businesses.register.create'))
+        ->post(route('businesses.register.store'), [...$payload, 'category_id' => $inactive->id])
+        ->assertRedirect(route('businesses.register.create'))
+        ->assertSessionHasErrors('category_id');
+
+    $this->actingAs($user)
+        ->from(route('businesses.register.create'))
+        ->post(route('businesses.register.store'), [...$payload, 'category_id' => $nonGuide->id])
+        ->assertRedirect(route('businesses.register.create'))
+        ->assertSessionHasErrors('category_id');
+
+    $this->assertDatabaseMissing('businesses', ['name' => 'Nova Empresa']);
+});
+
+it('rolls back approval when a subsequent write fails', function () {
+    $admin = User::factory()->create();
+    $admin->forceFill(['role' => UserRole::SUPER_ADMIN])->save();
+
+    $user = User::factory()->create();
+    $business = Business::factory()->create(['is_claimed' => false]);
+    $claim = BusinessClaim::factory()->create([
+        'business_id' => $business->id,
+        'user_id' => $user->id,
+        'status' => BusinessClaimStatus::PENDING,
+    ]);
+
+    $thrown = false;
+    Business::saving(function (Business $businessBeingSaved) use ($business, &$thrown): void {
+        if (! $thrown && $businessBeingSaved->id === $business->id && $businessBeingSaved->is_claimed) {
+            $thrown = true;
+            throw new RuntimeException('Simulated failure');
+        }
+    });
+
+    $this->withoutExceptionHandling();
+
+    expect(fn () => $this->actingAs($admin)->patch(route('admin.claims.approve', $claim)))
+        ->toThrow(RuntimeException::class, 'Simulated failure');
+
+    $this->assertDatabaseHas('business_claims', [
+        'id' => $claim->id,
+        'status' => BusinessClaimStatus::PENDING->value,
+        'reviewed_by' => null,
+    ]);
+    expect($business->fresh()->is_claimed)->toBeFalse();
+    $this->assertDatabaseMissing('business_user', [
+        'business_id' => $business->id,
+        'user_id' => $user->id,
+    ]);
+});
