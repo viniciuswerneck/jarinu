@@ -85,10 +85,10 @@ O seeder cria/atualiza a conta de super administrador com base nas variáveis do
 ```env
 ADMIN_NAME=Administrador
 ADMIN_EMAIL=admin@portaljarinu.com.br
-ADMIN_PASSWORD=password
+ADMIN_PASSWORD=
 ```
 
-Altere esses valores antes de executar `php artisan migrate --seed` em ambientes compartilhados ou públicos. A conta recebe o papel `super_admin`.
+**Defina `ADMIN_PASSWORD` com uma senha forte e única antes de executar `php artisan migrate --seed`.** O seeder falha intencionalmente se `ADMIN_PASSWORD` estiver ausente ou vazio, para evitar a criação de uma conta administrativa com credencial padrão conhecida. Nunca use senhas padrão ou previsíveis, especialmente em ambientes compartilhados, de homologação ou públicos. A conta recebe o papel `super_admin`.
 
 ## Testes e qualidade
 

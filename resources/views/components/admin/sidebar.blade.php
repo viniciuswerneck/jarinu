@@ -26,6 +26,7 @@
 @endphp
 
 <aside
+    id="menu-admin"
     class="fixed inset-y-0 left-0 z-50 w-72 -translate-x-full transform border-r border-slate-800 bg-slate-950 transition-transform duration-200 ease-out lg:static lg:translate-x-0"
     :class="{ 'translate-x-0': sidebarOpen, '-translate-x-full': !sidebarOpen }"
     aria-label="Menu administrativo"

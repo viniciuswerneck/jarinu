@@ -12,4 +12,7 @@ it('shows admin dashboard for super admin', function () {
     $response->assertSee('Painel Administrativo');
     $response->assertSee('Usuários');
     $response->assertSee('Classificados');
+    $response->assertSee('id="menu-admin"', false);
+    $response->assertSee('aria-controls="menu-admin"', false);
+    $response->assertSee(':aria-expanded="sidebarOpen.toString()"', false);
 });

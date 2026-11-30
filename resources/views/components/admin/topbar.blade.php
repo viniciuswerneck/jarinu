@@ -5,7 +5,7 @@
             class="inline-flex items-center justify-center rounded-md p-2 text-slate-600 transition hover:bg-slate-100 hover:text-slate-900 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 lg:hidden"
             @click="sidebarOpen = true"
             aria-controls="menu-admin"
-            aria-expanded="false"
+            :aria-expanded="sidebarOpen.toString()"
         >
             <span class="sr-only">Abrir menu administrativo</span>
             <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">

@@ -46,3 +46,49 @@ it('seeds a super admin idempotently from environment', function () {
         unset($_SERVER['ADMIN_NAME'], $_SERVER['ADMIN_EMAIL'], $_SERVER['ADMIN_PASSWORD']);
     }
 });
+
+it('fails when ADMIN_PASSWORD is missing', function () {
+    putenv('ADMIN_NAME=Administrador');
+    putenv('ADMIN_EMAIL=admin@portaljarinu.com.br');
+    putenv('ADMIN_PASSWORD');
+    $_ENV['ADMIN_NAME'] = 'Administrador';
+    $_ENV['ADMIN_EMAIL'] = 'admin@portaljarinu.com.br';
+    unset($_ENV['ADMIN_PASSWORD']);
+    $_SERVER['ADMIN_NAME'] = 'Administrador';
+    $_SERVER['ADMIN_EMAIL'] = 'admin@portaljarinu.com.br';
+    unset($_SERVER['ADMIN_PASSWORD']);
+
+    try {
+        expect(fn () => $this->seed(AdminUserSeeder::class))
+            ->toThrow(RuntimeException::class, 'ADMIN_PASSWORD must be set to a non-empty value before seeding the super admin user.');
+    } finally {
+        putenv('ADMIN_NAME');
+        putenv('ADMIN_EMAIL');
+        putenv('ADMIN_PASSWORD');
+        unset($_ENV['ADMIN_NAME'], $_ENV['ADMIN_EMAIL'], $_ENV['ADMIN_PASSWORD']);
+        unset($_SERVER['ADMIN_NAME'], $_SERVER['ADMIN_EMAIL'], $_SERVER['ADMIN_PASSWORD']);
+    }
+});
+
+it('fails when ADMIN_PASSWORD is empty', function () {
+    putenv('ADMIN_NAME=Administrador');
+    putenv('ADMIN_EMAIL=admin@portaljarinu.com.br');
+    putenv('ADMIN_PASSWORD=');
+    $_ENV['ADMIN_NAME'] = 'Administrador';
+    $_ENV['ADMIN_EMAIL'] = 'admin@portaljarinu.com.br';
+    $_ENV['ADMIN_PASSWORD'] = '';
+    $_SERVER['ADMIN_NAME'] = 'Administrador';
+    $_SERVER['ADMIN_EMAIL'] = 'admin@portaljarinu.com.br';
+    $_SERVER['ADMIN_PASSWORD'] = '';
+
+    try {
+        expect(fn () => $this->seed(AdminUserSeeder::class))
+            ->toThrow(RuntimeException::class, 'ADMIN_PASSWORD must be set to a non-empty value before seeding the super admin user.');
+    } finally {
+        putenv('ADMIN_NAME');
+        putenv('ADMIN_EMAIL');
+        putenv('ADMIN_PASSWORD');
+        unset($_ENV['ADMIN_NAME'], $_ENV['ADMIN_EMAIL'], $_ENV['ADMIN_PASSWORD']);
+        unset($_SERVER['ADMIN_NAME'], $_SERVER['ADMIN_EMAIL'], $_SERVER['ADMIN_PASSWORD']);
+    }
+});
