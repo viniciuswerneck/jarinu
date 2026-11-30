@@ -5,6 +5,7 @@ namespace App\Http\Controllers;
 use App\Enums\ContactMessageStatus;
 use App\Enums\ContactSubject;
 use App\Models\ContactMessage;
+use App\Models\Setting;
 use App\Notifications\NewContactMessage;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -51,7 +52,7 @@ class ContactController extends Controller
             'status' => ContactMessageStatus::NEW,
         ]);
 
-        Notification::route('mail', config('mail.contact_address') ?: config('mail.from.address'))
+        Notification::route('mail', Setting::contactEmail())
             ->notify(new NewContactMessage($contact));
 
         return redirect()->route('contact.create')->with('status', self::SUCCESS);

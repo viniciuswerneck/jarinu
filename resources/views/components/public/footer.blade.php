@@ -10,6 +10,13 @@
                     <p class="mt-5 max-w-md text-sm leading-6 text-brand-100/80">
                         Comércios, serviços, eventos, classificados e a história de Jarinu em um só lugar. Feito para quem vive e visita a cidade.
                     </p>
+                    @if ($socialLinks = \App\Models\Setting::socialLinks())
+                        <ul class="mt-5 flex flex-wrap gap-2 text-sm">
+                            @foreach ($socialLinks as $label => $url)
+                                <li><a href="{{ $url }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center rounded-full bg-white/10 px-3 py-1.5 font-semibold text-white transition hover:bg-white/20">{{ $label }}</a></li>
+                            @endforeach
+                        </ul>
+                    @endif
                 </div>
 
                 <div class="grid grid-cols-2 gap-8 sm:grid-cols-3 lg:col-span-7">
@@ -59,7 +66,7 @@
                 <p>
                     &copy; {{ date('Y') }} Tem em Jarinu. Desenvolvido por
                     <a href="https://lab.werneck.dev.br/" target="_blank" rel="noopener" class="font-semibold text-sun-300 underline-offset-2 hover:text-sun-200 hover:underline">WerneckLab</a>.
-                    @if (preg_match('/^G-[A-Z0-9]{4,20}$/', (string) config('services.google_analytics.id')))
+                    @if (\App\Models\Setting::analyticsId())
                         · <button type="button" onclick="window.dispatchEvent(new CustomEvent('open-cookie-consent'))" class="underline underline-offset-2 hover:text-white">Preferências de cookies</button>
                     @endif
                 </p>

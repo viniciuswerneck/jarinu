@@ -17,7 +17,21 @@
             Ir para o conteúdo principal
         </a>
 
-        <div x-data="{ sidebarOpen: false }" class="min-h-screen bg-slate-100 lg:flex">
+        <div
+            x-data="{
+                sidebarOpen: false,
+                collapsed: (() => { try { return localStorage.getItem('admin-sidebar-collapsed') === '1'; } catch (e) { return false; } })(),
+                toggleSidebar() {
+                    if (window.matchMedia('(min-width: 1024px)').matches) {
+                        this.collapsed = ! this.collapsed;
+                        try { localStorage.setItem('admin-sidebar-collapsed', this.collapsed ? '1' : '0'); } catch (e) {}
+                    } else {
+                        this.sidebarOpen = true;
+                    }
+                },
+            }"
+            class="min-h-screen bg-slate-100 lg:flex"
+        >
             <div
                 x-show="sidebarOpen"
                 x-cloak

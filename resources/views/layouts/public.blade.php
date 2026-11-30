@@ -23,6 +23,9 @@
         </a>
 
         <div class="flex min-h-svh flex-col bg-cream">
+            @if ($announcement = \App\Models\Setting::announcement())
+                <div class="bg-brand-800 px-4 py-2 text-center text-sm font-medium text-white" role="status">{{ $announcement }}</div>
+            @endif
             <x-public.navbar />
 
             <main id="conteudo-principal" class="flex-1">
