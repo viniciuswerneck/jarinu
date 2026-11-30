@@ -9,7 +9,7 @@ function overturePlace(array $overrides = []): array
 {
     return array_merge([
         'id' => (string) Str::uuid(),
-        'name' => 'Chaveiro Chavelar',
+        'name' => 'GD Portas e Janelas',
         'category' => 'home_service',
         'confidence' => 0.94,
         'street' => 'Rua Pedro Lorencini, 143',
@@ -46,7 +46,7 @@ it('imports places as published businesses with mapped data', function () {
 
     $business = Business::query()->where('overture_id', $place['id'])->firstOrFail();
 
-    expect($business->name)->toBe('Chaveiro Chavelar')
+    expect($business->name)->toBe('GD Portas e Janelas')
         ->and($business->status)->toBe(BusinessStatus::PUBLISHED)
         ->and($business->source)->toBe(OverturePlaceImporter::SOURCE)
         ->and($business->phone)->toBe('(11) 91964-1008')

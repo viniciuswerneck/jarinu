@@ -39,6 +39,13 @@ class OverturePlaceImporter
      * @var array<string, list<string>>
      */
     private const CATEGORY_MAP = [
+        'industria' => ['manufacturer', 'supplier_or_distributor', 'corporate_or_business_office'],
+        'lojas-e-presentes' => [
+            'shopping', 'electronics_store', 'flowers_and_gifts_store', 'specialty_store', 'sporting_goods_store',
+            'arts_crafts_and_hobby_store', 'department_store', 'books_music_and_video_store', 'shopping_mall',
+        ],
+        'sitios-e-chacaras' => ['farm'],
+        'associacoes-e-entidades' => ['social_or_community_service'],
         'restaurantes' => ['restaurant', 'fast_food_restaurant'],
         'alimentacao' => ['casual_eatery', 'bar', 'cafe', 'brewery', 'distillery', 'smoothie_juice_bar', 'food_and_drink', 'food_service'],
         'mercados' => ['food_and_beverage_store', 'convenience_store', 'farmers_market', 'wholesaler'],
@@ -71,8 +78,25 @@ class OverturePlaceImporter
     ];
 
     /**
-     * O nome diz mais que a categoria do Overture nestes casos (ex.: padarias
-     * aparecem como "food_and_beverage_store").
+     * Nomes que indicam algo que não é comércio (igrejas, órgãos públicos).
+     *
+     * @var list<string>
+     */
+    private const EXCLUDED_NAME_PATTERNS = [
+        '/\b(igreja|paroquia|assembleia de deus|congregacao|templo|ministerio)\b/u',
+        '/\b(inss|instituto nacional do seguro social|prefeitura|camara municipal|delegacia)\b/u',
+    ];
+
+    /**
+     * Cidades vizinhas: lugar com uma delas no nome e sem "Jarinu" é de fora.
+     *
+     * @var list<string>
+     */
+    private const OTHER_CITIES = ['vinhedo', 'itatiba', 'jundiai', 'atibaia', 'campo limpo', 'varzea paulista', 'braganca', 'louveira', 'valinhos'];
+
+    /**
+     * O nome diz mais que a categoria do Overture (ex.: padarias aparecem como
+     * "food_and_beverage_store", sítios como "shopping_mall"). Primeiro que casar vence.
      *
      * @var array<string, string>
      */
@@ -83,6 +107,16 @@ class OverturePlaceImporter
         '/\b(pet ?shop|veterinari[ao])\b/u' => 'pet-shop',
         '/\b(imobiliaria|imoveis)\b/u' => 'imobiliarias',
         '/\b(pousada|hotel|chale|chales)\b/u' => 'hospedagem',
+        '/\b(sitio|chacara|fazenda|haras|rancho|estancia)\b/u' => 'sitios-e-chacaras',
+        '/\b(pizzaria|churrascaria|restaurante)\b/u' => 'restaurantes',
+        '/\b(pastelaria|acai|lanchonete|sorveteria|doceria|cafeteria|hamburgueria)\b/u' => 'alimentacao',
+        '/\b(policlinica|clinica|odonto\w*|dentista|fisioterapia|psicolog\w*)\b/u' => 'saude',
+        '/\b(estetica|salao|barbearia|cabeleireir\w*|manicure)\b/u' => 'beleza-e-estetica',
+        '/\b(jiu ?jitsu|academia|crossfit|pilates|karate|judo)\b/u' => 'lazer',
+        '/\b(assistencia tecnica|conserto|chaveiro)\b/u' => 'servicos',
+        '/\b(papelaria|floricultura|flores|presentes|magazine|bazar|utilidades|tabacaria|bikes?|bicicletas|baterias)\b/u' => 'lojas-e-presentes',
+        '/\b(associa\w*|fundacao|\blar\b)/u' => 'associacoes-e-entidades',
+        '/\b(industria|metalurgica|fundicao|usinagem|marmoraria)\b/u' => 'industria',
     ];
 
     /**
@@ -128,7 +162,8 @@ class OverturePlaceImporter
                 continue;
             }
 
-            if (in_array($place['category'] ?? null, self::EXCLUDED_CATEGORIES, true)) {
+            $slug = self::classify($name, $place['category'] ?? null);
+            if ($slug === false) {
                 $result['excluded']++;
 
                 continue;
@@ -145,7 +180,7 @@ class OverturePlaceImporter
             $published = $confidence >= self::MIN_CONFIDENCE_TO_PUBLISH;
 
             Business::query()->create([
-                'category_id' => $this->resolveCategoryId($normalized, $place['category'] ?? null),
+                'category_id' => $this->categoryId($slug),
                 'name' => $name,
                 'slug' => Business::uniqueSlug($name),
                 'address' => $this->nullableString($place['street'] ?? null),
@@ -238,23 +273,52 @@ class OverturePlaceImporter
         };
     }
 
-    private function resolveCategoryId(string $normalizedName, mixed $category): ?int
+    /**
+     * Slug da categoria do guia para um lugar, ou false quando o lugar não é
+     * comércio nem serviço (igreja, órgão público, outra cidade).
+     */
+    public static function classify(string $name, ?string $overtureCategory): string|false
     {
-        $this->categoryIds ??= Category::query()->where('type', 'guide')->pluck('id', 'slug')->all();
+        $normalized = self::normalizeName($name);
+
+        if (in_array($overtureCategory, self::EXCLUDED_CATEGORIES, true)) {
+            return false;
+        }
+
+        foreach (self::EXCLUDED_NAME_PATTERNS as $pattern) {
+            if (preg_match($pattern, $normalized)) {
+                return false;
+            }
+        }
+
+        if (! str_contains($normalized, 'jarinu')) {
+            foreach (self::OTHER_CITIES as $city) {
+                if (preg_match('/\b'.$city.'\b/u', $normalized)) {
+                    return false;
+                }
+            }
+        }
 
         foreach (self::NAME_CATEGORY_PATTERNS as $pattern => $slug) {
-            if (preg_match($pattern, $normalizedName) && isset($this->categoryIds[$slug])) {
-                return $this->categoryIds[$slug];
+            if (preg_match($pattern, $normalized)) {
+                return $slug;
             }
         }
 
         foreach (self::CATEGORY_MAP as $slug => $categories) {
-            if (in_array($category, $categories, true)) {
-                return $this->categoryIds[$slug] ?? null;
+            if (in_array($overtureCategory, $categories, true)) {
+                return $slug;
             }
         }
 
-        return $this->categoryIds['outros'] ?? null;
+        return 'outros';
+    }
+
+    public function categoryId(string $slug): ?int
+    {
+        $this->categoryIds ??= Category::query()->where('type', 'guide')->pluck('id', 'slug')->all();
+
+        return $this->categoryIds[$slug] ?? $this->categoryIds['outros'] ?? null;
     }
 
     private function nullableString(mixed $value): ?string
