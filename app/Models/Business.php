@@ -2,6 +2,7 @@
 
 namespace App\Models;
 
+use App\Enums\BusinessReviewStatus;
 use App\Enums\BusinessStatus;
 use App\Support\WhatsApp;
 use Database\Factories\BusinessFactory;
@@ -64,6 +65,21 @@ class Business extends Model
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
+    }
+
+    public function reviews(): HasMany
+    {
+        return $this->hasMany(BusinessReview::class);
+    }
+
+    public function approvedReviews(): HasMany
+    {
+        return $this->hasMany(BusinessReview::class)->where('status', BusinessReviewStatus::APPROVED);
+    }
+
+    public function corrections(): HasMany
+    {
+        return $this->hasMany(BusinessCorrection::class);
     }
 
     public function claims(): HasMany

@@ -29,5 +29,13 @@ class AppServiceProvider extends ServiceProvider
         RateLimiter::for('classified-submissions', function (Request $request) {
             return Limit::perHour(10)->by($request->user()?->id ?: $request->ip());
         });
+
+        RateLimiter::for('business-corrections', function (Request $request) {
+            return Limit::perHour(5)->by($request->user()?->id ?: $request->ip());
+        });
+
+        RateLimiter::for('business-reviews', function (Request $request) {
+            return Limit::perHour(10)->by($request->user()?->id ?: $request->ip());
+        });
     }
 }

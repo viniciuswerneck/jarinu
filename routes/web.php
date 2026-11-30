@@ -2,6 +2,8 @@
 
 use App\Http\Controllers\Admin\BusinessClaimController as AdminBusinessClaimController;
 use App\Http\Controllers\Admin\BusinessController as AdminBusinessController;
+use App\Http\Controllers\Admin\BusinessCorrectionController as AdminBusinessCorrectionController;
+use App\Http\Controllers\Admin\BusinessReviewController as AdminBusinessReviewController;
 use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\ClassifiedController as AdminClassifiedController;
 use App\Http\Controllers\Admin\DashboardController;
@@ -9,6 +11,8 @@ use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\BusinessClaimController;
 use App\Http\Controllers\BusinessController;
+use App\Http\Controllers\BusinessCorrectionController;
+use App\Http\Controllers\BusinessReviewController;
 use App\Http\Controllers\ClassifiedController;
 use App\Http\Controllers\Dashboard\BusinessPostController;
 use App\Http\Controllers\Dashboard\BusinessProfileController;
@@ -37,8 +41,14 @@ Route::middleware('auth')->group(function () {
     Route::post('/guia/{business:slug}/reivindicar', [BusinessClaimController::class, 'store'])
         ->middleware('throttle:business-submissions')
         ->name('businesses.claims.store');
+    Route::post('/guia/{business:slug}/avaliar', [BusinessReviewController::class, 'store'])
+        ->middleware('throttle:business-reviews')
+        ->name('guide.reviews.store');
 });
 Route::get('/guia/{business:slug}', [BusinessController::class, 'show'])->name('guide.show');
+Route::post('/guia/{business:slug}/correcao', [BusinessCorrectionController::class, 'store'])
+    ->middleware('throttle:business-corrections')
+    ->name('guide.corrections.store');
 
 Route::get('/historia', [PageController::class, 'historyIndex'])->name('history.index');
 Route::get('/historia/{slug}', [PageController::class, 'history'])->name('history.show');
@@ -98,6 +108,11 @@ Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(fun
     Route::patch('classifieds/{classified:slug}/approve', [AdminClassifiedController::class, 'approve'])->name('classifieds.approve');
     Route::patch('classifieds/{classified:slug}/reject', [AdminClassifiedController::class, 'reject'])->name('classifieds.reject');
     Route::delete('classifieds/{classified:slug}', [AdminClassifiedController::class, 'destroy'])->name('classifieds.destroy');
+    Route::get('reviews', [AdminBusinessReviewController::class, 'index'])->name('reviews.index');
+    Route::patch('reviews/{review}/approve', [AdminBusinessReviewController::class, 'approve'])->name('reviews.approve');
+    Route::patch('reviews/{review}/reject', [AdminBusinessReviewController::class, 'reject'])->name('reviews.reject');
+    Route::get('corrections', [AdminBusinessCorrectionController::class, 'index'])->name('corrections.index');
+    Route::patch('corrections/{correction}/resolve', [AdminBusinessCorrectionController::class, 'resolve'])->name('corrections.resolve');
     Route::get('claims', [AdminBusinessClaimController::class, 'index'])->name('claims.index');
     Route::patch('claims/{claim}/approve', [AdminBusinessClaimController::class, 'approve'])->name('claims.approve');
     Route::patch('claims/{claim}/reject', [AdminBusinessClaimController::class, 'reject'])->name('claims.reject');
