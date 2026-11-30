@@ -63,6 +63,11 @@ class User extends Authenticatable
             ->withTimestamps();
     }
 
+    public function classifieds(): HasMany
+    {
+        return $this->hasMany(Classified::class);
+    }
+
     public function businessClaims(): HasMany
     {
         return $this->hasMany(BusinessClaim::class);

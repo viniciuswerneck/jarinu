@@ -6,8 +6,10 @@ use App\Http\Controllers\Admin\CategoryController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\BusinessClaimController;
 use App\Http\Controllers\BusinessController;
+use App\Http\Controllers\ClassifiedController;
 use App\Http\Controllers\Dashboard\BusinessPostController;
 use App\Http\Controllers\Dashboard\BusinessProfileController;
+use App\Http\Controllers\Dashboard\ClassifiedController as DashboardClassifiedController;
 use App\Http\Controllers\GuideController;
 use App\Http\Controllers\ProfileController;
 use Illuminate\Support\Facades\Route;
@@ -28,6 +30,20 @@ Route::middleware('auth')->group(function () {
         ->name('businesses.claims.store');
 });
 Route::get('/guia/{business:slug}', [BusinessController::class, 'show'])->name('guide.show');
+
+Route::get('/classificados', [ClassifiedController::class, 'index'])->name('classifieds.index');
+Route::get('/classificados/{classified:slug}', [ClassifiedController::class, 'show'])->name('classifieds.show');
+
+Route::middleware('auth')->prefix('dashboard/classifieds')->name('dashboard.classifieds.')->group(function () {
+    Route::get('/', [DashboardClassifiedController::class, 'index'])->name('index');
+    Route::get('/create', [DashboardClassifiedController::class, 'create'])->name('create');
+    Route::post('/', [DashboardClassifiedController::class, 'store'])->middleware('throttle:classified-submissions')->name('store');
+    Route::get('/{classified:slug}/edit', [DashboardClassifiedController::class, 'edit'])->name('edit');
+    Route::put('/{classified:slug}', [DashboardClassifiedController::class, 'update'])->middleware('throttle:classified-submissions')->name('update');
+    Route::patch('/{classified:slug}/renew', [DashboardClassifiedController::class, 'renew'])->name('renew');
+    Route::patch('/{classified:slug}/close', [DashboardClassifiedController::class, 'close'])->name('close');
+    Route::delete('/{classified:slug}', [DashboardClassifiedController::class, 'destroy'])->name('destroy');
+});
 
 Route::get('/dashboard', function () {
     return view('dashboard');

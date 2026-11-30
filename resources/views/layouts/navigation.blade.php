@@ -16,6 +16,9 @@
                     <x-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                         Meu painel
                     </x-nav-link>
+                    <x-nav-link :href="route('dashboard.classifieds.index')" :active="request()->routeIs('dashboard.classifieds.*')">
+                        Meus anúncios
+                    </x-nav-link>
                     @if (Auth::user()->businesses()->exists())
                         <x-nav-link :href="route('dashboard.businesses.index')" :active="request()->routeIs('dashboard.businesses.*')">
                             Minhas empresas
@@ -86,6 +89,9 @@
         <div class="pt-2 pb-3 space-y-1">
             <x-responsive-nav-link :href="route('dashboard')" :active="request()->routeIs('dashboard')">
                 Meu painel
+            </x-responsive-nav-link>
+            <x-responsive-nav-link :href="route('dashboard.classifieds.index')" :active="request()->routeIs('dashboard.classifieds.*')">
+                Meus anúncios
             </x-responsive-nav-link>
             @if (Auth::user()->businesses()->exists())
                 <x-responsive-nav-link :href="route('dashboard.businesses.index')" :active="request()->routeIs('dashboard.businesses.*')">
