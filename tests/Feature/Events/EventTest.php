@@ -108,22 +108,25 @@ it('forbids regular users from managing events', function () {
     expect(Event::query()->count())->toBe(0);
 });
 
-it('lists upcoming published events and hides drafts and past events', function () {
-    Event::factory()->create(['title' => 'Show na praça']);
+it('lists published events from the current month forward and hides drafts and older events', function () {
+    Event::factory()->create(['title' => 'Show na praça', 'starts_at' => now()->endOfMonth()->addDay()->setTime(19, 0), 'ends_at' => now()->endOfMonth()->addDay()->setTime(22, 0)]);
     Event::factory()->draft()->create(['title' => 'Evento rascunho']);
-    Event::factory()->create(['title' => 'Quermesse passada', 'starts_at' => now()->subDays(10), 'ends_at' => now()->subDays(10)->addHours(4)]);
+    Event::factory()->create(['title' => 'Quermesse passada', 'starts_at' => now()->subMonthNoOverflow()->startOfMonth()->addDays(5)->setTime(10, 0), 'ends_at' => now()->subMonthNoOverflow()->startOfMonth()->addDays(5)->setTime(14, 0)]);
     Event::factory()->create(['title' => 'Exposição em andamento', 'starts_at' => now()->subDays(2), 'ends_at' => now()->addDays(3)]);
+    Event::factory()->create(['title' => 'Feira do começo do mês', 'starts_at' => now()->startOfMonth()->setTime(9, 0), 'ends_at' => now()->startOfMonth()->setTime(12, 0)]);
 
     $this->get(route('events.index'))
         ->assertOk()
         ->assertSee('Show na praça')
         ->assertSee('Exposição em andamento')
+        ->assertSee('Feira do começo do mês')
         ->assertDontSee('Evento rascunho')
         ->assertDontSee('Quermesse passada');
 
     $this->get(route('events.index', ['periodo' => 'anteriores']))
         ->assertSee('Quermesse passada')
-        ->assertDontSee('Show na praça');
+        ->assertDontSee('Show na praça')
+        ->assertDontSee('Feira do começo do mês');
 });
 
 it('filters events by category', function () {

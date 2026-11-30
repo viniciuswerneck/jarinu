@@ -100,9 +100,11 @@ class Event extends Model
      */
     public function scopeUpcoming(Builder $query): Builder
     {
-        return $query->where(function ($query) {
-            $query->where('ends_at', '>=', now())
-                ->orWhere(fn ($query) => $query->whereNull('ends_at')->where('starts_at', '>=', now()->startOfDay()));
+        $startOfMonth = now()->startOfMonth();
+
+        return $query->where(function ($query) use ($startOfMonth) {
+            $query->where('ends_at', '>=', $startOfMonth)
+                ->orWhere(fn ($query) => $query->whereNull('ends_at')->where('starts_at', '>=', $startOfMonth));
         });
     }
 
@@ -112,9 +114,11 @@ class Event extends Model
      */
     public function scopePast(Builder $query): Builder
     {
-        return $query->where(function ($query) {
-            $query->where('ends_at', '<', now())
-                ->orWhere(fn ($query) => $query->whereNull('ends_at')->where('starts_at', '<', now()->startOfDay()));
+        $startOfMonth = now()->startOfMonth();
+
+        return $query->where(function ($query) use ($startOfMonth) {
+            $query->where('ends_at', '<', $startOfMonth)
+                ->orWhere(fn ($query) => $query->whereNull('ends_at')->where('starts_at', '<', $startOfMonth));
         });
     }
 
