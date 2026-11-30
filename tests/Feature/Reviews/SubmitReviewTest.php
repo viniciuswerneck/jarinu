@@ -74,3 +74,10 @@ it('returns 404 for businesses that are not published', function () {
         ->post(route('guide.reviews.store', $draft), ['rating' => 5])
         ->assertNotFound();
 });
+
+it('sends the user back to the review form when validation fails', function () {
+    $this->actingAs(User::factory()->create())
+        ->from(route('guide.show', $this->business))
+        ->post(route('guide.reviews.store', $this->business), ['rating' => 9])
+        ->assertRedirect(route('guide.show', $this->business).'#avaliacoes');
+});

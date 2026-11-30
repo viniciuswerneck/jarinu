@@ -15,7 +15,7 @@
             @csrf
             <div>
                 <label for="correction-message" class="block text-sm font-semibold text-brand-950">O que está errado?</label>
-                <textarea id="correction-message" x-ref="message" name="message" rows="4" maxlength="2000" required class="mt-2 block w-full rounded-2xl border-slate-200 text-sm shadow-sm focus:border-brand-500 focus:ring-brand-500" placeholder="Ex.: o telefone mudou, o endereço está errado, o comércio fechou...">{{ old('message') }}</textarea>
+                <textarea id="correction-message" x-ref="message" name="message" rows="4" minlength="10" maxlength="2000" required class="mt-2 block w-full rounded-2xl border-slate-200 text-sm shadow-sm focus:border-brand-500 focus:ring-brand-500" placeholder="Ex.: o telefone mudou, o endereço está errado, o comércio fechou...">{{ old('message') }}</textarea>
                 <x-input-error :messages="$correctionErrors->get('message')" class="mt-2" />
             </div>
             <div class="grid gap-3 sm:grid-cols-2 lg:grid-cols-1">

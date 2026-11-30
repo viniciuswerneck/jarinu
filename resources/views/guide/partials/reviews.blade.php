@@ -29,6 +29,7 @@
                 <article class="{{ ! $loop->last ? 'border-b border-slate-100 pb-5' : '' }}">
                     <div class="flex flex-wrap items-center gap-x-3 gap-y-1 text-sm">
                         <x-public.stars :rating="$review->rating" size="h-4 w-4" />
+                        <span class="sr-only">{{ $review->rating }} de 5 estrelas</span>
                         <span class="font-semibold text-brand-950">{{ \Illuminate\Support\Str::of($review->user?->name ?? 'Visitante')->explode(' ')->first() }}</span>
                         <time datetime="{{ $review->created_at->toISOString() }}" class="text-slate-500">{{ $review->created_at->format('d/m/Y') }}</time>
                     </div>
@@ -55,7 +56,7 @@
                     <div class="mt-2 flex items-center gap-1" @mouseleave="$el.dataset.hover = ''">
                         @for ($i = 1; $i <= 5; $i++)
                             <label class="cursor-pointer">
-                                <input type="radio" name="rating" value="{{ $i }}" class="peer sr-only" x-model.number="rating" @checked((int) old('rating', $myReview?->rating) === $i)>
+                                <input type="radio" name="rating" value="{{ $i }}" class="peer sr-only" x-model.number="rating" required @checked((int) old('rating', $myReview?->rating) === $i)>
                                 <span class="sr-only">{{ $i }} {{ $i === 1 ? 'estrela' : 'estrelas' }}</span>
                                 <svg viewBox="0 0 20 20" fill="currentColor" aria-hidden="true" class="h-8 w-8 rounded transition peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500" :class="rating >= {{ $i }} ? 'text-sun-400' : 'text-slate-200 hover:text-sun-200'"><path d="M10 1.5l2.6 5.3 5.9.9-4.3 4.1 1 5.8L10 14.9l-5.2 2.7 1-5.8L1.5 7.7l5.9-.9L10 1.5z" /></svg>
                             </label>

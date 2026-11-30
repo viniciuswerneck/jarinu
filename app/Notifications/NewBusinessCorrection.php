@@ -13,6 +13,14 @@ class NewBusinessCorrection extends Notification implements ShouldQueue
 {
     use Queueable;
 
+    /** Se a avaliação/correção for apagada antes do envio, descarta o e-mail. */
+    public bool $deleteWhenMissingModels = true;
+
+    public int $tries = 3;
+
+    /** @var list<int> */
+    public array $backoff = [60, 300];
+
     public function __construct(public BusinessCorrection $correction) {}
 
     /**

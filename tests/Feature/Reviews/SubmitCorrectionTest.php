@@ -70,3 +70,9 @@ it('returns 404 for businesses that are not published', function () {
     $this->post(route('guide.corrections.store', $draft), ['message' => 'Telefone está errado.'])
         ->assertNotFound();
 });
+
+it('sends the visitor back to the correction form when validation fails', function () {
+    $this->from(route('guide.show', $this->business))
+        ->post(route('guide.corrections.store', $this->business), ['message' => 'curto'])
+        ->assertRedirect(route('guide.show', $this->business).'#dados-corretos');
+});

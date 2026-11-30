@@ -77,3 +77,10 @@ it('shows the data check block', function () {
         ->assertSee('Estes dados estão corretos?')
         ->assertSee(route('guide.corrections.store', $this->business), false);
 });
+
+it('announces each review rating to screen readers', function () {
+    BusinessReview::factory()->approved()->create(['business_id' => $this->business->id, 'rating' => 4]);
+
+    $this->get(route('guide.show', $this->business))
+        ->assertSee('<span class="sr-only">4 de 5 estrelas</span>', false);
+});

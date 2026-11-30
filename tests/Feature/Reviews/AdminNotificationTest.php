@@ -43,3 +43,11 @@ it('builds the review email with the business name', function () {
     expect($mail->subject)->toBe("Nova avaliação em {$review->business->name}")
         ->and(implode(' ', $mail->introLines))->toContain('Atendimento ótimo');
 });
+
+it('retries failed emails and drops them when the record was deleted', function () {
+    foreach ([new NewBusinessReview(BusinessReview::factory()->create()), new NewBusinessCorrection(BusinessCorrection::factory()->create())] as $notification) {
+        expect($notification->deleteWhenMissingModels)->toBeTrue()
+            ->and($notification->tries)->toBe(3)
+            ->and($notification->backoff)->toBe([60, 300]);
+    }
+});

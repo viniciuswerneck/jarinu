@@ -193,6 +193,18 @@ php artisan overture:import-businesses
 
 Licença dos dados: CDLA-Permissive-2.0 na maior parte (algumas fontes em Apache-2.0 ou CC0), o que permite guardar e exibir os dados.
 
+## E-mail e fila
+
+Os avisos ao admin (avaliação nova, dados reportados como errados) saem por e-mail, pela fila (`QUEUE_CONNECTION=database`). O envio usa a conta da Hostinger configurada no `.env` (`MAIL_*`; a senha vai em `MAIL_PASSWORD`).
+
+Sem um worker processando a fila, os e-mails ficam parados na tabela `jobs` (o site continua funcionando). Localmente, `composer run dev` já sobe o worker; ou rode:
+
+```bash
+php artisan queue:work --tries=3
+```
+
+Em produção, mantenha um worker rodando (Supervisor) ou, em hospedagem compartilhada, um cron a cada minuto com `php artisan queue:work --stop-when-empty --tries=3`. Envios que falham três vezes vão para `failed_jobs` (`php artisan queue:retry all` reenvia).
+
 ## Fluxo de empresas no guia
 
 1. **Importadas do OSM** entram publicadas como "não reivindicado".
