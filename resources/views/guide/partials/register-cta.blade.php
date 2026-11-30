@@ -15,7 +15,7 @@
     </ul>
 
     <div class="relative mt-6 flex flex-col gap-3 sm:flex-row sm:items-center sm:gap-5">
-        <a href="{{ route('businesses.register.create') }}" class="press inline-flex items-center justify-center gap-2 rounded-full bg-sun-400 px-5 py-3 text-sm font-semibold text-brand-950 shadow-sm hover:bg-sun-300">
+        <a href="{{ route('businesses.register.create') }}" class="press inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-sun-400 px-5 py-3 text-sm font-semibold text-brand-950 shadow-sm hover:bg-sun-300">
             Cadastrar minha empresa grátis <x-icon name="arrow-right" class="h-4 w-4" />
         </a>
         <a href="{{ route('guide.index') }}" class="text-sm font-semibold text-brand-100/85 underline-offset-2 hover:text-white hover:underline">Já está no guia? Procure e reivindique seu perfil</a>
