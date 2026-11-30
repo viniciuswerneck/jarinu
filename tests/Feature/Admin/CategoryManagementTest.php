@@ -60,3 +60,19 @@ it('allows super admin to delete a category', function () {
     $response->assertRedirect(route('admin.categories.index'));
     $this->assertDatabaseMissing('categories', ['id' => $category->id]);
 });
+
+it('returns not found for non-guide categories on admin category endpoints', function () {
+    $admin = User::factory()->create();
+    $admin->forceFill(['role' => UserRole::SUPER_ADMIN])->save();
+    $category = Category::factory()->create(['type' => 'news', 'slug' => 'noticias']);
+
+    $this->actingAs($admin)->get(route('admin.categories.edit', $category))->assertNotFound();
+    $this->actingAs($admin)->put(route('admin.categories.update', $category), [
+        'name' => 'Noticias',
+        'slug' => 'noticias-atualizada',
+        'is_active' => true,
+    ])->assertNotFound();
+    $this->actingAs($admin)->delete(route('admin.categories.destroy', $category))->assertNotFound();
+
+    $this->assertDatabaseHas('categories', ['id' => $category->id, 'slug' => 'noticias', 'type' => 'news']);
+});

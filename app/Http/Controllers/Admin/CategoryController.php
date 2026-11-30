@@ -39,6 +39,8 @@ class CategoryController extends Controller
 
     public function edit(Category $category): View
     {
+        $this->ensureGuideCategory($category);
+
         return view('admin.categories.edit', [
             'category' => $category,
         ]);
@@ -46,6 +48,8 @@ class CategoryController extends Controller
 
     public function update(UpdateCategoryRequest $request, Category $category): RedirectResponse
     {
+        $this->ensureGuideCategory($category);
+
         $category->update($request->validated());
 
         return redirect()
@@ -55,10 +59,17 @@ class CategoryController extends Controller
 
     public function destroy(Category $category): RedirectResponse
     {
+        $this->ensureGuideCategory($category);
+
         $category->delete();
 
         return redirect()
             ->route('admin.categories.index')
             ->with('status', 'Categoria removida com sucesso.');
+    }
+
+    private function ensureGuideCategory(Category $category): void
+    {
+        abort_unless($category->type === 'guide', 404);
     }
 }
