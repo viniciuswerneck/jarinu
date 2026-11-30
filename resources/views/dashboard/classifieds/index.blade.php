@@ -69,7 +69,7 @@
                 </article>
             @empty
                 <div class="bg-white p-10 text-center border border-slate-200 shadow-sm sm:rounded-2xl">
-                    <p class="text-sm text-slate-600">Você ainda não publicou nenhum anúncio.</p>
+                    <p class="text-sm text-slate-600">Você ainda não publicou nenhum anúncio. Anunciar no Tem em Jarinu é grátis.</p>
                     <a href="{{ route('dashboard.classifieds.create') }}" class="mt-4 inline-flex items-center rounded-md bg-brand-700 px-4 py-2 text-sm font-semibold text-white hover:bg-brand-800">Criar meu primeiro anúncio</a>
                 </div>
             @endforelse

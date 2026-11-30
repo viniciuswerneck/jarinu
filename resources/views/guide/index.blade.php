@@ -1,7 +1,7 @@
 <x-public-layout>
     <x-slot:title>Guia de comércios e serviços</x-slot:title>
 
-    <x-public.page-hero eyebrow="Guia" icon="store" title="Comércios e serviços de Jarinu" description="Encontre empresas, profissionais e serviços da cidade, com contato, endereço e horário.">
+    <x-public.page-hero eyebrow="Guia" icon="store" title="Comércios e serviços de Jarinu" description="Encontre empresas, profissionais e serviços da cidade, com contato, endereço e horário. Tem um negócio? Cadastre-se grátis.">
         <x-slot:actions>
             <form method="GET" action="{{ route('guide.index') }}" class="flex max-w-3xl flex-col gap-2 rounded-3xl bg-white p-2 shadow-xl shadow-brand-900/10 ring-1 ring-brand-100 sm:flex-row sm:items-center sm:rounded-full">
                 <label for="q" class="sr-only">Busca</label>
@@ -26,7 +26,7 @@
                     @php($style = $category->style())
                     <a href="{{ route('guide.index', ['categoria' => $category->slug]) }}" class="{{ $categorySlug === $category->slug ? $style['bg'].' text-white' : 'bg-white/90 text-slate-700 ring-1 ring-black/5 hover:bg-white' }} inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition"><x-icon :name="$style['icon']" class="h-3.5 w-3.5" />{{ $category->name }}</a>
                 @endforeach
-                <a href="{{ route('businesses.register.create') }}" class="press inline-flex items-center gap-1.5 rounded-full bg-sun-400 px-3.5 py-1.5 text-xs font-bold text-brand-950 transition hover:bg-sun-300">+ Cadastrar minha empresa</a>
+                <a href="{{ route('businesses.register.create') }}" class="press inline-flex items-center gap-1.5 rounded-full bg-sun-400 px-3.5 py-1.5 text-xs font-bold text-brand-950 transition hover:bg-sun-300">+ Cadastrar minha empresa grátis</a>
             </div>
         </x-slot:actions>
     </x-public.page-hero>

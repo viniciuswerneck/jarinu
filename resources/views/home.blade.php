@@ -154,10 +154,14 @@
                 <x-public.hills tone="dark" class="absolute inset-x-0 bottom-0 h-16 opacity-60" />
                 <div class="relative flex flex-col gap-6 sm:flex-row sm:items-center sm:justify-between">
                     <div class="max-w-xl">
-                        <h2 class="text-3xl font-semibold text-white">Tem um negócio em Jarinu?</h2>
-                        <p class="mt-3 text-brand-50">Reivindique o perfil da sua empresa no guia: atualize horários e contatos e publique promoções para toda a cidade.</p>
+                        <p class="inline-flex rounded-full bg-white/15 px-3 py-1 text-xs font-semibold uppercase tracking-[0.18em] text-sun-200">Grátis para comércios</p>
+                        <h2 class="mt-3 text-3xl font-semibold text-white">Tem um negócio em Jarinu?</h2>
+                        <p class="mt-3 text-brand-50">Cadastre sua empresa grátis no guia, reivindique seu perfil, atualize contatos e horários e apareça para quem procura na cidade.</p>
                     </div>
-                    <a href="{{ route('guide.index') }}" class="press inline-flex shrink-0 items-center justify-center rounded-full bg-sun-400 px-6 py-3 text-sm font-bold text-brand-950 shadow-lg transition hover:bg-sun-300">Encontrar minha empresa</a>
+                    <div class="flex shrink-0 flex-col gap-3 sm:items-end">
+                        <a href="{{ route('businesses.register.create') }}" class="press inline-flex items-center justify-center rounded-full bg-sun-400 px-6 py-3 text-sm font-bold text-brand-950 shadow-lg transition hover:bg-sun-300">Cadastrar minha empresa grátis</a>
+                        <a href="{{ route('guide.index') }}" class="inline-flex items-center justify-center rounded-full px-6 py-3 text-sm font-semibold text-white ring-1 ring-white/25 transition hover:bg-white/10">Já está no guia? Encontrar empresa</a>
+                    </div>
                 </div>
             </div>
         </div>

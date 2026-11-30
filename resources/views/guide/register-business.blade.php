@@ -6,7 +6,7 @@
             <p class="text-sm font-semibold uppercase tracking-[0.2em] text-brand-700">Guia</p>
             <h1 class="mt-2 text-3xl font-bold tracking-tight text-slate-950">Cadastrar nova empresa</h1>
             <p class="mt-3 text-sm leading-6 text-slate-600">
-                Não encontrou sua empresa no guia? Envie os dados para análise. O perfil só será publicado após aprovação do administrador.
+                Não encontrou sua empresa no guia? O cadastro é <strong class="font-semibold text-slate-900">gratuito</strong>. Envie os dados para análise e o perfil será publicado após aprovação do administrador.
             </p>
         </div>
     </section>

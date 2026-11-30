@@ -39,6 +39,7 @@
                             @endauth
                             <li><a href="{{ route('dashboard.classifieds.create') }}" class="transition hover:text-white">Anunciar grátis</a></li>
                         </ul>
+                            <li><a href="{{ route('businesses.register.create') }}" class="transition hover:text-white">Cadastrar empresa grátis</a></li>
                     </div>
                     @php($institutionalPages = \App\Models\Page::query()->published()->section(\App\Models\Page::SECTION_INSTITUTIONAL)->get(['id', 'section', 'title', 'slug']))
                     @if ($institutionalPages->isNotEmpty())

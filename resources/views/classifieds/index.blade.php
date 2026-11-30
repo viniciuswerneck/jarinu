@@ -1,7 +1,7 @@
 <x-public-layout>
     <x-slot:title>Classificados</x-slot:title>
 
-    <x-public.page-hero eyebrow="Classificados" icon="tag" title="Achados da vizinhança" description="Anúncios de moradores de Jarinu. O contato é direto com quem anunciou, por WhatsApp ou telefone.">
+    <x-public.page-hero eyebrow="Classificados" icon="tag" title="Achados da vizinhança" description="Anúncios de moradores de Jarinu. O contato é direto com quem anunciou, por WhatsApp ou telefone. Anunciar é grátis.">
         <x-slot:actions>
             <form method="GET" action="{{ route('classifieds.index') }}" class="flex max-w-3xl flex-col gap-2 rounded-3xl bg-white p-2 shadow-xl shadow-brand-900/10 ring-1 ring-brand-100 sm:flex-row sm:items-center sm:rounded-full">
                 <label for="q" class="sr-only">Busca</label>
