@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\EventController as AdminEventController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\BusinessClaimController;
 use App\Http\Controllers\BusinessController;
+use App\Http\Controllers\BusinessReviewController;
 use App\Http\Controllers\ClassifiedController;
 use App\Http\Controllers\Dashboard\BusinessPostController;
 use App\Http\Controllers\Dashboard\BusinessProfileController;
@@ -37,6 +38,9 @@ Route::middleware('auth')->group(function () {
     Route::post('/guia/{business:slug}/reivindicar', [BusinessClaimController::class, 'store'])
         ->middleware('throttle:business-submissions')
         ->name('businesses.claims.store');
+    Route::post('/guia/{business:slug}/avaliar', [BusinessReviewController::class, 'store'])
+        ->middleware('throttle:business-reviews')
+        ->name('guide.reviews.store');
 });
 Route::get('/guia/{business:slug}', [BusinessController::class, 'show'])->name('guide.show');
 
