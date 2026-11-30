@@ -43,12 +43,13 @@ it('shows the data source and the services page publicly', function () {
 
     $this->get(route('pages.show', 'servicos'))
         ->assertOk()
-        ->assertSee('não é o site oficial da Prefeitura', false)
+        ->assertDontSee('não é o site oficial da Prefeitura', false)
         ->assertSee('(11) 4016-8200')
         ->assertSee('href="https://www.jarinu.sp.gov.br/ouvidoria"', false);
 
     $this->get(route('history.show', 'jarinu-hoje'))
         ->assertOk()
         ->assertSee('17 de abril de 1949')
-        ->assertSee('37.535');
+        ->assertSee('37.535')
+        ->assertDontSee('Fontes:');
 });

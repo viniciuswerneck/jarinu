@@ -122,7 +122,7 @@
                                         Não reivindicada
                                     @endif
                                 </td>
-                                <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-600">{{ match (true) { $business->source === 'overture' => 'Overture Maps', $business->source === 'prefeitura' => 'Prefeitura', (bool) $business->osm_id => 'OpenStreetMap', default => 'Cadastro' } }}</td>
+                                <td class="whitespace-nowrap px-6 py-4 text-sm text-slate-600">{{ ($business->source || $business->osm_id) ? 'Importado' : 'Cadastro' }}</td>
                                 <td class="whitespace-nowrap px-6 py-4 text-right text-sm">
                                     <div class="flex items-center justify-end gap-3">
                                         <a href="{{ route('guide.show', $business) }}" target="_blank" class="font-semibold text-slate-600 hover:text-slate-900">Ver</a>

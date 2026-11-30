@@ -14,7 +14,7 @@ class TourismPagesSeeder extends Seeder
 
 ---
 
-**Fontes consultadas:** [Secretaria de Turismo e Viagens de SP](https://plataforma.turismo.sp.gov.br/conheca-o-municipio-turistico-de-jarinu), [Viagem e Turismo](https://viagemeturismo.abril.com.br/brasil/o-que-fazer-em-jarinu-a-menos-de-uma-hora-de-sao-paulo/), [Prefeitura de Jarinu](https://www.jarinu.sp.gov.br/). Confirme horários, valores e funcionamento antes de visitar.
+Confirme horários, valores e funcionamento antes de visitar.
 MD;
 
         $pages = [

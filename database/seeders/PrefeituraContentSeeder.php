@@ -27,8 +27,6 @@ class PrefeituraContentSeeder extends Seeder
 
     private function seedHistoryPages(): void
     {
-        $sources = "\n\n---\n\n*Fontes: [Prefeitura de Jarinu – Sobre a Cidade](https://www.jarinu.sp.gov.br/cidade/sobre-a-cidade) e IBGE (História resumida, Área territorial 2022 e Censo 2022).*";
-
         $pages = [
             [
                 'slug' => 'origem-de-jarinu',
@@ -89,7 +87,7 @@ Jarinu conquistou sua emancipação político-administrativa em **17 de abril de
 
 ## Um jarinuense ilustre
 
-O professor **Francisco da Silveira Bueno**, nascido em **20 de agosto de 1898**, é lembrado pela Prefeitura como uma das personalidades da cidade. Poeta, gramático e lexicógrafo, tornou-se conhecido em todo o país pelos seus dicionários da língua portuguesa.
+O professor **Francisco da Silveira Bueno**, nascido em **20 de agosto de 1898**, é lembrado como uma das personalidades da cidade. Poeta, gramático e lexicógrafo, tornou-se conhecido em todo o país pelos seus dicionários da língua portuguesa.
 MD,
             ],
             [
@@ -104,19 +102,19 @@ A igreja da padroeira da cidade tem origem no patrimônio de terras doado a Noss
 
 ## Centro Histórico Cultural Divanir Vitório Contesini
 
-Espaço dedicado à memória e à cultura de Jarinu, listado pela Prefeitura entre os atrativos históricos do município.
+Espaço dedicado à memória e à cultura de Jarinu, um dos atrativos históricos do município.
 
 ## Casarão de José Ignácio
 
-Um dos casarões históricos da cidade. Segundo a Prefeitura, está **fechado para um projeto de restauro**.
+Um dos casarões históricos da cidade. Está **fechado para um projeto de restauro**.
 
 ## Praça do Cristo e Parque Orestes Lorencini
 
-Dois dos destaques do turismo local apontados pela Prefeitura.
+Dois dos destaques do turismo local.
 
 ## Festa do Morango
 
-Uma das festas mais tradicionais da cidade, divulgada pela Prefeitura entre os destaques do turismo de Jarinu. Acompanhe as datas na [Agenda](/agenda).
+Uma das festas mais tradicionais da cidade e um dos destaques do turismo de Jarinu. Acompanhe as datas na [Agenda](/agenda).
 
 > Conhece a história de algum desses lugares ou tem fotos antigas de Jarinu? Ajude a contar essa história — [fale com a equipe do Tem em Jarinu](/contato).
 MD,
@@ -134,7 +132,7 @@ MD,
                     'section' => Page::SECTION_HISTORY,
                     'title' => $page['title'],
                     'summary' => $page['summary'],
-                    'body' => $page['body'].$sources,
+                    'body' => $page['body'],
                     'position' => $page['position'],
                     'is_published' => true,
                 ],
@@ -147,7 +145,7 @@ MD,
         $gov = 'https://www.jarinu.sp.gov.br';
 
         $body = <<<MD
-> O Tem em Jarinu é uma iniciativa independente e **não é o site oficial da Prefeitura**. Os links abaixo levam aos canais oficiais. Confirme horários e telefones antes de se deslocar.
+> Os links abaixo levam aos canais oficiais. Confirme horários e telefones antes de se deslocar.
 
 ## Emergências
 
@@ -209,7 +207,7 @@ O [Centro de Soluções]({$gov}/centro-de-solucoes) reúne **Poupatempo**, **Pro
 
 ---
 
-*Informações reunidas a partir do [site oficial da Prefeitura de Jarinu]({$gov}). Os números de emergência são nacionais.*
+*Os números de emergência são nacionais.*
 MD;
 
         if ($this->editedByAdmin('servicos')) {

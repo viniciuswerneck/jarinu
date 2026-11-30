@@ -48,7 +48,7 @@ O **Tem em Jarinu** reúne em um só lugar o guia de comércios e serviços, a a
 - **Guia:** os perfis iniciais vêm de dados públicos encontrados na internet. Cada empresa pode reivindicar o próprio perfil para mantê-lo atualizado e publicar novidades.
 - **Classificados:** qualquer pessoa cadastrada pode anunciar gratuitamente. Todo anúncio passa por análise antes de ser publicado.
 - **Agenda:** os eventos são conferidos e publicados pela equipe do Tem em Jarinu.
-- **História:** textos sobre a cidade, com as fontes indicadas.
+- **História:** textos sobre a cidade.
 
 O contato entre as pessoas é sempre direto, por WhatsApp ou telefone. O portal não intermedeia negociações nem recebe pagamentos.
 MD;
