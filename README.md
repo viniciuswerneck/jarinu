@@ -21,8 +21,9 @@ Criar um portal confiável, profissional e fácil de usar, com cara de produto g
 
 ## Pendências antes do lançamento
 
-- Verificação de e-mail e envio de e-mails (configuração do mailer).
-- Revisar "Termos de uso" e "Política de privacidade" e substituir os textos de exemplo da História pelo conteúdo oficial.
+- Domínio próprio e e-mail com SPF/DKIM/DMARC (hoje o envio sai de `send@werneck.dev.br`, sem DKIM).
+- Revisão jurídica dos Termos de uso e da Política de privacidade.
+- Configuração do servidor: `.env` de produção (`APP_ENV=production`, `APP_DEBUG=false`, `APP_URL`), cron do `schedule:run`, `storage:link`, `migrate --seed` e `guide:reclassify-outros`.
 
 ## Stack
 
@@ -278,9 +279,9 @@ tests/
 - O contato entre usuários/empresas será externo (WhatsApp/telefone/link), sem chat interno na primeira fase.
 - Não haverá funcionalidades de rede social (curtir/comentar/compartilhar/seguir) na primeira fase.
 
-## OpenStreetMap / ODbL
+## Fontes de dados e atribuição
 
-Parte dos dados do guia vem do OpenStreetMap, licenciado sob a **Open Database License (ODbL)**. O rodapé público exibe a atribuição "© colaboradores do OpenStreetMap" com link para <https://www.openstreetmap.org/copyright>, e ela deve ser mantida em qualquer página que mostre esses dados (incluindo mapas, quando forem adicionados).
+Os comércios do guia vêm do **Overture Maps** (CDLA-Permissive-2.0) e da página de Turismo da **Prefeitura de Jarinu**; o rodapé e o perfil de cada comércio citam a fonte. O importador do OpenStreetMap continua disponível: se ele for usado, os dados ficam sob a **ODbL** e a atribuição "© colaboradores do OpenStreetMap" (<https://www.openstreetmap.org/copyright>) precisa voltar ao rodapé.
 
 ## Licença
 

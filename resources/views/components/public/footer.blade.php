@@ -71,7 +71,7 @@
                     @endif
                 </p>
                 <p>
-                    Dados do guia em parte &copy; <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">colaboradores do OpenStreetMap</a> (ODbL).
+                    Dados públicos do guia: <a href="https://overturemaps.org" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">Overture Maps Foundation</a> (CDLA-Permissive-2.0) e <a href="https://www.jarinu.sp.gov.br/turismo" target="_blank" rel="noopener noreferrer" class="underline hover:text-white">Prefeitura de Jarinu</a>.
                 </p>
             </div>
         </div>

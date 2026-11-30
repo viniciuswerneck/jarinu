@@ -3,13 +3,32 @@
     <head>
         <meta charset="utf-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
-        <meta name="theme-color" content="#fbf8f1">
         <meta name="color-scheme" content="light">
         <meta name="csrf-token" content="{{ csrf_token() }}">
 
-        <title>{{ isset($title) ? $title.' · Tem em Jarinu' : 'Tem em Jarinu' }}</title>
+        @php
+            $pageTitle = isset($title) && trim((string) $title) !== '' ? trim((string) $title).' · Tem em Jarinu' : 'Tem em Jarinu';
+            $pageDescription = isset($description) && trim((string) $description) !== ''
+                ? \Illuminate\Support\Str::limit(trim(strip_tags((string) $description)), 200)
+                : 'Tem em Jarinu — guia de comércios, agenda, classificados e história da cidade em um só lugar.';
+        @endphp
+        <title>{{ $pageTitle }}</title>
         <x-favicons />
-        <meta name="description" content="Tem em Jarinu — guia de comércios, agenda, classificados e história da cidade em um só lugar.">
+        <meta name="description" content="{{ $pageDescription }}">
+        <link rel="canonical" href="{{ url()->current() }}">
+
+        {{-- Prévia ao compartilhar (WhatsApp, Facebook, X) --}}
+        <meta property="og:site_name" content="Tem em Jarinu">
+        <meta property="og:locale" content="pt_BR">
+        <meta property="og:type" content="website">
+        <meta property="og:title" content="{{ $pageTitle }}">
+        <meta property="og:description" content="{{ $pageDescription }}">
+        <meta property="og:url" content="{{ url()->current() }}">
+        <meta property="og:image" content="{{ url('/og-image.png') }}">
+        <meta property="og:image:width" content="1200">
+        <meta property="og:image:height" content="630">
+        <meta property="og:image:alt" content="Tem em Jarinu: tudo de Jarinu em um só lugar">
+        <meta name="twitter:card" content="summary_large_image">
         <link rel="alternate" type="application/rss+xml" title="{{ config('app.name', 'Tem em Jarinu') }}" href="{{ route('feed') }}">
 
         <link rel="preconnect" href="https://fonts.bunny.net">

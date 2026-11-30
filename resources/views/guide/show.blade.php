@@ -1,5 +1,6 @@
 <x-public-layout>
     <x-slot:title>{{ $business->name }}</x-slot:title>
+    <x-slot:description>{{ $business->name }} em Jarinu{{ $business->category ? ' · '.$business->category->name : '' }}. {{ $business->description ?: 'Endereço, telefone, horários e avaliações no Tem em Jarinu.' }}</x-slot:description>
 
     @php
         $style = $business->category?->style() ?? \App\Support\CategoryStyle::for(null);

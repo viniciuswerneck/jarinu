@@ -1,5 +1,6 @@
 <x-public-layout>
     <x-slot:title>{{ $page->title }}</x-slot:title>
+    <x-slot:description>{{ $page->summary }}</x-slot:description>
 
     @php
         $eyebrow = match ($page->section) {
