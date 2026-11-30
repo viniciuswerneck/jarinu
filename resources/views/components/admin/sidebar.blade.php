@@ -1,7 +1,7 @@
 @php
     $navigation = [
-        ['label' => 'Painel', 'active' => request()->routeIs('admin.dashboard'), 'icon' => 'dashboard'],
-        ['label' => 'Guia', 'active' => false, 'icon' => 'guide', 'soon' => true],
+        ['label' => 'Painel', 'route' => 'admin.dashboard', 'active' => request()->routeIs('admin.dashboard'), 'icon' => 'dashboard'],
+        ['label' => 'Categorias', 'route' => 'admin.categories.index', 'active' => request()->routeIs('admin.categories.*'), 'icon' => 'guide'],
         ['label' => 'Empresas', 'active' => false, 'icon' => 'business', 'soon' => true],
         ['label' => 'Classificados', 'active' => false, 'icon' => 'classifieds', 'soon' => true],
         ['label' => 'Agenda', 'active' => false, 'icon' => 'calendar', 'soon' => true],
@@ -50,8 +50,13 @@
                 @foreach ($navigation as $item)
                     <li>
                         @if ($item['active'] ?? false)
-                            <a href="{{ route('admin.dashboard') }}" class="flex items-center gap-3 rounded-lg bg-brand-800/30 px-3 py-2.5 text-sm font-semibold text-white ring-1 ring-inset ring-brand-700/40">
+                            <a href="{{ route($item['route']) }}" class="flex items-center gap-3 rounded-lg bg-brand-800/30 px-3 py-2.5 text-sm font-semibold text-white ring-1 ring-inset ring-brand-700/40">
                                 <svg class="h-5 w-5 text-brand-300" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">{!! $icon($item['icon']) !!}</svg>
+                                <span>{{ $item['label'] }}</span>
+                            </a>
+                        @elseif (isset($item['route']))
+                            <a href="{{ route($item['route']) }}" class="flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm font-medium text-slate-400 transition hover:bg-slate-900 hover:text-white">
+                                <svg class="h-5 w-5 text-slate-500" fill="none" viewBox="0 0 24 24" stroke-width="1.5" stroke="currentColor" aria-hidden="true">{!! $icon($item['icon']) !!}</svg>
                                 <span>{{ $item['label'] }}</span>
                             </a>
                         @else
