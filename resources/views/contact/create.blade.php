@@ -37,7 +37,7 @@
                         <div class="mt-2 flex flex-wrap gap-2">
                             @foreach ($subjects as $subject)
                                 <label class="cursor-pointer">
-                                    <input type="radio" name="subject" value="{{ $subject->value }}" @checked(old('subject', 'duvida') === $subject->value) required class="peer sr-only">
+                                    <input type="radio" name="subject" value="{{ $subject->value }}" @checked(old('subject', $defaultSubject) === $subject->value) required class="peer sr-only">
                                     <span class="inline-flex items-center rounded-full bg-white px-4 py-2 text-sm font-medium text-slate-700 ring-1 ring-inset ring-slate-200 transition-colors hover:bg-slate-50 peer-checked:bg-brand-700 peer-checked:text-white peer-checked:ring-brand-700 peer-focus-visible:ring-2 peer-focus-visible:ring-brand-500 peer-focus-visible:ring-offset-2">{{ $subject->label() }}</span>
                                 </label>
                             @endforeach

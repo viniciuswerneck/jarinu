@@ -17,9 +17,13 @@ class ContactController extends Controller
 {
     public const SUCCESS = 'Recebemos sua mensagem! Respondemos no e-mail informado.';
 
-    public function create(): View
+    public function create(Request $request): View
     {
-        return view('contact.create', ['subjects' => ContactSubject::cases()]);
+        return view('contact.create', [
+            'subjects' => ContactSubject::cases(),
+            // Links como /contato?assunto=evento já chegam com o assunto marcado.
+            'defaultSubject' => ContactSubject::tryFrom((string) $request->query('assunto'))?->value ?? ContactSubject::QUESTION->value,
+        ]);
     }
 
     public function store(Request $request): RedirectResponse

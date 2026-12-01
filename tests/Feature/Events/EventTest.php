@@ -204,3 +204,20 @@ it('formats event times the Brazilian way', function () {
     expect($sameDay->dateLabel())->toEndWith('das 7h às 12h30');
     expect($openEnded->dateLabel())->toEndWith('às 19h');
 });
+
+it('invites visitors to send their event from the agenda', function () {
+    $this->get(route('events.index'))
+        ->assertOk()
+        ->assertSee('Quer divulgar um evento nesta agenda?')
+        ->assertSee(route('contact.create', ['assunto' => 'evento']), false);
+});
+
+it('preselects the event subject on the contact form when coming from the agenda', function () {
+    $this->get(route('contact.create', ['assunto' => 'evento']))
+        ->assertOk()
+        ->assertSee('Divulgar evento')
+        ->assertSee('value="evento" checked', false);
+
+    $this->get(route('contact.create', ['assunto' => 'nao-existe']))
+        ->assertSee('value="duvida" checked', false);
+});

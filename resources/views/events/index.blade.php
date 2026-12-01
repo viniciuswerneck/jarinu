@@ -40,6 +40,20 @@
             @endforelse
 
             {{ $events->links() }}
+
+            <aside class="mt-12 flex flex-col gap-5 rounded-3xl bg-brand-950 p-6 text-white sm:flex-row sm:items-center sm:justify-between sm:p-8" aria-labelledby="divulgar-evento">
+                <div class="max-w-2xl">
+                    <h2 id="divulgar-evento" class="text-lg font-bold">Quer divulgar um evento nesta agenda?</h2>
+                    <p class="mt-2 text-sm leading-6 text-white/80">
+                        Mande pra gente o link da postagem do evento (Instagram, Facebook, site ou ingresso), com data, horário e local.
+                        A equipe confere as informações e publica na agenda, sem custo.
+                    </p>
+                </div>
+                <a href="{{ route('contact.create', ['assunto' => 'evento']) }}" class="press inline-flex shrink-0 items-center justify-center gap-2 whitespace-nowrap rounded-full bg-sun-400 px-5 py-2.5 text-sm font-bold text-brand-950 transition hover:bg-sun-300">
+                    <x-icon name="calendar" class="h-4 w-4" />
+                    Enviar meu evento
+                </a>
+            </aside>
         </div>
     </section>
 </x-public-layout>
