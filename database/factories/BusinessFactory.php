@@ -36,6 +36,8 @@ class BusinessFactory extends Factory
             'instagram' => null,
             'facebook' => null,
             'opening_hours' => null,
+            'opening_hours_structured' => null,
+            'logo_path' => null,
             'latitude' => null,
             'longitude' => null,
             'osm_type' => null,

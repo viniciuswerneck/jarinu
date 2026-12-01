@@ -11,6 +11,7 @@ use Illuminate\Database\Eloquent\Model;
 use Illuminate\Database\Eloquent\Relations\BelongsTo;
 use Illuminate\Database\Eloquent\Relations\BelongsToMany;
 use Illuminate\Database\Eloquent\Relations\HasMany;
+use Illuminate\Support\Facades\Storage;
 use Illuminate\Support\Str;
 
 class Business extends Model
@@ -37,6 +38,8 @@ class Business extends Model
         'instagram',
         'facebook',
         'opening_hours',
+        'opening_hours_structured',
+        'logo_path',
         'latitude',
         'longitude',
         'osm_type',
@@ -59,6 +62,7 @@ class Business extends Model
             'latitude' => 'decimal:7',
             'longitude' => 'decimal:7',
             'osm_id' => 'integer',
+            'opening_hours_structured' => 'array',
         ];
     }
 
@@ -97,6 +101,16 @@ class Business extends Model
     public function posts(): HasMany
     {
         return $this->hasMany(BusinessPost::class);
+    }
+
+    public function images(): HasMany
+    {
+        return $this->hasMany(BusinessImage::class)->orderBy('position');
+    }
+
+    public function logoUrl(): ?string
+    {
+        return $this->logo_path ? Storage::disk('public')->url($this->logo_path) : null;
     }
 
     public function isClaimed(): bool
