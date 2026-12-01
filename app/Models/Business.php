@@ -4,7 +4,9 @@ namespace App\Models;
 
 use App\Enums\BusinessReviewStatus;
 use App\Enums\BusinessStatus;
+use App\Services\Business\OpeningHoursEvaluator;
 use App\Support\WhatsApp;
+use Carbon\CarbonInterface;
 use Database\Factories\BusinessFactory;
 use Illuminate\Database\Eloquent\Factories\HasFactory;
 use Illuminate\Database\Eloquent\Model;
@@ -118,6 +120,14 @@ class Business extends Model
     public function logoUrl(): ?string
     {
         return $this->logo_path ? Storage::disk('public')->url($this->logo_path) : null;
+    }
+
+    /**
+     * @return array{state:string,label:string,detail:?string,is_open:bool}
+     */
+    public function openingStatus(?CarbonInterface $now = null): array
+    {
+        return app(OpeningHoursEvaluator::class)->forBusiness($this, $now);
     }
 
     public function isClaimed(): bool
