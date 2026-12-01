@@ -66,6 +66,13 @@ class Business extends Model
         ];
     }
 
+    protected static function booted(): void
+    {
+        static::deleting(function (Business $business) {
+            $business->images()->get()->each->delete();
+        });
+    }
+
     public function category(): BelongsTo
     {
         return $this->belongsTo(Category::class);
