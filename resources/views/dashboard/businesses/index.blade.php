@@ -1,8 +1,13 @@
 <x-app-layout>
     <x-slot name="header">
-        <h2 class="font-semibold text-xl text-slate-800 leading-tight">
-            Minhas empresas
-        </h2>
+        <div class="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+            <h2 class="font-semibold text-xl text-slate-800 leading-tight">
+                Minhas empresas
+            </h2>
+            <a href="{{ route('businesses.register.create') }}" class="inline-flex items-center justify-center rounded-md bg-brand-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-800">
+                Cadastrar empresa
+            </a>
+        </div>
     </x-slot>
 
     <div class="py-12">
@@ -17,6 +22,9 @@
                 <div class="p-6 text-slate-900">
                     @if ($businesses->isEmpty())
                         <p class="text-sm text-slate-600">Você ainda não possui empresas vinculadas ao seu perfil.</p>
+                        <a href="{{ route('businesses.register.create') }}" class="mt-4 inline-flex items-center justify-center rounded-md bg-brand-700 px-4 py-2 text-sm font-semibold text-white shadow-sm hover:bg-brand-800">
+                            Cadastrar minha empresa
+                        </a>
                     @else
                         <div class="overflow-x-auto">
                             <table class="min-w-full divide-y divide-slate-200">
