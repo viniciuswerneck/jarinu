@@ -1,6 +1,6 @@
 # Guia Fase 1A — Perfil confiável e acionável
 
-> **Status:** aprovado para spec em 2026-12-01; implementação pendente.  
+> **Status:** implementada em 2026-12-01.  
 > **Roadmap pai:** `docs/superpowers/specs/2026-12-01-guia-superior-roadmap.md` (Fase 1, subfase 1A).
 
 ## Contexto

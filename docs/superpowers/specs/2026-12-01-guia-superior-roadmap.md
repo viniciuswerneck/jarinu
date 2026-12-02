@@ -2,7 +2,7 @@
 
 > Status: em andamento (iniciado 2026-12-01). Cada fase vira spec + plano próprios no fluxo superpowers antes de implementar.
 >
-> - [~] **Fase 1A — Perfil confiável e acionável:** spec escrita em `docs/superpowers/specs/2026-12-01-guia-fase-1a-design.md` (aguardando aprovação para planejar/implementar). Subfases seguintes: 1B Busca, 1C Descoberta.
+> - [x] **Fase 1A — Perfil confiável e acionável:** implementada em 2026-12-01 (spec: `docs/superpowers/specs/2026-12-01-guia-fase-1a-design.md`, plano: `docs/superpowers/plans/2026-12-01-guia-fase-1a-plan.md`). Subfases seguintes: 1B Busca, 1C Descoberta.
 > - [ ] Fase 2, 3, 4 e base técnica transversal: pendentes.
 
 ## Contexto

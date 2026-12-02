@@ -251,8 +251,9 @@ Para **atualizar** depois: `git pull`, envie o `public/build` novo e rode o scri
 1. **Importadas do OSM** entram publicadas como "não reivindicado".
 2. Um usuário logado pode **reivindicar** um perfil (`/guia/{slug}/reivindicar`) ou **cadastrar empresa nova** (`/guia/cadastrar-empresa`), enviando comprovação. Cadastros novos ficam como rascunho até a análise. Há limite de 5 envios por hora por usuário.
 3. O admin aprova ou recusa em **Administração → Reivindicações**. Ao aprovar, o usuário vira responsável e o cadastro novo é publicado; ao recusar um cadastro novo, a empresa fica com status "recusada".
-4. O responsável aprovado edita o perfil e publica postagens em **Minhas empresas** (`/dashboard/businesses`).
+4. O responsável aprovado edita o perfil (horário estruturado, logo e galeria) e publica postagens em **Minhas empresas** (`/dashboard/businesses`).
 5. O admin pode editar, publicar ou despublicar qualquer empresa em **Administração → Empresas** (`/admin/businesses`).
+6. O admin gerencia feriados locais em **Administração → Feriados** (`/admin/holidays`), usados no cálculo de “Aberto agora”.
 
 ## Classificados
 
