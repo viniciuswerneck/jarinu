@@ -37,6 +37,10 @@ class OpeningHoursEvaluator
             return $this->unknown();
         }
 
+        if (! $this->hasAnyValidInterval($structured)) {
+            return $this->unknown();
+        }
+
         $now = $this->normalizeNow($now);
         $holiday = $this->holidayForDate($now);
 
@@ -91,6 +95,38 @@ class OpeningHoursEvaluator
     private function hasValidShape(array $structured): bool
     {
         return array_key_exists('days', $structured) && is_array($structured['days']);
+    }
+
+    /**
+     * @param  array<string, mixed>  $structured
+     */
+    private function hasAnyValidInterval(array $structured): bool
+    {
+        $days = $structured['days'];
+        if (! is_array($days)) {
+            return false;
+        }
+
+        foreach ($days as $intervals) {
+            if (! is_array($intervals)) {
+                continue;
+            }
+
+            foreach ($intervals as $interval) {
+                if (! is_array($interval)) {
+                    continue;
+                }
+
+                $open = $this->toMinutes($interval['open'] ?? null);
+                $close = $this->toMinutes($interval['close'] ?? null);
+
+                if ($open !== null && $close !== null && $close > $open) {
+                    return true;
+                }
+            }
+        }
+
+        return false;
     }
 
     private function holidayForDate(CarbonImmutable $date): ?Holiday

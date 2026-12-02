@@ -114,3 +114,18 @@ it('returns unknown for invalid or malformed structured hours without throwing',
     expect($status['state'])->toBe('unknown')
         ->and($status['is_open'])->toBeFalse();
 });
+
+it('returns unknown when structured hours shape is valid but all intervals are invalid', function () {
+    $business = businessWithHours([
+        'days' => [
+            'mon' => [['open' => '99:99', 'close' => 'bad']],
+            'tue' => [['open' => '18:00', 'close' => '08:00']],
+        ],
+    ]);
+
+    $status = app(OpeningHoursEvaluator::class)->forBusiness($business, CarbonImmutable::parse('2026-12-01 10:00:00', 'America/Sao_Paulo'));
+
+    expect($status['state'])->toBe('unknown')
+        ->and($status['is_open'])->toBeFalse()
+        ->and($status['label'])->toBe('Horário indisponível');
+});
