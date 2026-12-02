@@ -47,11 +47,17 @@
                 <div class="grid gap-6 md:grid-cols-2 xl:grid-cols-3">
                     @foreach ($businesses as $business)
                         @php($style = $business->category?->style() ?? \App\Support\CategoryStyle::for(null))
+                        @php($openingStatus = $business->openingStatus())
+                        @php($logoUrl = $business->logoUrl())
                         <article class="group relative flex flex-col overflow-hidden rounded-3xl bg-white shadow-sm ring-1 ring-black/5 transition-[transform,box-shadow] duration-200 ease-out-strong hover:-translate-y-1 hover:shadow-xl active:scale-[0.98]">
                             <div class="h-2 bg-gradient-to-r {{ $style['bar'] }}"></div>
                             <div class="flex flex-1 flex-col p-6">
                                 <div class="flex items-start gap-4">
-                                    <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl {{ $style['soft'] }} {{ $style['text'] }}"><x-fa :name="$style['icon']" class="h-6 w-6" /></span>
+                                    @if ($logoUrl)
+                                        <img src="{{ $logoUrl }}" alt="{{ $business->name }}" class="h-12 w-12 shrink-0 rounded-2xl object-cover ring-1 ring-black/5">
+                                    @else
+                                        <span class="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl {{ $style['soft'] }} {{ $style['text'] }}"><x-fa :name="$style['icon']" class="h-6 w-6" /></span>
+                                    @endif
                                     <div class="min-w-0">
                                         @if ($business->category)
                                             <p class="text-xs font-semibold uppercase tracking-[0.14em] {{ $style['text'] }}">{{ $business->category->name }}</p>
@@ -59,6 +65,13 @@
                                         <h2 class="mt-1 font-display text-xl font-semibold leading-snug text-brand-950">
                                             <a href="{{ route('guide.show', $business) }}" class="after:absolute after:inset-0 group-hover:text-brand-700">{{ $business->name }}</a>
                                         </h2>
+                                        @if ($openingStatus['state'] !== 'unknown')
+                                            <span @class([
+                                                'mt-2 inline-flex rounded-full px-2.5 py-0.5 text-[11px] font-semibold',
+                                                'bg-emerald-100 text-emerald-800' => $openingStatus['is_open'],
+                                                'bg-slate-100 text-slate-600' => ! $openingStatus['is_open'],
+                                            ])>{{ $openingStatus['is_open'] ? 'Aberto agora' : 'Fechado' }}</span>
+                                        @endif
                                     </div>
                                 </div>
 
