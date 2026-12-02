@@ -15,6 +15,7 @@ class BusinessController extends Controller
 
         $business->load([
             'category',
+            'images',
             'posts' => fn ($query) => $query->published()->latest('published_at')->latest(),
             'approvedReviews' => fn ($query) => $query->with('user:id,name')->latest()->limit(20),
         ])->loadAvg('approvedReviews', 'rating')->loadCount('approvedReviews');

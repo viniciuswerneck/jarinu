@@ -122,6 +122,24 @@ class Business extends Model
         return $this->logo_path ? Storage::disk('public')->url($this->logo_path) : null;
     }
 
+    public function mapsDirectionsUrl(): ?string
+    {
+        if ($this->latitude !== null && $this->longitude !== null) {
+            return 'https://www.google.com/maps/dir/?api=1&destination='.$this->latitude.','.$this->longitude;
+        }
+
+        $query = collect([$this->address, $this->neighborhood, $this->city, $this->state])
+            ->filter(fn ($value) => is_string($value) && trim($value) !== '')
+            ->implode(', ');
+
+        return $query !== '' ? 'https://www.google.com/maps/search/?api=1&query='.rawurlencode($query) : null;
+    }
+
+    public function shareUrl(): string
+    {
+        return route('guide.show', $this);
+    }
+
     /**
      * @return array{state:string,label:string,detail:?string,is_open:bool}
      */

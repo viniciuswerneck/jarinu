@@ -56,4 +56,15 @@ class BusinessImage extends Model
     {
         return $this->belongsTo(Business::class);
     }
+
+    public function url(?string $variant = null): string
+    {
+        $path = $this->path;
+
+        if ($variant !== null && is_array($this->variants) && is_string($this->variants[$variant] ?? null)) {
+            $path = $this->variants[$variant];
+        }
+
+        return Storage::disk('public')->url($path);
+    }
 }

@@ -8,6 +8,13 @@
         $instagram = \App\Models\Business::safeUrl($business->instagram);
         $facebook = \App\Models\Business::safeUrl($business->facebook);
         $hasContact = $business->phone || $business->whatsappUrl() || $business->email || $website || $instagram || $facebook;
+        $openingStatus = $business->openingStatus();
+        $structuredHours = is_array($business->opening_hours_structured) ? ($business->opening_hours_structured['days'] ?? null) : null;
+        $hasStructuredHours = $openingStatus['state'] !== 'unknown';
+        $mapsUrl = $business->mapsDirectionsUrl();
+        $shareUrl = $business->shareUrl();
+        $logoUrl = $business->logoUrl();
+        $dayLabels = ['mon' => 'Segunda', 'tue' => 'Terça', 'wed' => 'Quarta', 'thu' => 'Quinta', 'fri' => 'Sexta', 'sat' => 'Sábado', 'sun' => 'Domingo'];
     @endphp
 
     <section class="relative overflow-hidden bg-gradient-to-br {{ $style['bar'] }}">
@@ -27,8 +34,12 @@
             </nav>
 
             <div class="mt-8 flex flex-col gap-6 sm:flex-row sm:items-end">
-                <span class="flex h-20 w-20 shrink-0 items-center justify-center rounded-3xl bg-white {{ $style['text'] }} shadow-xl">
-                    <x-fa :name="$style['icon']" class="h-10 w-10" />
+                <span class="flex h-20 w-20 shrink-0 items-center justify-center overflow-hidden rounded-3xl bg-white {{ $style['text'] }} shadow-xl">
+                    @if ($logoUrl)
+                        <img src="{{ $logoUrl }}" alt="{{ $business->name }}" class="h-full w-full object-cover">
+                    @else
+                        <x-fa :name="$style['icon']" class="h-10 w-10" />
+                    @endif
                 </span>
                 <div class="min-w-0">
                     <div class="flex flex-wrap items-center gap-2">
@@ -39,6 +50,13 @@
                             <span class="rounded-full bg-white px-3 py-1 text-xs font-bold text-brand-800">✓ Perfil verificado</span>
                         @else
                             <span class="rounded-full bg-black/15 px-3 py-1 text-xs font-semibold text-white">Não reivindicado</span>
+                        @endif
+                        @if ($hasStructuredHours)
+                            <span @class([
+                                'rounded-full px-3 py-1 text-xs font-bold',
+                                'bg-emerald-100 text-emerald-800' => $openingStatus['is_open'],
+                                'bg-white/20 text-white' => ! $openingStatus['is_open'],
+                            ])>{{ $openingStatus['label'] }}</span>
                         @endif
                     </div>
                     <h1 class="mt-3 text-4xl font-semibold leading-tight text-white [overflow-wrap:anywhere] sm:text-5xl">{{ $business->name }}</h1>
@@ -64,7 +82,36 @@
                 @include('guide.partials.source-notice')
             </div>
         @endif
-        <div class="mx-auto grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+            <div class="rounded-3xl bg-white p-4 shadow-lg shadow-brand-900/5 ring-1 ring-black/5 sm:p-5">
+                <div class="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                    @if ($business->phone)
+                        <a href="tel:{{ preg_replace('/[^\d+]/', '', \Illuminate\Support\Str::before($business->phone, '/')) }}" class="press inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-cream px-4 py-3 text-sm font-semibold text-brand-900 ring-1 ring-brand-100 hover:bg-brand-50">
+                            <x-icon name="phone" class="h-5 w-5" />
+                            <span>Ligar</span>
+                        </a>
+                    @endif
+                    @if ($business->whatsappUrl())
+                        <a href="{{ $business->whatsappUrl() }}" target="_blank" rel="noopener noreferrer" class="press inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-[#1fa855] px-4 py-3 text-sm font-semibold text-white hover:bg-[#178f47]">
+                            <x-icon name="chat" class="h-5 w-5" />
+                            <span>WhatsApp</span>
+                        </a>
+                    @endif
+                    @if ($mapsUrl)
+                        <a href="{{ $mapsUrl }}" target="_blank" rel="noopener noreferrer" class="press inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-cream px-4 py-3 text-sm font-semibold text-brand-900 ring-1 ring-brand-100 hover:bg-brand-50">
+                            <x-icon name="map-pin" class="h-5 w-5" />
+                            <span>Como chegar</span>
+                        </a>
+                    @endif
+                    <button type="button" class="press inline-flex min-h-12 items-center justify-center gap-2 rounded-2xl bg-cream px-4 py-3 text-sm font-semibold text-brand-900 ring-1 ring-brand-100 hover:bg-brand-50" data-share-url="{{ $shareUrl }}" data-share-title="{{ $business->name }}" x-data="{ copied: false, async share() { const url = this.$el.dataset.shareUrl; const title = this.$el.dataset.shareTitle; if (navigator.share) { try { await navigator.share({ title, url }); return; } catch (e) { if (e.name === 'AbortError') return; } } try { await navigator.clipboard.writeText(url); this.copied = true; setTimeout(() => this.copied = false, 2000); return; } catch (e) {} const input = document.createElement('input'); input.value = url; document.body.appendChild(input); input.select(); document.execCommand('copy'); document.body.removeChild(input); this.copied = true; setTimeout(() => this.copied = false, 2000); } }" x-on:click="share()">
+                        <x-icon name="arrow-right" class="h-5 w-5" />
+                        <span x-text="copied ? 'Link copiado!' : 'Copiar link'">Copiar link</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <div class="mx-auto mt-8 grid max-w-7xl grid-cols-1 gap-8 px-4 sm:px-6 lg:grid-cols-3 lg:px-8">
             <div class="min-w-0 space-y-6 lg:col-span-2">
                 @if (session('status'))
                     <div class="flash-in rounded-2xl border border-brand-200 bg-brand-50 px-5 py-4 text-sm font-medium text-brand-800">{{ session('status') }}</div>
@@ -79,21 +126,65 @@
                     @endif
                 </div>
 
-                @if ($business->address || $business->opening_hours)
-                    <div class="grid gap-6 sm:grid-cols-2">
+                @if ($business->address || $hasStructuredHours || $business->opening_hours)
+                    <div class="grid gap-6 {{ ($business->address && ($hasStructuredHours || $business->opening_hours)) ? 'sm:grid-cols-2' : '' }}">
                         @if ($business->address)
                             <div class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-black/5">
                                 <h2 class="flex items-center gap-2 text-lg font-semibold text-brand-950"><x-icon name="map-pin" class="h-5 w-5 text-clay-500" />Endereço</h2>
                                 <p class="mt-3 leading-7 text-slate-700">{{ collect([$business->address, $business->neighborhood, $business->city.' - '.$business->state])->filter()->implode(', ') }}</p>
-                                <a href="https://www.openstreetmap.org/search?query={{ rawurlencode(collect([$business->address, $business->city, $business->state])->filter()->implode(', ')) }}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:text-brand-800">Ver no mapa <x-icon name="arrow-right" class="h-4 w-4" /></a>
+                                @if ($mapsUrl)
+                                    <a href="{{ $mapsUrl }}" target="_blank" rel="noopener noreferrer" class="mt-3 inline-flex items-center gap-1 text-sm font-semibold text-brand-700 hover:text-brand-800">Como chegar <x-icon name="arrow-right" class="h-4 w-4" /></a>
+                                @endif
                             </div>
                         @endif
-                        @if ($business->opening_hours)
+                        @if ($hasStructuredHours || $business->opening_hours)
                             <div class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-black/5">
-                                <h2 class="flex items-center gap-2 text-lg font-semibold text-brand-950"><x-icon name="clock" class="h-5 w-5 text-sun-500" />Horário</h2>
-                                <p class="mt-3 whitespace-pre-line leading-7 text-slate-700">{{ $business->opening_hours }}</p>
+                                <div class="flex flex-wrap items-center gap-3">
+                                    <h2 class="flex items-center gap-2 text-lg font-semibold text-brand-950"><x-icon name="clock" class="h-5 w-5 text-sun-500" />Horário</h2>
+                                    @if ($hasStructuredHours)
+                                        <span @class([
+                                            'inline-flex items-center rounded-full px-2.5 py-1 text-xs font-bold',
+                                            'bg-emerald-100 text-emerald-800' => $openingStatus['is_open'],
+                                            'bg-slate-100 text-slate-700' => ! $openingStatus['is_open'],
+                                        ])>{{ $openingStatus['label'] }}</span>
+                                    @endif
+                                </div>
+
+                                @if ($hasStructuredHours)
+                                    @if ($openingStatus['detail'])
+                                        <p class="mt-2 text-sm text-slate-600">{{ $openingStatus['detail'] }}</p>
+                                    @endif
+                                    <dl class="mt-4 space-y-2 text-sm">
+                                        @foreach ($dayLabels as $dayKey => $dayLabel)
+                                            @php($intervals = is_array($structuredHours[$dayKey] ?? null) ? $structuredHours[$dayKey] : [])
+                                            <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-2 last:border-0 last:pb-0">
+                                                <dt class="font-medium text-slate-700">{{ $dayLabel }}</dt>
+                                                <dd class="text-right text-slate-600">
+                                                    @if ($intervals === [])
+                                                        Fechado
+                                                    @else
+                                                        {{ collect($intervals)->map(fn ($interval) => ($interval['open'] ?? '').' - '.($interval['close'] ?? ''))->implode(', ') }}
+                                                    @endif
+                                                </dd>
+                                            </div>
+                                        @endforeach
+                                    </dl>
+                                @elseif ($business->opening_hours)
+                                    <p class="mt-3 whitespace-pre-line leading-7 text-slate-700">{{ $business->opening_hours }}</p>
+                                @endif
                             </div>
                         @endif
+                    </div>
+                @endif
+
+                @if ($business->images->isNotEmpty())
+                    <div class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-black/5 sm:p-8">
+                        <h2 class="text-2xl font-semibold text-brand-950">Fotos</h2>
+                        <div class="mt-5 grid grid-cols-2 gap-3 sm:grid-cols-3">
+                            @foreach ($business->images as $image)
+                                <img src="{{ $image->url('medium') }}" alt="{{ $image->alt_text ?: $business->name }}" loading="lazy" class="h-40 w-full rounded-2xl object-cover ring-1 ring-black/5">
+                            @endforeach
+                        </div>
                     </div>
                 @endif
 
