@@ -13,6 +13,7 @@
         ['label' => 'Contatos', 'route' => 'admin.contacts.index', 'active' => request()->routeIs('admin.contacts.*'), 'icon' => 'envelope'],
         ['label' => 'Classificados', 'route' => 'admin.classifieds.index', 'active' => request()->routeIs('admin.classifieds.*'), 'icon' => 'classifieds'],
         ['label' => 'Agenda', 'route' => 'admin.events.index', 'active' => request()->routeIs('admin.events.*'), 'icon' => 'calendar'],
+        ['label' => 'Feriados', 'route' => 'admin.holidays.index', 'active' => request()->routeIs('admin.holidays.*'), 'icon' => 'calendar-days'],
         ['label' => 'Turismo', 'route' => 'admin.pages.index', 'params' => ['secao' => 'tourism'], 'active' => request()->routeIs('admin.pages.*') && $isTourismPage, 'icon' => 'tourism'],
         ['label' => 'Páginas', 'route' => 'admin.pages.index', 'active' => request()->routeIs('admin.pages.*') && ! $isTourismPage, 'icon' => 'history'],
         ['label' => 'Usuários', 'route' => 'admin.users.index', 'active' => request()->routeIs('admin.users.*'), 'icon' => 'users'],

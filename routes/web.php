@@ -9,6 +9,7 @@ use App\Http\Controllers\Admin\ClassifiedController as AdminClassifiedController
 use App\Http\Controllers\Admin\ContactMessageController as AdminContactMessageController;
 use App\Http\Controllers\Admin\DashboardController;
 use App\Http\Controllers\Admin\EventController as AdminEventController;
+use App\Http\Controllers\Admin\HolidayController;
 use App\Http\Controllers\Admin\PageController as AdminPageController;
 use App\Http\Controllers\Admin\SettingController as AdminSettingController;
 use App\Http\Controllers\Admin\UserController as AdminUserController;
@@ -114,6 +115,7 @@ Route::get('/admin', DashboardController::class)
 
 Route::middleware(['auth', 'admin'])->prefix('admin')->name('admin.')->group(function () {
     Route::resource('categories', CategoryController::class)->except('show');
+    Route::resource('holidays', HolidayController::class)->except('show');
     Route::post('businesses/lote', [AdminBusinessController::class, 'bulk'])->name('businesses.bulk');
     Route::patch('businesses/{business}/publicar', [AdminBusinessController::class, 'publish'])->name('businesses.publish');
     Route::resource('businesses', AdminBusinessController::class)->only(['index', 'edit', 'update', 'destroy']);
