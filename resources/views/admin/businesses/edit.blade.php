@@ -87,9 +87,14 @@
                         @endforeach
                     </div>
 
+                    <div class="border-t border-slate-200 pt-6">
+                        <x-business-hours-editor :business="$business" />
+                    </div>
+
                     <div>
-                        <label for="opening_hours" class="block text-sm font-medium text-slate-700">Horário de funcionamento</label>
-                        <textarea id="opening_hours" name="opening_hours" rows="3" class="{{ $inputClass }}">{{ old('opening_hours', $business->opening_hours) }}</textarea>
+                        <label for="opening_hours" class="block text-sm font-medium text-slate-700">Observações / horário em texto (fallback)</label>
+                        <textarea id="opening_hours" name="opening_hours" rows="3" class="{{ $inputClass }}" placeholder="Ex.: Fechado em feriados municipais, horário especial em dezembro...">{{ old('opening_hours', $business->opening_hours) }}</textarea>
+                        <p class="mt-2 text-xs text-slate-500">Este texto é usado como fallback quando não houver horário estruturado, e também pode complementar observações.</p>
                         @error('opening_hours')<p class="mt-2 text-sm text-red-600">{{ $message }}</p>@enderror
                     </div>
 

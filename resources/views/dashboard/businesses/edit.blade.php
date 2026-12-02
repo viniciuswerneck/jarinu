@@ -112,9 +112,14 @@
                         </div>
                     </div>
 
+                    <div class="border-t border-slate-200 pt-6">
+                        <x-business-hours-editor :business="$business" />
+                    </div>
+
                     <div>
-                        <x-input-label for="opening_hours" value="Horário de funcionamento" />
-                        <textarea id="opening_hours" name="opening_hours" rows="3" class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500">{{ old('opening_hours', $business->opening_hours) }}</textarea>
+                        <x-input-label for="opening_hours" value="Observações / horário em texto (fallback)" />
+                        <textarea id="opening_hours" name="opening_hours" rows="3" class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500" placeholder="Ex.: Fechado em feriados municipais, horário especial em dezembro...">{{ old('opening_hours', $business->opening_hours) }}</textarea>
+                        <p class="mt-2 text-xs text-slate-500">Este texto é usado como fallback quando não houver horário estruturado, e também pode complementar observações.</p>
                         <x-input-error :messages="$errors->get('opening_hours')" class="mt-2" />
                     </div>
 
