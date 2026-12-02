@@ -40,6 +40,7 @@ Route::view('/offline', 'offline')->name('offline');
 Route::get('/guia', [GuideController::class, 'index'])->name('guide.index');
 Route::middleware(['auth', 'verified'])->group(function () {
     Route::get('/guia/cadastrar-empresa', [BusinessClaimController::class, 'createRegistration'])->name('businesses.register.create');
+    Route::get('/guia/cadastrar-empresa/sugestoes', [BusinessClaimController::class, 'suggestions'])->name('businesses.register.suggestions');
     Route::post('/guia/cadastrar-empresa', [BusinessClaimController::class, 'storeRegistration'])
         ->middleware('throttle:business-submissions')
         ->name('businesses.register.store');

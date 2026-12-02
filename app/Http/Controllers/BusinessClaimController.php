@@ -9,8 +9,11 @@ use App\Http\Requests\RegisterBusinessRequest;
 use App\Models\Business;
 use App\Models\BusinessClaim;
 use App\Models\Category;
+use Illuminate\Http\JsonResponse;
 use Illuminate\Http\RedirectResponse;
+use Illuminate\Http\Request;
 use Illuminate\Support\Facades\DB;
+use Illuminate\Support\Str;
 use Illuminate\View\View;
 
 class BusinessClaimController extends Controller
@@ -68,6 +71,36 @@ class BusinessClaimController extends Controller
         ]);
     }
 
+    public function suggestions(Request $request): JsonResponse
+    {
+        $name = trim((string) $request->query('name', ''));
+        $normalized = $this->normalizeSuggestionName($name);
+
+        if ($normalized === '' || mb_strlen($normalized) < 3) {
+            return response()->json([]);
+        }
+
+        $businesses = Business::query()
+            ->where('status', BusinessStatus::PUBLISHED)
+            ->latest('id')
+            ->limit(300)
+            ->get(['id', 'name', 'slug', 'is_claimed']);
+
+        $suggestions = $businesses
+            ->filter(fn (Business $business) => $this->isSimilarBusinessName($normalized, $this->normalizeSuggestionName($business->name)))
+            ->take(5)
+            ->map(fn (Business $business): array => [
+                'name' => $business->name,
+                'slug' => $business->slug,
+                'url' => route('guide.show', $business),
+                'claim_url' => route('guide.claim.create', $business),
+                'is_claimed' => (bool) $business->is_claimed,
+            ])
+            ->values();
+
+        return response()->json($suggestions);
+    }
+
     public function storeRegistration(RegisterBusinessRequest $request): RedirectResponse
     {
         $validated = $request->validated();
@@ -106,5 +139,42 @@ class BusinessClaimController extends Controller
         return redirect()
             ->route('guide.index')
             ->with('status', 'Solicitação de cadastro enviada para análise do administrador.');
+    }
+
+    private function normalizeSuggestionName(string $name): string
+    {
+        $normalized = Str::of($name)
+            ->ascii()
+            ->lower()
+            ->replaceMatches('/[^a-z0-9\s]/', ' ')
+            ->squish()
+            ->value();
+
+        return $normalized;
+    }
+
+    private function isSimilarBusinessName(string $needle, string $haystack): bool
+    {
+        if ($needle === '' || $haystack === '') {
+            return false;
+        }
+
+        if (str_contains($haystack, $needle) || str_contains($needle, $haystack)) {
+            return true;
+        }
+
+        $needleLength = mb_strlen($needle);
+        $haystackLength = mb_strlen($haystack);
+
+        if ($needleLength > 255 || $haystackLength > 255) {
+            $needle = mb_substr($needle, 0, 255);
+            $haystack = mb_substr($haystack, 0, 255);
+            $needleLength = mb_strlen($needle);
+        }
+
+        $distance = levenshtein($needle, $haystack);
+        $threshold = max(2, (int) floor($needleLength / 4));
+
+        return $distance <= $threshold;
     }
 }
