@@ -73,7 +73,13 @@ class BusinessClaimController extends Controller
 
     public function suggestions(Request $request): JsonResponse
     {
-        $name = trim((string) $request->query('name', ''));
+        $raw = $request->query('name', '');
+
+        if (! is_string($raw)) {
+            return response()->json([]);
+        }
+
+        $name = trim($raw);
         $normalized = $this->normalizeSuggestionName($name);
 
         if ($normalized === '' || mb_strlen($normalized) < 3) {

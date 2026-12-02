@@ -44,6 +44,10 @@ it('returns empty suggestions for empty or strange input without error', functio
 
     $this->actingAs($user)->getJson(route('businesses.register.suggestions', ['name' => '%_\\\'"']))
         ->assertOk();
+
+    $this->actingAs($user)->getJson(route('businesses.register.suggestions', ['name' => ['array']]))
+        ->assertOk()
+        ->assertExactJson([]);
 });
 
 it('requires authentication for suggestions endpoint', function () {
