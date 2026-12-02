@@ -14,7 +14,7 @@ it('shows open now badge on guide listing when business is open', function () {
         'name' => 'Farmácia Aberta',
         'slug' => 'farmacia-aberta',
         'status' => BusinessStatus::PUBLISHED,
-        'opening_hours_structured' => ['days' => ['tue' => [['open' => '08:00', 'close' => '18:00']], 'mon'=>[], 'wed'=>[], 'thu'=>[], 'fri'=>[], 'sat'=>[], 'sun'=>[]]],
+        'opening_hours_structured' => ['days' => ['tue' => [['open' => '08:00', 'close' => '18:00']], 'mon' => [], 'wed' => [], 'thu' => [], 'fri' => [], 'sat' => [], 'sun' => []]],
     ]);
 
     $this->get(route('guide.index'))->assertOk()->assertSee('Aberto agora');

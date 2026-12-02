@@ -55,7 +55,7 @@ it('suggests installing the app on mobile at most once a day, with a close butto
 });
 
 it('does not suggest installing the app in the admin', function () {
-    $admin = \App\Models\User::factory()->create(['role' => \App\Enums\UserRole::SUPER_ADMIN]);
+    $admin = User::factory()->create(['role' => UserRole::SUPER_ADMIN]);
 
     $this->actingAs($admin)->get('/admin')->assertDontSee('data-install-banner', false);
 });

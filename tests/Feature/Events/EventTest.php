@@ -5,6 +5,7 @@ use App\Models\Category;
 use App\Models\Event;
 use App\Models\User;
 use Illuminate\Http\UploadedFile;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Facades\Storage;
 
 function eventAdmin(): User
@@ -109,7 +110,7 @@ it('forbids regular users from managing events', function () {
 });
 
 it('lists published events from today forward in date order and hides drafts and finished ones', function () {
-    $this->travelTo(\Illuminate\Support\Carbon::parse('2026-11-15 12:00'));
+    $this->travelTo(Carbon::parse('2026-11-15 12:00'));
 
     Event::factory()->create(['title' => 'Show na praça', 'starts_at' => '2026-11-20 19:00', 'ends_at' => '2026-11-20 22:00']);
     Event::factory()->draft()->create(['title' => 'Evento rascunho', 'starts_at' => '2026-11-21 10:00']);
@@ -133,7 +134,7 @@ it('lists published events from today forward in date order and hides drafts and
 });
 
 it('shows the next three events on the home page in date order', function () {
-    $this->travelTo(\Illuminate\Support\Carbon::parse('2026-11-15 12:00'));
+    $this->travelTo(Carbon::parse('2026-11-15 12:00'));
 
     Event::factory()->create(['title' => 'Destaque distante', 'is_featured' => true, 'starts_at' => '2026-12-20 19:00', 'ends_at' => null]);
     Event::factory()->create(['title' => 'Terceiro evento', 'starts_at' => '2026-11-18 19:00', 'ends_at' => null]);

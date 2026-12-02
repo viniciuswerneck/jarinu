@@ -1,6 +1,13 @@
 <?php
 
+use App\Enums\BusinessCorrectionStatus;
+use App\Enums\BusinessReviewStatus;
+use App\Enums\ContactMessageStatus;
 use App\Enums\UserRole;
+use App\Models\Business;
+use App\Models\BusinessCorrection;
+use App\Models\BusinessReview;
+use App\Models\ContactMessage;
 use App\Models\User;
 
 it('shows admin dashboard for super admin', function () {
@@ -34,7 +41,7 @@ function dashboardAdmin(): User
 }
 
 it('shows the pending queue with links to each item', function () {
-    $review = \App\Models\BusinessReview::factory()->create(['status' => \App\Enums\BusinessReviewStatus::PENDING, 'rating' => 4]);
+    $review = BusinessReview::factory()->create(['status' => BusinessReviewStatus::PENDING, 'rating' => 4]);
 
     $this->actingAs(dashboardAdmin())->get('/admin')
         ->assertSee('Esperando você (1)')
@@ -48,22 +55,22 @@ it('says everything is up to date when nothing is pending', function () {
 });
 
 it('tells how many more are pending beyond the first ten', function () {
-    \App\Models\ContactMessage::factory()->count(13)->create(['status' => \App\Enums\ContactMessageStatus::NEW]);
+    ContactMessage::factory()->count(13)->create(['status' => ContactMessageStatus::NEW]);
     $this->actingAs(dashboardAdmin())->get('/admin')->assertSee('e mais 3 pendências');
 });
 
 it('escapes user text in the queue', function () {
-    \App\Models\ContactMessage::factory()->create(['status' => \App\Enums\ContactMessageStatus::NEW, 'name' => '<script>x</script>']);
+    ContactMessage::factory()->create(['status' => ContactMessageStatus::NEW, 'name' => '<script>x</script>']);
     $this->actingAs(dashboardAdmin())->get('/admin')->assertDontSee('<script>x</script>', false)->assertSee('&lt;script&gt;', false);
 });
 
 it('shows portal totals in the footer', function () {
-    \App\Models\Business::factory()->count(2)->create();
+    Business::factory()->count(2)->create();
     $this->actingAs(dashboardAdmin())->get('/admin')->assertSee('Portal em números')->assertSee('Empresas publicadas');
 });
 
 it('shows pending counts in the sidebar on any admin page', function () {
-    \App\Models\BusinessCorrection::factory()->count(2)->create(['status' => \App\Enums\BusinessCorrectionStatus::PENDING]);
+    BusinessCorrection::factory()->count(2)->create(['status' => BusinessCorrectionStatus::PENDING]);
 
     $this->actingAs(dashboardAdmin())->get(route('admin.categories.index'))
         ->assertSee('title="Correções (2 pendentes)"', false)
@@ -76,7 +83,7 @@ it('shows no badge when nothing is pending', function () {
 });
 
 it('shows how long each item has waited on phones too', function () {
-    \App\Models\ContactMessage::factory()->create(['status' => \App\Enums\ContactMessageStatus::NEW]);
+    ContactMessage::factory()->create(['status' => ContactMessageStatus::NEW]);
 
     $html = $this->actingAs(dashboardAdmin())->get('/admin')->getContent();
 

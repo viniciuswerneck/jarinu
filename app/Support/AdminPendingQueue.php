@@ -13,6 +13,7 @@ use App\Models\BusinessReview;
 use App\Models\Classified;
 use App\Models\ContactMessage;
 use Illuminate\Database\Eloquent\Builder;
+use Illuminate\Support\Carbon;
 use Illuminate\Support\Collection;
 use Illuminate\Support\Str;
 
@@ -45,7 +46,7 @@ class AdminPendingQueue
     }
 
     /**
-     * @return Collection<int, array{type: string, title: string, detail: ?string, waiting_since: \Illuminate\Support\Carbon, url: string}>
+     * @return Collection<int, array{type: string, title: string, detail: ?string, waiting_since: Carbon, url: string}>
      */
     public function items(int $limit = 10): Collection
     {
@@ -104,7 +105,7 @@ class AdminPendingQueue
     }
 
     /**
-     * @return array{type: string, title: string, detail: ?string, waiting_since: \Illuminate\Support\Carbon, url: string}
+     * @return array{type: string, title: string, detail: ?string, waiting_since: Carbon, url: string}
      */
     private function item(string $type, string $title, ?string $detail, $waitingSince, string $url): array
     {

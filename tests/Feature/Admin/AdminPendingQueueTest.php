@@ -1,12 +1,18 @@
 <?php
 
 use App\Enums\BusinessClaimStatus;
+use App\Enums\BusinessCorrectionStatus;
 use App\Enums\BusinessReviewStatus;
+use App\Enums\ClassifiedStatus;
 use App\Enums\ContactMessageStatus;
+use App\Enums\UserRole;
 use App\Models\Business;
 use App\Models\BusinessClaim;
+use App\Models\BusinessCorrection;
 use App\Models\BusinessReview;
+use App\Models\Classified;
 use App\Models\ContactMessage;
+use App\Models\User;
 use App\Support\AdminPendingQueue;
 
 it('counts pending items by type', function () {
@@ -43,10 +49,10 @@ it('builds rows for new-business claims and visitors without an account', functi
     expect($titles)->toContain('Ana cadastra empresa nova: Doces da Ana')->toContain('Contato de Visitante');
 });
 
-function pendingAdmin(): \App\Models\User
+function pendingAdmin(): User
 {
-    $admin = \App\Models\User::factory()->create();
-    $admin->forceFill(['role' => \App\Enums\UserRole::SUPER_ADMIN])->save();
+    $admin = User::factory()->create();
+    $admin->forceFill(['role' => UserRole::SUPER_ADMIN])->save();
 
     return $admin;
 }
@@ -57,9 +63,9 @@ it('anchors each moderation row so the queue can link to it', function (string $
 })->with([
     ['admin.claims.index', fn () => BusinessClaim::factory()->create(['status' => BusinessClaimStatus::PENDING]), 'claim'],
     ['admin.reviews.index', fn () => BusinessReview::factory()->create(['status' => BusinessReviewStatus::PENDING]), 'review'],
-    ['admin.corrections.index', fn () => \App\Models\BusinessCorrection::factory()->create(['status' => \App\Enums\BusinessCorrectionStatus::PENDING]), 'correction'],
+    ['admin.corrections.index', fn () => BusinessCorrection::factory()->create(['status' => BusinessCorrectionStatus::PENDING]), 'correction'],
     ['admin.contacts.index', fn () => ContactMessage::factory()->create(['status' => ContactMessageStatus::NEW]), 'contact'],
-    ['admin.classifieds.index', fn () => \App\Models\Classified::factory()->create(['status' => \App\Enums\ClassifiedStatus::PENDING]), 'classified'],
+    ['admin.classifieds.index', fn () => Classified::factory()->create(['status' => ClassifiedStatus::PENDING]), 'classified'],
 ]);
 
 it('shows an old pending claim on the first page ahead of newer resolved ones', function () {
