@@ -33,11 +33,13 @@
                                         <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Empresa</th>
                                         <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Categoria</th>
                                         <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Status</th>
+                                        <th scope="col" class="px-4 py-3 text-left text-xs font-semibold uppercase tracking-wide text-slate-500">Perfil</th>
                                         <th scope="col" class="px-4 py-3 text-right text-xs font-semibold uppercase tracking-wide text-slate-500">Ações</th>
                                     </tr>
                                 </thead>
                                 <tbody class="divide-y divide-slate-100 bg-white">
                                     @foreach ($businesses as $business)
+                                        @php($completionPercent = $business->profileCompletionPercent())
                                         <tr>
                                             <td class="px-4 py-4 text-sm font-medium text-slate-900">{{ $business->name }}</td>
                                             <td class="px-4 py-4 text-sm text-slate-600">{{ $business->category?->name ?? 'Sem categoria' }}</td>
@@ -49,6 +51,14 @@
                                                 @else
                                                     <span class="inline-flex items-center rounded-full bg-amber-50 px-2.5 py-1 text-xs font-semibold text-amber-700 ring-1 ring-inset ring-amber-200">Rascunho</span>
                                                 @endif
+                                            </td>
+                                            <td class="px-4 py-4 text-sm text-slate-600">
+                                                <div class="flex min-w-28 items-center gap-2">
+                                                    <div class="h-2 flex-1 overflow-hidden rounded-full bg-slate-100">
+                                                        <div @class(['h-full rounded-full', 'bg-green-500' => $completionPercent === 100, 'bg-amber-500' => $completionPercent < 100]) style="width: {{ $completionPercent }}%"></div>
+                                                    </div>
+                                                    <span @class(['text-xs font-semibold', 'text-green-700' => $completionPercent === 100, 'text-amber-700' => $completionPercent < 100])>{{ $completionPercent }}%</span>
+                                                </div>
                                             </td>
                                             <td class="px-4 py-4 text-right text-sm">
                                                 <div class="flex items-center justify-end gap-3">

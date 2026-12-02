@@ -19,6 +19,67 @@
                 </div>
             @endif
 
+            @php
+                $checklist = $business->profileCompletionChecklist();
+                $completionPercent = $business->profileCompletionPercent();
+                $missingCount = collect($checklist)->where('done', false)->count();
+            @endphp
+
+            <div @class([
+                'overflow-hidden border shadow-sm sm:rounded-2xl',
+                'bg-amber-50 border-amber-200' => $missingCount > 0,
+                'bg-green-50 border-green-200' => $missingCount === 0,
+            ])>
+                <div class="p-6">
+                    <div class="flex flex-col gap-4 sm:flex-row sm:items-start sm:justify-between">
+                        <div>
+                            <h3 @class(['text-base font-semibold', 'text-amber-950' => $missingCount > 0, 'text-green-950' => $missingCount === 0])>
+                                @if ($missingCount === 0)
+                                    Perfil completo
+                                @else
+                                    Complete o perfil da sua empresa
+                                @endif
+                            </h3>
+                            <p @class(['mt-1 text-sm', 'text-amber-800' => $missingCount > 0, 'text-green-800' => $missingCount === 0])>
+                                @if ($missingCount === 0)
+                                    Sua empresa está com as informações principais preenchidas. Isso ajuda clientes a encontrar e confiar no seu negócio.
+                                @else
+                                    Perfis completos aparecem com mais confiança para quem busca no Tem em Jarinu. Faltam {{ $missingCount }} {{ $missingCount === 1 ? 'item' : 'itens' }}.
+                                @endif
+                            </p>
+                        </div>
+                        <div class="shrink-0 text-left sm:text-right">
+                            <div @class(['text-2xl font-bold', 'text-amber-900' => $missingCount > 0, 'text-green-900' => $missingCount === 0])>{{ $completionPercent }}%</div>
+                            <div @class(['text-xs font-medium uppercase tracking-wide', 'text-amber-700' => $missingCount > 0, 'text-green-700' => $missingCount === 0])>completo</div>
+                        </div>
+                    </div>
+
+                    <div class="mt-4 h-2 overflow-hidden rounded-full bg-white/70 ring-1 ring-black/5">
+                        <div @class(['h-full rounded-full transition-all', 'bg-amber-500' => $missingCount > 0, 'bg-green-500' => $missingCount === 0]) style="width: {{ $completionPercent }}%"></div>
+                    </div>
+
+                    @if ($missingCount > 0)
+                        <ul class="mt-4 grid gap-2 sm:grid-cols-2">
+                            @foreach ($checklist as $item)
+                                <li class="flex items-start gap-2 text-sm">
+                                    @if ($item['done'])
+                                        <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-green-100 text-green-700" aria-hidden="true">
+                                            <svg viewBox="0 0 20 20" fill="currentColor" class="h-3.5 w-3.5"><path fill-rule="evenodd" d="M16.704 5.29a1 1 0 0 1 .006 1.414l-7.2 7.25a1 1 0 0 1-1.42 0l-3.8-3.8a1 1 0 1 1 1.42-1.415l3.09 3.09 6.49-6.535a1 1 0 0 1 1.414-.004Z" clip-rule="evenodd"/></svg>
+                                        </span>
+                                        <span class="text-slate-600"><span class="font-medium text-slate-800">{{ $item['label'] }}</span></span>
+                                    @else
+                                        <span class="mt-0.5 inline-flex h-5 w-5 shrink-0 items-center justify-center rounded-full bg-amber-100 text-amber-700" aria-hidden="true">
+                                            <svg viewBox="0 0 20 20" fill="currentColor" class="h-3.5 w-3.5"><path d="M10 3a1 1 0 0 1 1 1v5h5a1 1 0 1 1 0 2h-5v5a1 1 0 1 1-2 0v-5H4a1 1 0 1 1 0-2h5V4a1 1 0 0 1 1-1Z"/></svg>
+                                        </span>
+                                        <span class="text-slate-700"><span class="font-medium text-slate-900">{{ $item['label'] }}</span> <span class="text-slate-500">— {{ $item['hint'] }}</span></span>
+                                    @endif
+                                </li>
+                            @endforeach
+                        </ul>
+                    @endif
+                </div>
+            </div>
+
             <div class="bg-white overflow-hidden border border-slate-200 shadow-sm sm:rounded-2xl">
                 <form method="POST" action="{{ route('dashboard.businesses.update', $business) }}" enctype="multipart/form-data" class="p-6 space-y-6">
                     @csrf

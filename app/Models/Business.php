@@ -191,6 +191,77 @@ class Business extends Model
             : (string) $host;
     }
 
+    /**
+     * @return array<int, array{label: string, done: bool, hint: string}>
+     */
+    public function profileCompletionChecklist(): array
+    {
+        $hasHours = false;
+        $structured = $this->opening_hours_structured;
+        if (is_array($structured) && is_array($structured['days'] ?? null)) {
+            foreach ($structured['days'] as $intervals) {
+                if (is_array($intervals) && $intervals !== []) {
+                    $hasHours = true;
+                    break;
+                }
+            }
+        }
+        if (! $hasHours) {
+            $hasHours = is_string($this->opening_hours) && trim($this->opening_hours) !== '';
+        }
+
+        $hasImages = $this->relationLoaded('images')
+            ? $this->images->isNotEmpty()
+            : (array_key_exists('images_count', $this->getAttributes()) ? ((int) $this->images_count > 0) : $this->images()->exists());
+
+        return [
+            [
+                'label' => 'Descrição da empresa',
+                'done' => is_string($this->description) && trim($this->description) !== '',
+                'hint' => 'Conte o que sua empresa faz e o que a diferencia.',
+            ],
+            [
+                'label' => 'Logo',
+                'done' => is_string($this->logo_path) && trim($this->logo_path) !== '',
+                'hint' => 'Ajuda clientes a reconhecer sua marca rapidamente.',
+            ],
+            [
+                'label' => 'Fotos da empresa',
+                'done' => $hasImages,
+                'hint' => 'Adicione fotos do espaço, produtos ou equipe.',
+            ],
+            [
+                'label' => 'Telefone ou WhatsApp',
+                'done' => (is_string($this->phone) && trim($this->phone) !== '') || (is_string($this->whatsapp) && trim($this->whatsapp) !== ''),
+                'hint' => 'Facilite o contato direto de quem encontrou sua empresa.',
+            ],
+            [
+                'label' => 'Endereço completo',
+                'done' => (is_string($this->address) && trim($this->address) !== '') && (is_string($this->city) && trim($this->city) !== ''),
+                'hint' => 'Endereço e cidade ajudam no mapa e nas buscas locais.',
+            ],
+            [
+                'label' => 'Horário de funcionamento',
+                'done' => $hasHours,
+                'hint' => 'Mostre quando você está aberto e evite visitas perdidas.',
+            ],
+        ];
+    }
+
+    public function profileCompletionPercent(): int
+    {
+        $items = $this->profileCompletionChecklist();
+        $total = count($items);
+
+        if ($total === 0) {
+            return 100;
+        }
+
+        $done = count(array_filter($items, fn ($item) => $item['done']));
+
+        return (int) round(($done / $total) * 100);
+    }
+
     public function getRouteKeyName(): string
     {
         return 'slug';

@@ -19,6 +19,7 @@ class BusinessProfileController extends Controller
         $businesses = $request->user()
             ->businesses()
             ->with('category')
+            ->withCount('images')
             ->orderBy('name')
             ->get();
 
