@@ -15,13 +15,77 @@
         $shareUrl = $business->shareUrl();
         $logoUrl = $business->logoUrl();
         $dayLabels = ['mon' => 'Segunda', 'tue' => 'Terça', 'wed' => 'Quarta', 'thu' => 'Quinta', 'fri' => 'Sexta', 'sat' => 'Sábado', 'sun' => 'Domingo'];
+        $todayKey = ['Mon' => 'mon', 'Tue' => 'tue', 'Wed' => 'wed', 'Thu' => 'thu', 'Fri' => 'fri', 'Sat' => 'sat', 'Sun' => 'sun'][now()->format('D')] ?? null;
         $hasCoords = $business->latitude !== null && $business->longitude !== null;
         $addressQuery = collect([$business->address, $business->neighborhood, $business->city, $business->state, 'Brasil'])->filter(fn ($v) => filled($v))->implode(', ');
         $hasMap = $hasCoords || $addressQuery !== '';
         $wazeUrl = $hasCoords
             ? 'https://waze.com/ul?ll='.$business->latitude.','.$business->longitude.'&navigate=yes'
             : ($addressQuery !== '' ? 'https://waze.com/ul?q='.rawurlencode($addressQuery).'&navigate=yes' : null);
+        $reviewCount = (int) $business->approved_reviews_count;
+        $averageRating = (float) ($business->approved_reviews_avg_rating ?? 0);
+        $ogImage = $business->images->first()?->url() ?? $logoUrl;
+
+        $schemaAddress = array_filter([
+            '@type' => 'PostalAddress',
+            'streetAddress' => $business->address,
+            'addressLocality' => $business->city ?: 'Jarinu',
+            'addressRegion' => $business->state ?: 'SP',
+            'addressCountry' => 'BR',
+        ], fn ($v) => $v !== null && $v !== '');
+
+        $schemaSameAs = collect([$website, $instagram, $facebook])->filter()->values()->all();
+
+        $daySchemaMap = ['mon' => 'Monday', 'tue' => 'Tuesday', 'wed' => 'Wednesday', 'thu' => 'Thursday', 'fri' => 'Friday', 'sat' => 'Saturday', 'sun' => 'Sunday'];
+        $openingHoursSpecification = [];
+        if ($hasStructuredHours && is_array($structuredHours)) {
+            foreach ($daySchemaMap as $key => $schemaDay) {
+                foreach (is_array($structuredHours[$key] ?? null) ? $structuredHours[$key] : [] as $interval) {
+                    $open = $interval['open'] ?? null;
+                    $close = $interval['close'] ?? null;
+                    if (is_string($open) && is_string($close) && $open !== '' && $close !== '') {
+                        $openingHoursSpecification[] = [
+                            '@type' => 'OpeningHoursSpecification',
+                            'dayOfWeek' => $schemaDay,
+                            'opens' => $open,
+                            'closes' => $close,
+                        ];
+                    }
+                }
+            }
+        }
+
+        $localBusinessSchema = array_filter([
+            '@context' => 'https://schema.org',
+            '@type' => 'LocalBusiness',
+            'name' => $business->name,
+            'description' => $business->description,
+            'url' => $business->shareUrl(),
+            'image' => $ogImage,
+            'telephone' => $business->phone,
+            'email' => $business->email,
+            'address' => $schemaAddress,
+            'geo' => $hasCoords ? [
+                '@type' => 'GeoCoordinates',
+                'latitude' => (float) $business->latitude,
+                'longitude' => (float) $business->longitude,
+            ] : null,
+            'openingHoursSpecification' => $openingHoursSpecification ?: null,
+            'sameAs' => $schemaSameAs ?: null,
+            'aggregateRating' => $reviewCount > 0 ? [
+                '@type' => 'AggregateRating',
+                'ratingValue' => round($averageRating, 1),
+                'reviewCount' => $reviewCount,
+            ] : null,
+        ], fn ($v) => $v !== null && $v !== '' && $v !== []);
     @endphp
+
+    @if ($ogImage)
+        <x-slot:ogImage>{{ $ogImage }}</x-slot:ogImage>
+        <x-slot:ogImageAlt>{{ $business->name }} em Jarinu</x-slot:ogImageAlt>
+    @endif
+
+    <script type="application/ld+json">@json($localBusinessSchema, JSON_UNESCAPED_UNICODE | JSON_UNESCAPED_SLASHES)</script>
 
     <section class="relative overflow-hidden bg-gradient-to-br {{ $style['bar'] }}">
         <div class="pointer-events-none absolute -right-10 -top-10 hidden h-48 w-48 rounded-full bg-white/20 sm:block" aria-hidden="true"></div>
@@ -68,6 +132,13 @@
                     <h1 class="mt-3 text-4xl font-semibold leading-tight text-white [overflow-wrap:anywhere] sm:text-5xl">{{ $business->name }}</h1>
                     @if ($business->neighborhood || $business->city)
                         <p class="mt-3 flex items-center gap-2 text-white/90"><x-icon name="map-pin" class="h-4 w-4 shrink-0" />{{ collect([$business->neighborhood, $business->city])->filter()->implode(', ') }}</p>
+                    @endif
+                    @if ($reviewCount > 0)
+                        <a href="#avaliacoes" class="mt-3 inline-flex items-center gap-2 rounded-full bg-white/15 px-3 py-1.5 text-sm text-white hover:bg-white/20">
+                            <x-public.stars :rating="$averageRating" size="h-4 w-4" class="[&_svg.text-slate-200]:text-white/30" />
+                            <span class="font-semibold">{{ number_format($averageRating, 1, ',', '') }}</span>
+                            <span class="text-white/80">({{ $reviewCount }} {{ $reviewCount === 1 ? 'avaliação' : 'avaliações' }})</span>
+                        </a>
                     @endif
                 </div>
             </div>
@@ -163,9 +234,20 @@
                                     <dl class="mt-4 space-y-2 text-sm">
                                         @foreach ($dayLabels as $dayKey => $dayLabel)
                                             @php($intervals = is_array($structuredHours[$dayKey] ?? null) ? $structuredHours[$dayKey] : [])
-                                            <div class="flex items-start justify-between gap-4 border-b border-slate-100 pb-2 last:border-0 last:pb-0">
-                                                <dt class="font-medium text-slate-700">{{ $dayLabel }}</dt>
-                                                <dd class="text-right text-slate-600">
+                                            @php($isToday = $dayKey === $todayKey)
+                                            <div @class([
+                                                'flex items-start justify-between gap-4 rounded-xl px-2 py-2 -mx-2 border-b border-slate-100 last:border-0',
+                                                'bg-brand-50/80 ring-1 ring-brand-100' => $isToday,
+                                            ])>
+                                                <dt @class(['font-medium', 'text-brand-900' => $isToday, 'text-slate-700' => ! $isToday])>
+                                                    <span class="inline-flex items-center gap-2">
+                                                        {{ $dayLabel }}
+                                                        @if ($isToday)
+                                                            <span class="rounded-full bg-brand-100 px-2 py-0.5 text-[11px] font-semibold uppercase tracking-wide text-brand-700">Hoje</span>
+                                                        @endif
+                                                    </span>
+                                                </dt>
+                                                <dd @class(['text-right', 'font-medium text-brand-900' => $isToday, 'text-slate-600' => ! $isToday])>
                                                     @if ($intervals === [])
                                                         Fechado
                                                     @else

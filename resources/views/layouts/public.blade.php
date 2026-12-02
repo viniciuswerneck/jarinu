@@ -17,6 +17,8 @@
             $pageDescription = isset($description) && trim((string) $description) !== ''
                 ? \Illuminate\Support\Str::limit(trim(strip_tags((string) $description)), 200)
                 : 'Tem em Jarinu — guia de comércios, agenda, classificados e história da cidade em um só lugar.';
+            $pageImage = isset($ogImage) && trim((string) $ogImage) !== '' ? trim((string) $ogImage) : url('/og-image.png');
+            $pageImageAlt = isset($ogImageAlt) && trim((string) $ogImageAlt) !== '' ? trim((string) $ogImageAlt) : 'Tem em Jarinu: tudo de Jarinu em um só lugar';
         @endphp
         <title>{{ $pageTitle }}</title>
         <x-favicons />
@@ -30,11 +32,10 @@
         <meta property="og:title" content="{{ $pageTitle }}">
         <meta property="og:description" content="{{ $pageDescription }}">
         <meta property="og:url" content="{{ url()->current() }}">
-        <meta property="og:image" content="{{ url('/og-image.png') }}">
-        <meta property="og:image:width" content="1200">
-        <meta property="og:image:height" content="630">
-        <meta property="og:image:alt" content="Tem em Jarinu: tudo de Jarinu em um só lugar">
+        <meta property="og:image" content="{{ $pageImage }}">
+        <meta property="og:image:alt" content="{{ $pageImageAlt }}">
         <meta name="twitter:card" content="summary_large_image">
+        <meta name="twitter:image" content="{{ $pageImage }}">
         <link rel="alternate" type="application/rss+xml" title="{{ config('app.name', 'Tem em Jarinu') }}" href="{{ route('feed') }}">
 
         <link rel="preconnect" href="https://fonts.bunny.net">
