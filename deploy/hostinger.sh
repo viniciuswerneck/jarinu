@@ -34,7 +34,11 @@ step "Banco de dados"
 $PHP artisan migrate --force
 
 step "Link das fotos (storage)"
-[ -L public/storage ] || $PHP artisan storage:link
+if [ -L public/storage ] && [ ! -e public/storage ]; then
+    echo "Removendo link simbólico quebrado de public/storage"
+    rm public/storage
+fi
+[ -e public/storage ] || $PHP artisan storage:link
 
 step "Caches de produção"
 $PHP artisan optimize:clear
