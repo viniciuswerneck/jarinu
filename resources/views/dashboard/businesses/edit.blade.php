@@ -20,7 +20,7 @@
             @endif
 
             <div class="bg-white overflow-hidden border border-slate-200 shadow-sm sm:rounded-2xl">
-                <form method="POST" action="{{ route('dashboard.businesses.update', $business) }}" class="p-6 space-y-6">
+                <form method="POST" action="{{ route('dashboard.businesses.update', $business) }}" enctype="multipart/form-data" class="p-6 space-y-6">
                     @csrf
                     @method('PUT')
 
@@ -47,6 +47,57 @@
                         <x-input-label for="description" value="Descrição" />
                         <textarea id="description" name="description" rows="4" class="mt-1 block w-full rounded-md border-slate-300 shadow-sm focus:border-brand-500 focus:ring-brand-500">{{ old('description', $business->description) }}</textarea>
                         <x-input-error :messages="$errors->get('description')" class="mt-2" />
+                    </div>
+
+                    <div class="border-t border-slate-200 pt-6 space-y-4">
+                        <div>
+                            <h3 class="text-sm font-semibold text-slate-800">Logo</h3>
+                            <p class="mt-1 text-xs text-slate-500">Imagem principal da empresa (JPG, PNG ou WebP, até 5 MB).</p>
+                        </div>
+
+                        @if ($business->logo_path)
+                            <div class="flex items-center gap-4">
+                                <img src="{{ $business->logoUrl() }}" alt="Logo atual de {{ $business->name }}" class="h-20 w-20 rounded-lg border border-slate-200 object-cover bg-slate-50">
+                                <label class="inline-flex items-center gap-2 text-sm text-slate-700">
+                                    <input type="checkbox" name="remove_logo" value="1" class="rounded border-slate-300 text-brand-600 focus:ring-brand-500" @checked(old('remove_logo'))>
+                                    Remover logo
+                                </label>
+                            </div>
+                        @endif
+
+                        <div>
+                            <x-input-label for="logo" value="{{ $business->logo_path ? 'Trocar logo' : 'Enviar logo' }}" />
+                            <input id="logo" name="logo" type="file" accept="image/jpeg,image/png,image/webp" class="mt-1 block w-full text-sm text-slate-600 file:mr-4 file:rounded-md file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand-700 hover:file:bg-brand-100">
+                            <x-input-error :messages="$errors->get('logo')" class="mt-2" />
+                        </div>
+                    </div>
+
+                    <div class="border-t border-slate-200 pt-6 space-y-4">
+                        <div>
+                            <h3 class="text-sm font-semibold text-slate-800">Fotos da empresa</h3>
+                            <p class="mt-1 text-xs text-slate-500">Adicione até 8 fotos da galeria (JPG, PNG ou WebP, até 5 MB cada). Marque as fotos que deseja remover.</p>
+                        </div>
+
+                        @if ($business->images->isNotEmpty())
+                            <div class="grid grid-cols-2 gap-4 sm:grid-cols-4">
+                                @foreach ($business->images as $image)
+                                    <label class="group relative block cursor-pointer">
+                                        <img src="{{ \Illuminate\Support\Facades\Storage::disk('public')->url($image->path) }}" alt="{{ $image->alt_text ?: 'Foto da empresa' }}" class="h-28 w-full rounded-lg border border-slate-200 object-cover bg-slate-50">
+                                        <span class="mt-2 flex items-center gap-2 text-xs text-slate-600">
+                                            <input type="checkbox" name="remove_gallery[]" value="{{ $image->id }}" class="rounded border-slate-300 text-brand-600 focus:ring-brand-500" @checked(in_array($image->id, old('remove_gallery', [])))>
+                                            Remover
+                                        </span>
+                                    </label>
+                                @endforeach
+                            </div>
+                        @endif
+
+                        <div>
+                            <x-input-label for="gallery" value="Adicionar fotos" />
+                            <input id="gallery" name="gallery[]" type="file" multiple accept="image/jpeg,image/png,image/webp" class="mt-1 block w-full text-sm text-slate-600 file:mr-4 file:rounded-md file:border-0 file:bg-brand-50 file:px-4 file:py-2 file:text-sm file:font-semibold file:text-brand-700 hover:file:bg-brand-100">
+                            <x-input-error :messages="$errors->get('gallery')" class="mt-2" />
+                            <x-input-error :messages="$errors->get('gallery.*')" class="mt-2" />
+                        </div>
                     </div>
 
                     <div class="grid gap-6 sm:grid-cols-2">

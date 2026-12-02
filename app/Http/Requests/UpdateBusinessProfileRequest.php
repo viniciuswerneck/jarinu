@@ -2,6 +2,7 @@
 
 namespace App\Http\Requests;
 
+use App\Models\Business;
 use App\Models\Category;
 use Illuminate\Contracts\Validation\ValidationRule;
 use Illuminate\Foundation\Http\FormRequest;
@@ -52,6 +53,12 @@ class UpdateBusinessProfileRequest extends FormRequest
             'opening_hours_structured.days.*.*.close' => ['required', 'date_format:H:i'],
             'latitude' => ['nullable', 'numeric', 'between:-90,90'],
             'longitude' => ['nullable', 'numeric', 'between:-180,180'],
+            'logo' => ['nullable', 'image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'remove_logo' => ['nullable', 'boolean'],
+            'gallery' => ['nullable', 'array', 'max:8'],
+            'gallery.*' => ['image', 'mimes:jpg,jpeg,png,webp', 'max:5120'],
+            'remove_gallery' => ['nullable', 'array'],
+            'remove_gallery.*' => ['integer'],
         ];
     }
 
@@ -59,6 +66,22 @@ class UpdateBusinessProfileRequest extends FormRequest
     {
         return [
             function (Validator $validator): void {
+                $business = $this->route('business');
+                if ($business instanceof Business) {
+                    $existing = $business->images()->count();
+                    $removeIds = collect($this->input('remove_gallery', []))
+                        ->filter(fn ($id) => is_numeric($id))
+                        ->map(fn ($id) => (int) $id)
+                        ->all();
+                    $removing = $removeIds === [] ? 0 : $business->images()->whereIn('id', $removeIds)->count();
+                    $newFiles = is_array($this->file('gallery')) ? count($this->file('gallery')) : 0;
+                    $total = $existing - $removing + $newFiles;
+
+                    if ($total > 8) {
+                        $validator->errors()->add('gallery', 'A empresa pode ter no máximo 8 fotos na galeria.');
+                    }
+                }
+
                 if ($validator->errors()->isNotEmpty()) {
                     return;
                 }
@@ -148,6 +171,8 @@ class UpdateBusinessProfileRequest extends FormRequest
         if (is_array($key) || $key !== null) {
             return $validated;
         }
+
+        unset($validated['logo'], $validated['remove_logo'], $validated['gallery'], $validated['remove_gallery']);
 
         if (! $this->exists('opening_hours_structured')) {
             unset($validated['opening_hours_structured']);

@@ -5,8 +5,10 @@ namespace App\Http\Controllers\Admin;
 use App\Enums\BusinessStatus;
 use App\Http\Controllers\Controller;
 use App\Http\Requests\Admin\UpdateBusinessRequest;
+use App\Http\Requests\UpdateBusinessProfileRequest;
 use App\Models\Business;
 use App\Models\Category;
+use App\Services\Business\BusinessImageService;
 use Illuminate\Database\Eloquent\Collection;
 use Illuminate\Http\RedirectResponse;
 use Illuminate\Http\Request;
@@ -50,7 +52,7 @@ class BusinessController extends Controller
 
     public function edit(Business $business): View
     {
-        $business->load(['responsibles', 'claims' => fn ($query) => $query->with('user')->latest()]);
+        $business->load(['responsibles', 'claims' => fn ($query) => $query->with('user')->latest(), 'images']);
 
         return view('admin.businesses.edit', [
             'business' => $business,
@@ -59,13 +61,61 @@ class BusinessController extends Controller
         ]);
     }
 
-    public function update(UpdateBusinessRequest $request, Business $business): RedirectResponse
+    public function update(UpdateBusinessRequest $request, Business $business, BusinessImageService $images): RedirectResponse
     {
+        $this->syncImages($request, $business, $images);
         $business->update($request->validated());
 
         return redirect()
             ->route('admin.businesses.edit', $business)
             ->with('status', 'Empresa atualizada com sucesso.');
+    }
+
+    private function syncImages(UpdateBusinessProfileRequest $request, Business $business, BusinessImageService $images): void
+    {
+        if ($request->boolean('remove_logo') && $business->logo_path) {
+            $images->deleteImage($business->logo_path, $images->variantsFor($business->logo_path));
+            $business->logo_path = null;
+        }
+
+        if ($request->hasFile('logo')) {
+            if ($business->logo_path) {
+                $images->deleteImage($business->logo_path, $images->variantsFor($business->logo_path));
+            }
+
+            $stored = $images->storeImage($request->file('logo'), "businesses/{$business->id}/logo");
+            $business->logo_path = $stored['path'];
+        }
+
+        $removeGallery = collect($request->input('remove_gallery', []))
+            ->filter(fn ($id) => is_numeric($id))
+            ->map(fn ($id) => (int) $id)
+            ->all();
+
+        if ($removeGallery !== []) {
+            $business->images()->whereIn('id', $removeGallery)->get()->each->delete();
+        }
+
+        $galleryFiles = $request->file('gallery', []);
+        if (is_array($galleryFiles) && $galleryFiles !== []) {
+            $nextPosition = (int) $business->images()->max('position');
+            foreach (array_values($galleryFiles) as $index => $file) {
+                if (! $file) {
+                    continue;
+                }
+
+                $stored = $images->storeImage($file, "businesses/{$business->id}/gallery");
+                $business->images()->create([
+                    'path' => $stored['path'],
+                    'variants' => $stored['variants'],
+                    'position' => $nextPosition + $index + 1,
+                ]);
+            }
+        }
+
+        if ($business->isDirty('logo_path')) {
+            $business->save();
+        }
     }
 
     /**
