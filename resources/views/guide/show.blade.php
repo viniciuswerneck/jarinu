@@ -15,6 +15,12 @@
         $shareUrl = $business->shareUrl();
         $logoUrl = $business->logoUrl();
         $dayLabels = ['mon' => 'Segunda', 'tue' => 'Terça', 'wed' => 'Quarta', 'thu' => 'Quinta', 'fri' => 'Sexta', 'sat' => 'Sábado', 'sun' => 'Domingo'];
+        $hasCoords = $business->latitude !== null && $business->longitude !== null;
+        $addressQuery = collect([$business->address, $business->neighborhood, $business->city, $business->state, 'Brasil'])->filter(fn ($v) => filled($v))->implode(', ');
+        $hasMap = $hasCoords || $addressQuery !== '';
+        $wazeUrl = $hasCoords
+            ? 'https://waze.com/ul?ll='.$business->latitude.','.$business->longitude.'&navigate=yes'
+            : ($addressQuery !== '' ? 'https://waze.com/ul?q='.rawurlencode($addressQuery).'&navigate=yes' : null);
     @endphp
 
     <section class="relative overflow-hidden bg-gradient-to-br {{ $style['bar'] }}">
@@ -177,6 +183,36 @@
                     </div>
                 @endif
 
+                @if ($hasMap)
+                    <div class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-black/5 sm:p-8">
+                        <div class="flex flex-wrap items-center justify-between gap-3">
+                            <h2 class="flex items-center gap-2 text-2xl font-semibold text-brand-950"><x-icon name="map-pin" class="h-6 w-6 text-clay-500" />Localização</h2>
+                            <div class="flex flex-wrap items-center gap-2 text-sm">
+                                @if ($mapsUrl)
+                                    <a href="{{ $mapsUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full bg-cream px-3 py-1.5 font-semibold text-brand-700 ring-1 ring-brand-100 hover:bg-brand-50">Google Maps</a>
+                                @endif
+                                @if ($wazeUrl)
+                                    <a href="{{ $wazeUrl }}" target="_blank" rel="noopener noreferrer" class="inline-flex items-center gap-1 rounded-full bg-cream px-3 py-1.5 font-semibold text-brand-700 ring-1 ring-brand-100 hover:bg-brand-50">Waze</a>
+                                @endif
+                            </div>
+                        </div>
+                        @if ($business->address)
+                            <p class="mt-3 text-sm leading-6 text-slate-600">{{ collect([$business->address, $business->neighborhood, $business->city.' - '.$business->state])->filter()->implode(', ') }}</p>
+                        @endif
+                        <div
+                            id="business-map"
+                            class="mt-4 h-72 overflow-hidden rounded-2xl ring-1 ring-black/5 bg-slate-100"
+                            data-has-coords="{{ $hasCoords ? '1' : '0' }}"
+                            data-lat="{{ $business->latitude }}"
+                            data-lng="{{ $business->longitude }}"
+                            data-name="{{ e($business->name) }}"
+                            data-address="{{ e($addressQuery) }}"
+                        >
+                            <div class="flex h-full items-center justify-center text-sm text-slate-500">Carregando mapa…</div>
+                        </div>
+                    </div>
+                @endif
+
                 @if ($business->images->isNotEmpty())
                     <div class="rounded-3xl bg-white p-6 shadow-sm ring-1 ring-black/5 sm:p-8">
                         <h2 class="text-2xl font-semibold text-brand-950">Fotos</h2>
@@ -271,4 +307,96 @@
             </aside>
         </div>
     </section>
+
+    @if ($hasMap)
+        <script>
+            (() => {
+                const el = document.getElementById('business-map');
+                if (!el) return;
+
+                const hasCoords = el.dataset.hasCoords === '1';
+                const lat = parseFloat(el.dataset.lat);
+                const lng = parseFloat(el.dataset.lng);
+                const name = el.dataset.name || 'Empresa';
+                const address = el.dataset.address || '';
+
+                const loadLeaflet = () => new Promise((resolve, reject) => {
+                    if (window.L) return resolve(window.L);
+                    if (!document.querySelector('link[data-leaflet]')) {
+                        const link = document.createElement('link');
+                        link.rel = 'stylesheet';
+                        link.href = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.css';
+                        link.setAttribute('data-leaflet', '1');
+                        document.head.appendChild(link);
+                    }
+                    const existing = document.querySelector('script[data-leaflet]');
+                    if (existing) {
+                        existing.addEventListener('load', () => resolve(window.L), { once: true });
+                        existing.addEventListener('error', reject, { once: true });
+                        return;
+                    }
+                    const script = document.createElement('script');
+                    script.src = 'https://unpkg.com/leaflet@1.9.4/dist/leaflet.js';
+                    script.defer = true;
+                    script.setAttribute('data-leaflet', '1');
+                    script.onload = () => resolve(window.L);
+                    script.onerror = reject;
+                    document.body.appendChild(script);
+                });
+
+                const escapeHtml = (value) => String(value)
+                    .replace(/&/g, '&amp;')
+                    .replace(/</g, '&lt;')
+                    .replace(/>/g, '&gt;')
+                    .replace(/"/g, '&quot;')
+                    .replace(/'/g, '&#39;');
+
+                const init = async () => {
+                    if (el.dataset.loaded === '1') return;
+                    el.dataset.loaded = '1';
+
+                    if (hasCoords && Number.isFinite(lat) && Number.isFinite(lng)) {
+                        try {
+                            const L = await loadLeaflet();
+                            el.innerHTML = '';
+                            const map = L.map(el, { scrollWheelZoom: false }).setView([lat, lng], 16);
+                            L.tileLayer('https://{s}.tile.openstreetmap.org/{z}/{x}/{y}.png', {
+                                maxZoom: 19,
+                                attribution: '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a>'
+                            }).addTo(map);
+                            const popup = '<strong>' + escapeHtml(name) + '</strong>' + (address ? '<br>' + escapeHtml(address) : '');
+                            L.marker([lat, lng]).addTo(map).bindPopup(popup);
+                            setTimeout(() => map.invalidateSize(), 100);
+                        } catch (e) {
+                            el.innerHTML = '<div class="flex h-full items-center justify-center p-4 text-sm text-slate-500">Não foi possível carregar o mapa.</div>';
+                        }
+                        return;
+                    }
+
+                    if (address) {
+                        const iframe = document.createElement('iframe');
+                        iframe.title = 'Mapa de ' + name;
+                        iframe.src = 'https://maps.google.com/maps?q=' + encodeURIComponent(address) + '&z=15&output=embed';
+                        iframe.loading = 'lazy';
+                        iframe.referrerPolicy = 'no-referrer-when-downgrade';
+                        iframe.className = 'h-full w-full border-0';
+                        el.innerHTML = '';
+                        el.appendChild(iframe);
+                    }
+                };
+
+                if ('IntersectionObserver' in window) {
+                    const observer = new IntersectionObserver((entries) => {
+                        if (entries.some((entry) => entry.isIntersecting)) {
+                            observer.disconnect();
+                            init();
+                        }
+                    }, { rootMargin: '200px' });
+                    observer.observe(el);
+                } else {
+                    init();
+                }
+            })();
+        </script>
+    @endif
 </x-public-layout>
